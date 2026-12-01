@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
 import { EntretienForm } from "@/components/admin/EntretienForm";
 import { groupeDeType } from "@/lib/vehicule-groupe";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 export default async function EditarEntretienPage({
   params,
@@ -39,9 +40,10 @@ export default async function EditarEntretienPage({
       categorie_nom: v.categories_vehicules?.nom ?? tCommon("dash"),
     }));
 
-  const vehiculeLabel = `${entretien.vehicules?.categories_vehicules?.nom ?? ""} (${
-    entretien.vehicules?.plaque ?? tCommon("dash")
-  })`;
+  const vehiculeLabel = libelleVehiculeAdmin(
+    { categorie: entretien.vehicules?.categories_vehicules?.nom, plaque: entretien.vehicules?.plaque },
+    tCommon("dash"),
+  );
 
   return (
     <EntretienForm

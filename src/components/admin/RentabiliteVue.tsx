@@ -6,6 +6,7 @@ import { StatCard, tableCardClass, thClass, thNumClass, theadClass, trClass } fr
 import { RentabiliteClientsListe, type LocationLigne } from "@/components/admin/RentabiliteClientsListe";
 import { calcularFase } from "@/lib/reservation-fase";
 import { aujourdhui, diffDays, formatDate, isIsoDate } from "@/lib/calendrier-dates";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 type Categorie = "reel" | "avenir" | "attente";
 const CATEGORIES: Categorie[] = ["reel", "avenir", "attente"];
@@ -160,7 +161,7 @@ export async function RentabiliteVue({
       const soldeAchat = v.solde_achat_usd ?? 0;
       return {
         id: v.id,
-        nom: `${v.categories_vehicules?.nom ?? tCommon("dash")} (${v.plaque ?? tCommon("dash")})`,
+        nom: libelleVehiculeAdmin({ categorie: v.categories_vehicules?.nom, plaque: v.plaque }, tCommon("dash")),
         actif: v.actif,
         reservations: reservationsParVehicule.get(v.id) ?? 0,
         revenu,
@@ -201,7 +202,7 @@ export async function RentabiliteVue({
     )
     .map((v) => ({
       id: v.id,
-      nom: `${v.categories_vehicules?.nom ?? tCommon("dash")} (${v.plaque ?? tCommon("dash")})`,
+      nom: libelleVehiculeAdmin({ categorie: v.categories_vehicules?.nom, plaque: v.plaque }, tCommon("dash")),
       actif: v.actif,
       avenir: avenirParVehicule.get(v.id) ?? 0,
     }))
@@ -212,7 +213,7 @@ export async function RentabiliteVue({
   const vehiculesDuGroupe = new Map(
     (vehicules ?? [])
       .filter((v) => groupeDeType(v.categories_vehicules?.type) === groupe)
-      .map((v) => [v.id, `${v.categories_vehicules?.nom ?? tCommon("dash")} (${v.plaque ?? tCommon("dash")})`]),
+      .map((v) => [v.id, libelleVehiculeAdmin({ categorie: v.categories_vehicules?.nom, plaque: v.plaque }, tCommon("dash"))]),
   );
   const faseLabels: Record<string, string> = {
     a_venir: tReservations("fase_a_venir"),

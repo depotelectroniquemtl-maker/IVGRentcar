@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
 import { Pill, StatCard, tableCardClass, thClass, theadClass, trClass } from "@/components/admin/admin-ui";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 function diasDesde(dateFin: string, hoy: string) {
   const f = new Date(dateFin + "T00:00:00");
@@ -103,8 +104,10 @@ export default async function DashboardPage() {
                   <tr key={r.id} className={trClass}>
                     <td className="p-0">
                       <Link href={href} className="block px-4 py-3">
-                        {r.vehicules?.categories_vehicules?.nom} (
-                        {r.vehicules?.plaque ?? tCommon("dash")})
+                        {libelleVehiculeAdmin(
+                          { categorie: r.vehicules?.categories_vehicules?.nom, plaque: r.vehicules?.plaque },
+                          tCommon("dash"),
+                        )}
                       </Link>
                     </td>
                     <td className="p-0">

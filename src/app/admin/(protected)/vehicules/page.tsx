@@ -5,6 +5,7 @@ import { getAdminTranslator } from "@/lib/admin-i18n";
 import { VehiculeRowActions } from "@/components/admin/VehiculeRowActions";
 import { Pill, StatCard, tableCardClass, thClass, theadClass, trClass } from "@/components/admin/admin-ui";
 import { SearchInput } from "@/components/admin/SearchInput";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 const ESTADO_PILL_CLASS: Record<string, string> = {
   disponible: "bg-green-100 text-green-700",
@@ -91,7 +92,6 @@ export default async function VehiculesPage({
               <tr>
                 <th className={thClass}>{t("col_categoria")}</th>
                 <th className={thClass}>{t("col_type")}</th>
-                <th className={thClass}>{t("col_placa")}</th>
                 <th className={thClass}>{t("col_anio")}</th>
                 <th className={thClass}>{t("col_estado")}</th>
                 <th className={thClass}>{t("col_hoy")}</th>
@@ -101,12 +101,11 @@ export default async function VehiculesPage({
             <tbody>
               {vehiculesFiltrados?.map((v) => (
                 <tr key={v.id} className={trClass}>
-                  <td className="px-4 py-3 font-medium text-ink">{v.categorie_nom}</td>
+                  <td className="px-4 py-3 font-medium text-ink">
+                    {libelleVehiculeAdmin({ categorie: v.categorie_nom, plaque: v.plaque }, tCommon("dash"))}
+                  </td>
                   <td className="px-4 py-3 text-ink-soft">
                     {v.categorie_type ? (TYPE_LABELS[v.categorie_type] ?? v.categorie_type) : tCommon("dash")}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs text-ink-soft">
-                    {v.plaque ?? tCommon("dash")}
                   </td>
                   <td className="px-4 py-3 tabular-nums">{v.annee ?? tCommon("dash")}</td>
                   <td className="px-4 py-3">

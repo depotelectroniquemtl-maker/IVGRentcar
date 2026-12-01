@@ -6,6 +6,7 @@ import { EntretienRowActions } from "@/components/admin/EntretienRowActions";
 import { SearchInput } from "@/components/admin/SearchInput";
 import { Pagination } from "@/components/admin/Pagination";
 import { groupeDeType, type GroupeVehicule } from "@/lib/vehicule-groupe";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 const PAGE_SIZE = 20;
 
@@ -112,8 +113,10 @@ export async function EntretiensListe({
                 return (
                   <tr key={e.id} className={trClass}>
                     <td className="px-4 py-3 font-medium text-ink">
-                      {e.vehicules?.categories_vehicules?.nom} (
-                      {e.vehicules?.plaque ?? tCommon("dash")})
+                      {libelleVehiculeAdmin(
+                        { categorie: e.vehicules?.categories_vehicules?.nom, plaque: e.vehicules?.plaque },
+                        tCommon("dash"),
+                      )}
                     </td>
                     <td className="px-4 py-3">{TYPE_LABELS[e.type] ?? e.type}</td>
                     <td className="px-4 py-3">{e.date_entretien}</td>

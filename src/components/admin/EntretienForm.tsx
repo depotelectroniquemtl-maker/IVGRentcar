@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import type { GroupeVehicule } from "@/lib/vehicule-groupe";
 import { FormSection, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 const TYPES = ["vidange", "freins", "pneus", "reparation", "inspection", "autre"] as const;
 
@@ -125,7 +126,7 @@ export function EntretienForm({
             </option>
             {vehicules.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.categorie_nom} ({v.plaque ?? tCommon("dash")})
+                {libelleVehiculeAdmin({ categorie: v.categorie_nom, plaque: v.plaque }, tCommon("dash"))}
               </option>
             ))}
           </select>

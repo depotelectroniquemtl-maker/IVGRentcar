@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 const STATUTS = ["en_attente", "confirmee", "annulee"] as const;
 
@@ -304,7 +305,7 @@ export function ReservationForm({
                   </option>
                   {vehicules.map((v) => (
                     <option key={v.id} value={v.id}>
-                      {v.categorie_nom} ({v.plaque ?? tCommon("dash")})
+                      {libelleVehiculeAdmin({ categorie: v.categorie_nom, plaque: v.plaque }, tCommon("dash"))}
                     </option>
                   ))}
                 </select>

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
 import { BlocageForm } from "@/components/admin/BlocageForm";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 export default async function EditarBlocagePage({
   params,
@@ -34,7 +35,11 @@ export default async function EditarBlocagePage({
 
   return (
     <BlocageForm
-      title={t("edit_title", { vehiculo: vehiculeActuel?.categorie_nom ?? tCommon("dash") })}
+      title={t("edit_title", {
+        vehiculo: vehiculeActuel
+          ? libelleVehiculeAdmin({ categorie: vehiculeActuel.categorie_nom, plaque: vehiculeActuel.plaque })
+          : tCommon("dash"),
+      })}
       vehicules={vehiculesFormatted}
       blocage={blocage}
     />

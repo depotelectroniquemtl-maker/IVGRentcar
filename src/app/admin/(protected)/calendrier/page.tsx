@@ -21,6 +21,7 @@ import {
   joursDuMois,
   semaineIso,
 } from "@/lib/calendrier-dates";
+import { libelleVehiculeAdmin, libelleVehiculeAdminCourt, uniteVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 type Filtre = "tous" | GroupeCle;
 const FILTRES: Filtre[] = ["tous", "quads", "voitures", "scooter"];
@@ -116,11 +117,12 @@ export default async function CalendrierPage({
     const categorie = v.categories_vehicules?.nom ?? tCommon("dash");
     groupe.vehicules.push({
       id: v.id,
-      // Libellé complet inchangé (infobulles, lecteurs d'écran, panneau de détails).
-      nom: `${categorie} (${v.plaque ?? tCommon("dash")})`,
-      // Affichage dans la colonne : la plaque d'abord (elle distingue les quads entre eux).
-      titre: v.plaque ?? categorie,
-      sousTitre: v.plaque ? categorie : null,
+      // Libellé complet sans plaque (infobulles, lecteurs d'écran, panneau de détails) :
+      // nom commercial, plus le nom d'unité pour les quads (« Quad 4 Roues 300cc · Quad A »).
+      nom: libelleVehiculeAdmin({ categorie, plaque: v.plaque }, tCommon("dash")),
+      // Colonne : nom commercial ; pour un quad, son nom d'unité en titre et la catégorie dessous.
+      titre: libelleVehiculeAdminCourt({ categorie, plaque: v.plaque }, tCommon("dash")),
+      sousTitre: uniteVehiculeAdmin({ categorie, plaque: v.plaque }) ? categorie : null,
     });
   }
   const idsAffiches = new Set(groupes.flatMap((g) => g.vehicules.map((v) => v.id)));

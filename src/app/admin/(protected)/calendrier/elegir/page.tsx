@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 export default async function ElegirAccionPage({
   searchParams,
@@ -25,7 +26,10 @@ export default async function ElegirAccionPage({
 
   if (!vehicule) notFound();
 
-  const nomVehicule = `${vehicule.categories_vehicules?.nom ?? tCommon("dash")} (${vehicule.plaque ?? tCommon("dash")})`;
+  const nomVehicule = libelleVehiculeAdmin(
+    { categorie: vehicule.categories_vehicules?.nom, plaque: vehicule.plaque },
+    tCommon("dash"),
+  );
 
   return (
     <div className="flex flex-col gap-6">

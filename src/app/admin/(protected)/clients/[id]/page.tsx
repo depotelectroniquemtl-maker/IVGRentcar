@@ -6,6 +6,7 @@ import { getCurrentProfile } from "@/lib/supabase/queries/profile";
 import { ClienteForm } from "@/components/admin/ClienteForm";
 import { DeleteClientButton } from "@/components/admin/DeleteClientButton";
 import { Card } from "@/components/admin/form-ui";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 export default async function EditarClientePage({
   params,
@@ -68,8 +69,11 @@ export default async function EditarClientePage({
                     href={`/admin/reservations/${r.id}`}
                     className="font-medium text-brand hover:underline"
                   >
-                    #{r.numero} — {r.vehicules?.categories_vehicules?.nom ?? tCommon("dash")} (
-                    {r.vehicules?.plaque ?? tCommon("dash")})
+                    #{r.numero} —{" "}
+                    {libelleVehiculeAdmin(
+                      { categorie: r.vehicules?.categories_vehicules?.nom, plaque: r.vehicules?.plaque },
+                      tCommon("dash"),
+                    )}
                   </Link>
                   <span className="text-ink-soft">{STATUT_LABELS[r.statut] ?? r.statut}</span>
                 </div>

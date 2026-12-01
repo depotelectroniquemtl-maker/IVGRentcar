@@ -13,6 +13,7 @@ import {
   primaryButtonClass,
   secondaryLinkClass,
 } from "@/components/admin/form-ui";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 type Blocage = {
   id: string;
@@ -135,7 +136,7 @@ export function BlocageForm({
             </option>
             {vehicules.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.categorie_nom} ({v.plaque ?? tCommon("dash")})
+                {libelleVehiculeAdmin({ categorie: v.categorie_nom, plaque: v.plaque }, tCommon("dash"))}
               </option>
             ))}
           </select>

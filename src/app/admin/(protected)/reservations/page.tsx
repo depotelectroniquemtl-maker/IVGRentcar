@@ -6,6 +6,7 @@ import { SearchInput } from "@/components/admin/SearchInput";
 import { Pagination } from "@/components/admin/Pagination";
 import { RetournerReservationButton } from "@/components/admin/RetournerReservationButton";
 import { FASE_BADGE_CLASSES, calcularFase } from "@/lib/reservation-fase";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 const PAGE_SIZE = 20;
 
@@ -108,7 +109,10 @@ export default async function ReservationsPage({
                       {r.clients?.nom ?? tCommon("dash")}
                     </td>
                     <td className="px-4 py-3">
-                      {r.vehicules?.categories_vehicules?.nom} ({r.vehicules?.plaque ?? tCommon("dash")})
+                      {libelleVehiculeAdmin(
+                        { categorie: r.vehicules?.categories_vehicules?.nom, plaque: r.vehicules?.plaque },
+                        tCommon("dash"),
+                      )}
                     </td>
                     <td className="px-4 py-3">{r.date_debut}</td>
                     <td className="px-4 py-3">{r.date_fin}</td>
@@ -131,7 +135,10 @@ export default async function ReservationsPage({
                             id={r.id}
                             numero={r.numero}
                             client={r.clients?.nom ?? tCommon("dash")}
-                            vehicule={`${r.vehicules?.categories_vehicules?.nom ?? tCommon("dash")} (${r.vehicules?.plaque ?? tCommon("dash")})`}
+                            vehicule={libelleVehiculeAdmin(
+                              { categorie: r.vehicules?.categories_vehicules?.nom, plaque: r.vehicules?.plaque },
+                              tCommon("dash"),
+                            )}
                             dateDebut={r.date_debut}
                             dateFin={r.date_fin}
                           />

@@ -22,6 +22,7 @@ import {
   type ClientRef,
   type Onglet,
 } from "@/lib/demandes/suivi";
+import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
 // Suivi des demandes par étapes (onglets À traiter / En discussion / Converties / Sans suite),
 // reçues du site ou saisies à la main. Tout ce qui dépend de l'heure (alertes, « il y a
@@ -79,7 +80,9 @@ export default async function DemandesPage({
   const catalogue: VehiculeCatalogue[] = (vehicules ?? []).map((v) => ({
     id: v.id,
     categorieId: v.categorie_id,
-    libelle: [v.categories_vehicules?.nom, v.annee, v.plaque ? `(${v.plaque})` : null].filter(Boolean).join(" "),
+    libelle: [libelleVehiculeAdmin({ categorie: v.categories_vehicules?.nom, plaque: v.plaque }), v.annee]
+      .filter(Boolean)
+      .join(" "),
   }));
 
   const vues: DemandeVue[] = (demandes ?? []).flatMap((d) => {

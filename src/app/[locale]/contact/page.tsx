@@ -6,8 +6,10 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_EMAIL,
-  WHATSAPP_CONTACT_DISPLAY,
-  whatsappContactUrl,
+  PHONE_DISPLAY,
+  WHATSAPP_FLOATING_DISPLAY,
+  WHATSAPP_NUMBER,
+  whatsappFloatingUrl,
 } from "@/lib/constants";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
@@ -47,9 +49,31 @@ export default async function ContactPage({
       </div>
 
       <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <dt className="text-sm font-semibold text-ink-soft">{t("whatsapp")}</dt>
-          <dd className="mt-1 text-ink">{WHATSAPP_CONTACT_DISPLAY}</dd>
+        {/* Téléphone général (partagé avec Isa Estética) et WhatsApp des réservations : le
+            numéro affiché est toujours celui du lien. */}
+        <div className="flex flex-col gap-3">
+          <div>
+            <dt className="text-sm font-semibold text-ink-soft">{t("phone")}</dt>
+            <dd className="mt-1 text-ink">
+              <a href={`tel:+${WHATSAPP_NUMBER}`} className="underline underline-offset-2 hover:text-brand">
+                {PHONE_DISPLAY}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold text-ink-soft">{t("whatsapp_reservations")}</dt>
+            <dd className="mt-1 text-ink">
+              <a
+                href={whatsappFloatingUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-location="contact"
+                className="underline underline-offset-2 hover:text-brand"
+              >
+                {WHATSAPP_FLOATING_DISPLAY}
+              </a>
+            </dd>
+          </div>
         </div>
         <div>
           <dt className="text-sm font-semibold text-ink-soft">{t("email")}</dt>
@@ -74,11 +98,16 @@ export default async function ContactPage({
       </dl>
 
       <div>
-        <ExternalButtonLink href={whatsappContactUrl()} variant="whatsapp" data-wa-location="contact">
+        <ExternalButtonLink href={whatsappFloatingUrl()} variant="whatsapp" data-wa-location="contact">
           <WhatsAppIcon className="h-5 w-5" />
           {t("whatsapp")}
         </ExternalButtonLink>
       </div>
+
+      <section className="flex max-w-3xl flex-col gap-2">
+        <h2 className="text-xl font-bold text-ink">{t("about_title")}</h2>
+        <p className="text-ink-soft">{t("about_text")}</p>
+      </section>
     </Container>
   );
 }

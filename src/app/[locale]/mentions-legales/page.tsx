@@ -29,7 +29,17 @@ export default async function MentionsLegalesPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("legal");
-  const content = t.raw("mentions") as LegalContent;
+  const tContact = await getTranslations("contact");
+  const mentions = t.raw("mentions") as LegalContent;
+  // « Qui sommes-nous ? » : même texte que la page Contact (une seule source, namespace
+  // « contact »), placé avant la section Éditeur.
+  const content: LegalContent = {
+    ...mentions,
+    sections: [
+      { heading: tContact("about_title"), paragraphs: [tContact("about_text")] },
+      ...mentions.sections,
+    ],
+  };
 
   return <LegalPage content={content} updated={t("updated")} />;
 }

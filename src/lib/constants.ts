@@ -48,6 +48,9 @@ export function whatsappContactUrl(message?: string) {
 // (+1 829 341 0539), distinct des autres boutons de contact (WHATSAPP_CONTACT_NUMBER).
 export const WHATSAPP_FLOATING_NUMBER = "18293410539";
 
+// Affichage lisible du même numéro (« +1 829 341 0539 »), pour la page Contact.
+export const WHATSAPP_FLOATING_DISPLAY = formatPhoneDisplay(WHATSAPP_FLOATING_NUMBER);
+
 export function whatsappFloatingUrl(message?: string) {
   const base = `https://wa.me/${WHATSAPP_FLOATING_NUMBER}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;

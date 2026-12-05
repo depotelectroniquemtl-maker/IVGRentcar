@@ -364,7 +364,11 @@
     "address": "Dirección",
     "hours": "Horario",
     "email": "Correo electrónico",
-    "hours_value": "Lunes a sábado, de 9:00 a.m. a 7:00 p.m. Domingo cerrado."
+    "hours_value": "Lunes a sábado, de 9:00 a.m. a 7:00 p.m. Domingo cerrado.",
+    "phone": "Teléfono",
+    "whatsapp_reservations": "WhatsApp reservas",
+    "about_title": "¿Quiénes somos?",
+    "about_text": "IVJ Rentcar (IVJ Polanco Rent a Car SRL) es una agencia local de alquiler de carros, quads y pasolas en Las Terrenas, dirigida por Isabel Hulmann Polanco. Isabel también gestiona el instituto Isa Estética, en la misma Plaza Italia; ambas empresas comparten el mismo teléfono. Las reservas de vehículos se hacen únicamente con IVJ Rentcar, en este sitio o por WhatsApp."
   },
   "legal": {
     "updated": "Última actualización: octubre de 2026",
@@ -459,7 +463,8 @@
         {
           "heading": "Editor del sitio",
           "paragraphs": [
-            "El sitio ivjrentcar.com es editado por I.V.J Polanco Rent a Car (nombre comercial: IVJ Rentcar).",
+            "El sitio ivjrentcar.com es editado por IVJ Polanco Rent a Car SRL (nombre comercial: IVJ Rentcar).",
+            "RNC: 132-87003-4",
             "Dirección: {address}",
             "Correo: {email}",
             "Teléfono / WhatsApp: {phone}"
@@ -1007,7 +1012,7 @@
       "field_garante_direccion": "Direccion",
       "field_garante_telefono": "Telefono",
       "nota_no_devolucion": "NOTA: NO HACEMOS DEVOLUCION DE EFECTIVO",
-      "legal_garantia": "Soy el cliente, quien garantiza y asegura que todo lo que esta marcado arriba es correcto, por lo tanto, me comprometo a devolverlo de la misma forma, en caso de no ser asi, tengo que pagar a Sra. Isabel Hulmann Polanco y/o ETICA RENTA CAR el valor del costo de cada accesorio que le falten al vehiculo en el momento de la entrega.",
+      "legal_garantia": "Soy el cliente, quien garantiza y asegura que todo lo que esta marcado arriba es correcto, por lo tanto, me comprometo a devolverlo de la misma forma, en caso de no ser asi, tengo que pagar a Sra. Isabel Hulmann Polanco y/o IVJ Polanco Rent a Car SRL el valor del costo de cada accesorio que le falten al vehiculo en el momento de la entrega.",
       "legal_signature": "Hecho y firmado de buena fe con una original y una copia, en la ciudad de Las Terrenas, Rep. Dom. hoy dia <b>{dia}</b> del mes de <b>{mes}</b> del año <b>{anio}</b> (declarado haber leido el dorso de este contrato)",
       "copia_cliente": "Copia Cliente",
       "copia_compania": "Copia Compañía",

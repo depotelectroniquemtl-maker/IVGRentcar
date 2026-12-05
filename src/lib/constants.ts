@@ -8,7 +8,7 @@ const formatPhoneDisplay = (n: string) =>
   `+${n.slice(0, 1)} ${n.slice(1, 4)} ${n.slice(4, 7)} ${n.slice(7)}`;
 export const PHONE_DISPLAY = formatPhoneDisplay(WHATSAPP_NUMBER);
 
-// Deuxième numéro WhatsApp (+1 514 994 7652), affiché dans le pied de page sous le premier.
+// Deuxième téléphone général (+1 514 994 7652), affiché dans le pied de page sous le premier.
 export const WHATSAPP_NUMBER_2 = "15149947652";
 export const PHONE_2_DISPLAY = formatPhoneDisplay(WHATSAPP_NUMBER_2);
 export const BUSINESS_NAME = "IVJ Rentcar";
@@ -33,10 +33,10 @@ export function whatsappUrl(message?: string) {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-// Numéro WhatsApp Business des boutons de contact du site public (+1 849 449 4922) : boutons du
-// menu, flottant, fiches, réservation, page Contact. Volontairement distinct de WHATSAPP_NUMBER,
-// qui reste celui du pied de page, des mentions légales et des données structurées.
-export const WHATSAPP_CONTACT_NUMBER = "18494494922";
+// Numéro WhatsApp des boutons de contact du site public (fiches, flotte, réservation,
+// conditions, aéroport) : le seul numéro WhatsApp de l'entreprise, +1 829 341 0539 (identique à
+// WHATSAPP_FLOATING_NUMBER). WHATSAPP_NUMBER et WHATSAPP_NUMBER_2 sont des téléphones (appel).
+export const WHATSAPP_CONTACT_NUMBER = "18293410539";
 export const WHATSAPP_CONTACT_DISPLAY = formatPhoneDisplay(WHATSAPP_CONTACT_NUMBER);
 
 export function whatsappContactUrl(message?: string) {
@@ -47,6 +47,9 @@ export function whatsappContactUrl(message?: string) {
 // Numéro du bouton WhatsApp vert flottant, de sa fenêtre de bienvenue et du bouton noir du menu
 // (+1 829 341 0539), distinct des autres boutons de contact (WHATSAPP_CONTACT_NUMBER).
 export const WHATSAPP_FLOATING_NUMBER = "18293410539";
+
+// Affichage lisible du même numéro (« +1 829 341 0539 »), pour la page Contact.
+export const WHATSAPP_FLOATING_DISPLAY = formatPhoneDisplay(WHATSAPP_FLOATING_NUMBER);
 
 export function whatsappFloatingUrl(message?: string) {
   const base = `https://wa.me/${WHATSAPP_FLOATING_NUMBER}`;

@@ -25,7 +25,8 @@
       "admin": "Admin",
       "link_conditions": "Rental conditions",
       "link_legal": "Legal notice",
-      "link_privacy": "Privacy"
+      "link_privacy": "Privacy",
+      "phone": "Phone / WhatsApp"
     },
     "reviews": {
       "summary": "Rated {rating} out of 5 based on {count} Google reviews",
@@ -364,7 +365,11 @@
     "address": "Address",
     "hours": "Hours",
     "email": "Email",
-    "hours_value": "Monday to Saturday, 9:00 am to 7:00 pm. Closed on Sunday."
+    "hours_value": "Monday to Saturday, 9:00 am to 7:00 pm. Closed on Sunday.",
+    "phone": "Phone",
+    "whatsapp_reservations": "Reservations WhatsApp",
+    "about_title": "About us",
+    "about_text": "IVJ Rentcar (IVJ Polanco Rent a Car SRL) is a local car, quad and scooter rental agency in Las Terrenas, run by Isabel Hulmann Polanco. Isabel also manages the Isa Estética beauty institute, in the same Plaza Italia; both businesses share the same phone number. Vehicle bookings are made only with IVJ Rentcar, on this website or on WhatsApp."
   },
   "legal": {
     "updated": "Last updated: October 2026",
@@ -459,10 +464,12 @@
         {
           "heading": "Site publisher",
           "paragraphs": [
-            "The ivjrentcar.com website is published by I.V.J Polanco Rent a Car (trade name: IVJ Rentcar).",
+            "The ivjrentcar.com website is published by IVJ Polanco Rent a Car SRL (trade name: IVJ Rentcar).",
+            "RNC: 132-87003-4",
             "Address: {address}",
             "Email: {email}",
-            "Phone / WhatsApp: {phone}"
+            "Phone / WhatsApp: {phone}",
+            "WhatsApp: {whatsapp}"
           ]
         },
         {
@@ -1007,7 +1014,7 @@
       "field_garante_direccion": "Address",
       "field_garante_telefono": "Phone",
       "nota_no_devolucion": "NOTE: NO CASH REFUNDS",
-      "legal_garantia": "I, the client, guarantee and confirm that everything checked above is correct, and I agree to return the vehicle in the same condition. Should this not be the case, I agree to pay Mrs. Isabel Hulmann Polanco and/or ETICA RENTA CAR the value of any accessory missing from the vehicle at the time of return.",
+      "legal_garantia": "I, the client, guarantee and confirm that everything checked above is correct, and I agree to return the vehicle in the same condition. Should this not be the case, I agree to pay Mrs. Isabel Hulmann Polanco and/or IVJ Polanco Rent a Car SRL the value of any accessory missing from the vehicle at the time of return.",
       "legal_signature": "Made and signed in good faith, in one original and one copy, in the city of Las Terrenas, Dominican Republic, this <b>{dia}</b> day of <b>{mes}</b>, <b>{anio}</b> (having declared that I have read the back of this contract)",
       "copia_cliente": "Client Copy",
       "copia_compania": "Company Copy",

@@ -15,6 +15,9 @@ import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
+// Espaces de noms next-intl utilisés par des composants clients de la vitrine.
+const CLIENT_NAMESPACES = ["site", "cookies", "flotte", "reservar"] as const;
+
 // Fallback uniquement, en espagnol (langue par défaut — cohérent avec la redirection de "/"
 // vers "/es") — chaque page définit son propre generateMetadata avec un titre/description
 // traduits qui prennent le dessus. Comme il n'existe pas de app/layout.tsx partagé au-dessus
@@ -66,7 +69,15 @@ export default async function LocaleLayout({
   // Rend le composant statiquement rendable pour cette locale (recommandé par next-intl).
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  // Seuls les espaces de noms lus par les composants clients publics sont transmis au
+  // navigateur (Header/MobileMenu/Footer/FloatingWhatsApp : « site » ; bandeau et réglages
+  // cookies : « cookies » ; FleetCard : « flotte » ; ReservarForm, AvailabilityCalendar,
+  // PhoneField : « reservar » et « flotte »). Les composants serveur lisent toujours le
+  // dictionnaire complet (i18n/request.ts) ; « admin » (contrat, panneau) n'est jamais envoyé.
+  const allMessages = await getMessages();
+  const messages = Object.fromEntries(
+    CLIENT_NAMESPACES.filter((ns) => ns in allMessages).map((ns) => [ns, allMessages[ns]]),
+  );
 
   // Google Analytics 4 : variable publique lue au BUILD (NEXT_PUBLIC_*). Absente => aucun
   // script, aucun bandeau, aucun lien de gestion des cookies (local, développement).

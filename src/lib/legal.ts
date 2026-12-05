@@ -1,4 +1,4 @@
-import { BUSINESS_ADDRESS, BUSINESS_EMAIL, PHONE_DISPLAY } from "@/lib/constants";
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL, PHONE_DISPLAY, WHATSAPP_FLOATING_DISPLAY } from "@/lib/constants";
 
 // Structure d'une section des pages « Conditions de location », « Mentions légales » et
 // « Confidentialité et cookies » (contenu dans messages/*.json, namespace « legal »).
@@ -18,10 +18,11 @@ export type LegalContent = {
 };
 
 // Les coordonnées viennent de constants.ts (source unique) : les textes traduits n'ont que
-// des jetons {address}, {email}, {phone} remplacés ici — aucune coordonnée recopiée en dur.
+// des jetons {address}, {email}, {phone}, {whatsapp} remplacés ici — aucune coordonnée recopiée en dur.
 export function fillLegalTokens(text: string): string {
   return text
     .replaceAll("{address}", BUSINESS_ADDRESS)
     .replaceAll("{email}", BUSINESS_EMAIL)
-    .replaceAll("{phone}", PHONE_DISPLAY);
+    .replaceAll("{phone}", PHONE_DISPLAY)
+    .replaceAll("{whatsapp}", WHATSAPP_FLOATING_DISPLAY);
 }

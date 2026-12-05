@@ -7,8 +7,10 @@ import {
   BUSINESS_EMAIL,
   PHONE_2_DISPLAY,
   PHONE_DISPLAY,
+  WHATSAPP_FLOATING_DISPLAY,
+  WHATSAPP_NUMBER,
   WHATSAPP_NUMBER_2,
-  whatsappUrl,
+  whatsappFloatingUrl,
 } from "@/lib/constants";
 import { splitLines } from "@/lib/splitLines";
 import { GoogleReviews } from "@/components/site/GoogleReviews";
@@ -104,25 +106,28 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
                 </LocaleLink>
               </li>
               <li>
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-wa-location="footer"
-                  className={LINK_CLASS}
-                >
-                  <span className="break-words">WhatsApp: {PHONE_DISPLAY}</span>
+                <a href={`tel:+${WHATSAPP_NUMBER}`} className={LINK_CLASS}>
+                  <span className="break-words">
+                    {t("footer.phone")}: {PHONE_DISPLAY}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={`tel:+${WHATSAPP_NUMBER_2}`} className={LINK_CLASS}>
+                  <span className="break-words">
+                    {t("footer.phone")}: {PHONE_2_DISPLAY}
+                  </span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER_2}`}
+                  href={whatsappFloatingUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-wa-location="footer"
                   className={LINK_CLASS}
                 >
-                  <span className="break-words">WhatsApp: {PHONE_2_DISPLAY}</span>
+                  <span className="break-words">WhatsApp: {WHATSAPP_FLOATING_DISPLAY}</span>
                 </a>
               </li>
               <li>

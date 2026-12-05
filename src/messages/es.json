@@ -25,7 +25,8 @@
       "admin": "Admin",
       "link_conditions": "Condiciones de alquiler",
       "link_legal": "Aviso legal",
-      "link_privacy": "Privacidad"
+      "link_privacy": "Privacidad",
+      "phone": "Tel. / WhatsApp"
     },
     "reviews": {
       "summary": "Calificación de {rating} sobre 5 según {count} reseñas de Google",
@@ -467,7 +468,8 @@
             "RNC: 132-87003-4",
             "Dirección: {address}",
             "Correo: {email}",
-            "Teléfono / WhatsApp: {phone}"
+            "Tel. / WhatsApp: {phone}",
+            "WhatsApp: {whatsapp}"
           ]
         },
         {

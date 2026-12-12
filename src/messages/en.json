@@ -907,6 +907,8 @@
       "field_deposito": "Deposit (US$)",
       "field_assurance": "Insurance",
       "field_assurance_placeholder": "Policy #, insurer...",
+      "field_masquer_prix_jour": "Hide the price per day on the contract",
+      "field_masquer_prix_jour_hint": "The contract then shows only the total price and the number of days.",
       "field_estado": "Status",
       "field_notas": "Notes",
       "submit_create": "Create reservation",

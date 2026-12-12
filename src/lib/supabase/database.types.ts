@@ -563,6 +563,7 @@ export type Database = {
       reservations: {
         Row: {
           assurance: string | null
+          masquer_prix_jour: boolean
           caution_usd: number | null
           client_id: string
           created_at: string
@@ -584,6 +585,7 @@ export type Database = {
         }
         Insert: {
           assurance?: string | null
+          masquer_prix_jour?: boolean
           caution_usd?: number | null
           client_id: string
           created_at?: string
@@ -605,6 +607,7 @@ export type Database = {
         }
         Update: {
           assurance?: string | null
+          masquer_prix_jour?: boolean
           caution_usd?: number | null
           client_id?: string
           created_at?: string

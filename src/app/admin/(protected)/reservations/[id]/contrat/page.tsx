@@ -68,6 +68,15 @@ export default async function ContratImprimablePage({
     ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(contrat.signe_a))
     : null;
 
+  // Option « Masquer le prix par jour » (migration 0043). Lue à part : si la colonne
+  // n'existe pas encore, la requête échoue seule et le prix par jour reste affiché.
+  const { data: optionContrat } = await supabase
+    .from("reservations")
+    .select("masquer_prix_jour")
+    .eq("id", id)
+    .maybeSingle();
+  const masquerPrixJour = optionContrat?.masquer_prix_jour === true;
+
   // Mêmes fonctions que le formulaire de réservation : jours loués et prix par jour = total ÷ jours.
   const dias = joursLocation(reservation.date_debut, reservation.date_fin);
   const precioPorDia =
@@ -97,6 +106,7 @@ export default async function ContratImprimablePage({
       dateFin: reservation.date_fin,
       diasRentado: dias,
       precioPorDia,
+      masquerPrixJour,
       precioTotal: reservation.prix_total_usd,
       assurance: reservation.assurance,
     },

@@ -39,6 +39,8 @@ type Reservation = {
   prix_total_usd: number | null;
   caution_usd: number | null;
   assurance: string | null;
+  // Absent si la migration 0043 n'est pas encore appliquée : traité comme « non coché ».
+  masquer_prix_jour?: boolean | null;
   notes: string | null;
 };
 
@@ -108,6 +110,8 @@ export function ReservationForm({
   );
   const [caution, setCaution] = useState(reservation?.caution_usd?.toString() ?? "");
   const [assurance, setAssurance] = useState(reservation?.assurance ?? "");
+  const masquerPrixJourInitial = reservation?.masquer_prix_jour ?? false;
+  const [masquerPrixJour, setMasquerPrixJour] = useState(masquerPrixJourInitial);
   const [notes, setNotes] = useState(reservation?.notes ?? "");
 
   const [loading, setLoading] = useState(false);
@@ -271,6 +275,9 @@ export function ReservationForm({
       prix_total_usd: prix.total ? Number(prix.total) : null,
       caution_usd: caution ? Number(caution) : null,
       assurance: assurance.trim() || null,
+      // Envoyé seulement si la case a changé : enregistrer une réservation ne dépend donc
+      // pas de la colonne tant que personne ne coche la case.
+      ...(masquerPrixJour !== masquerPrixJourInitial ? { masquer_prix_jour: masquerPrixJour } : {}),
       notes: notes || null,
       ...(demandeId ? { demande_id: demandeId } : {}),
     };
@@ -521,6 +528,19 @@ export function ReservationForm({
                 placeholder={t("field_assurance_placeholder")}
                 className={inputClass}
               />
+            </label>
+
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={masquerPrixJour}
+                onChange={(e) => setMasquerPrixJour(e.target.checked)}
+                className="mt-0.5 h-4 w-4 rounded border-black/20"
+              />
+              <span>
+                <span className="font-medium text-ink">{t("field_masquer_prix_jour")}</span>
+                <span className="mt-0.5 block text-xs text-ink-soft">{t("field_masquer_prix_jour_hint")}</span>
+              </span>
             </label>
           </Card>
 

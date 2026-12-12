@@ -52,6 +52,8 @@ export type ContratPrintableData = {
     dateFin: string;
     diasRentado: number;
     precioPorDia: number | null;
+    // Case « Masquer le prix par jour » de la réservation.
+    masquerPrixJour?: boolean;
     precioTotal: number | null;
     assurance: string | null;
   };
@@ -145,10 +147,16 @@ export function ContratPrintable({
           />
           <Champ label={t("field_fecha_salida")} value={reservation.dateDebut} />
           <Champ label={t("field_retorno")} value={reservation.dateFin} />
-          <Champ
-            label={t("field_precio_dia")}
-            value={reservation.precioPorDia != null ? `US$ ${reservation.precioPorDia}` : null}
-          />
+          {/* Prix par jour masqué : case vide à la place, pour garder la grille (les autres
+              lignes ne changent pas de colonne). */}
+          {reservation.masquerPrixJour ? (
+            <div aria-hidden="true" />
+          ) : (
+            <Champ
+              label={t("field_precio_dia")}
+              value={reservation.precioPorDia != null ? `US$ ${reservation.precioPorDia}` : null}
+            />
+          )}
           <Champ
             label={t("field_precio_total")}
             value={reservation.precioTotal != null ? `US$ ${reservation.precioTotal}` : null}

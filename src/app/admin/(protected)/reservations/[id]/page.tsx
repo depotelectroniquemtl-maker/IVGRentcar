@@ -30,6 +30,14 @@ export default async function EditarReservaPage({
 
   if (!reservation) notFound();
 
+  // Lu à part : si la migration 0043 n'est pas encore appliquée, cette requête échoue
+  // seule et la case est simplement affichée non cochée, sans casser la page.
+  const { data: optionContrat } = await supabase
+    .from("reservations")
+    .select("masquer_prix_jour")
+    .eq("id", id)
+    .maybeSingle();
+
   // Le véhicule assigné doit rester sélectionnable même s'il a été désactivé depuis —
   // sinon le formulaire d'édition perdrait silencieusement la valeur actuelle.
   const [{ data: clients }, { data: vehicules }, { data: vehiculeActuel }] = await Promise.all([
@@ -95,6 +103,7 @@ export default async function EditarReservaPage({
       vehicules={Array.from(vehiculesById.values())}
       reservation={{
         ...reservation,
+        masquer_prix_jour: optionContrat?.masquer_prix_jour ?? false,
         statut: reservation.statut as "en_attente" | "confirmee" | "annulee",
       }}
     />

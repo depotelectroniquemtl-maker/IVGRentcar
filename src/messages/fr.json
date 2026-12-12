@@ -907,6 +907,8 @@
       "field_deposito": "Dépôt (US$)",
       "field_assurance": "Assurance",
       "field_assurance_placeholder": "N° de police, assureur...",
+      "field_masquer_prix_jour": "Masquer le prix par jour sur le contrat",
+      "field_masquer_prix_jour_hint": "Le contrat affiche alors seulement le prix total et le nombre de jours.",
       "field_estado": "État",
       "field_notas": "Notes",
       "submit_create": "Créer la réservation",

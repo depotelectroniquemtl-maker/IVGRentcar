@@ -11,6 +11,9 @@ import type { AdminLocale } from "@/lib/admin-locale";
 // "Field" vide affiche une ligne à compléter à la main plutôt qu'un tiret, pour rester
 // utilisable comme un vrai formulaire papier si une donnée n'a pas été saisie en amont.
 const BLANC = "_______________";
+// Ligne vide plus courte pour la Caution : son libellé est long en espagnol
+// (« Depósito de garantía ») et la ligne standard déborderait de la colonne.
+const BLANC_COURT = "__________";
 
 type ContratTranslator = Awaited<ReturnType<typeof getAdminTranslator<"admin.contratoImprimible">>>;
 
@@ -150,13 +153,20 @@ export function ContratPrintable({
             label={t("field_precio_total")}
             value={reservation.precioTotal != null ? `US$ ${reservation.precioTotal}` : null}
           />
-          <Champ label={t("field_abono")} value={contrat?.abonoUsd != null ? `US$ ${contrat.abonoUsd}` : null} />
+          {/* Caution (garantie remboursable contre les dégâts) : toujours une ligne vide à
+              remplir à la main. Ne pas la pré-remplir avec reservations.caution_usd : ce
+              champ, libellé « Dépôt » dans le formulaire de réservation, contient souvent
+              l'avance de réservation, pas la caution. */}
+          <Champ label={t("field_caution")} value={BLANC_COURT} />
           <Champ label={t("field_dias_rentado")} value={String(reservation.diasRentado)} />
+          <Champ label={t("field_abono")} value={contrat?.abonoUsd != null ? `US$ ${contrat.abonoUsd}` : null} />
+          <Champ label={t("field_assurance")} value={reservation.assurance} />
+          {/* Case vide au milieu : garde « Solde à payer » dans la colonne de droite, sous l'acompte. */}
+          <div aria-hidden="true" />
           <Champ
             label={t("field_balance")}
             value={contrat?.soldeUsd != null ? `US$ ${contrat.soldeUsd}` : null}
           />
-          <Champ label={t("field_assurance")} value={reservation.assurance} />
         </div>
 
         <div className="relative mt-3 flex items-center justify-between px-4">

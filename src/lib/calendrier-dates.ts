@@ -34,6 +34,13 @@ export function diffDays(a: string, b: string): number {
   return Math.round((toUtc(b).getTime() - toUtc(a).getTime()) / 86_400_000);
 }
 
+// Jours loués d'une réservation : date de fin − date de début, minimum 1 jour. Les heures ne
+// comptent pas. Même règle que la base (calculer_prix_total) : c'est la seule fonction à
+// utiliser côté application (formulaire de réservation, contrat).
+export function joursLocation(dateDebut: string, dateFin: string): number {
+  return Math.max(diffDays(dateDebut, dateFin), 1);
+}
+
 export function addMonths(mois: string, n: number): string {
   const [y, m] = mois.split("-").map(Number);
   const d = new Date(Date.UTC(y, m - 1 + n, 1));

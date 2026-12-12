@@ -7,13 +7,8 @@ import { ContratPrintable } from "@/components/admin/ContratPrintable";
 import { ContratCondicionesPrintable } from "@/components/admin/ContratCondicionesPrintable";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
-
-function joursEntre(dateDebut: string, dateFin: string) {
-  const debut = new Date(dateDebut + "T00:00:00");
-  const fin = new Date(dateFin + "T00:00:00");
-  const jours = Math.round((fin.getTime() - debut.getTime()) / 86400000);
-  return Math.max(jours, 1);
-}
+import { joursLocation } from "@/lib/calendrier-dates";
+import { prixJourDepuisTotal } from "@/lib/prix-reservation";
 
 // Titre de document dédié pour cette page : sert de fallback si l'utilisateur imprime
 // avec les en-têtes/pieds de page du navigateur activés, et surtout Chrome s'en sert
@@ -73,9 +68,10 @@ export default async function ContratImprimablePage({
     ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(contrat.signe_a))
     : null;
 
-  const dias = joursEntre(reservation.date_debut, reservation.date_fin);
+  // Mêmes fonctions que le formulaire de réservation : jours loués et prix par jour = total ÷ jours.
+  const dias = joursLocation(reservation.date_debut, reservation.date_fin);
   const precioPorDia =
-    reservation.prix_total_usd != null ? Math.round((reservation.prix_total_usd / dias) * 100) / 100 : null;
+    reservation.prix_total_usd != null ? prixJourDepuisTotal(reservation.prix_total_usd, dias) : null;
 
   const donnees = {
     signatureClient: contrat?.signature_client ?? null,

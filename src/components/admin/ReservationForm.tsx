@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useReducer, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
-import { formatDate } from "@/lib/calendrier-dates";
+import { formatDate, joursLocation } from "@/lib/calendrier-dates";
+import {
+  erreurPrix,
+  etatInitial,
+  peutRevenirAuto,
+  prixJourAffiche,
+  prixJourDepuisTotal,
+  reducerPrix,
+} from "@/lib/prix-reservation";
 import {
   MARGE_PREPARATION_MINUTES,
   enConflit,
@@ -98,9 +106,6 @@ export function ReservationForm({
   const [statut, setStatut] = useState<(typeof STATUTS)[number]>(
     reservation?.statut ?? "confirmee",
   );
-  const [prixTotal, setPrixTotal] = useState(
-    reservation?.prix_total_usd?.toString() ?? prefill?.prixEstime?.toString() ?? "",
-  );
   const [caution, setCaution] = useState(reservation?.caution_usd?.toString() ?? "");
   const [assurance, setAssurance] = useState(reservation?.assurance ?? "");
   const [notes, setNotes] = useState(reservation?.notes ?? "");
@@ -118,33 +123,36 @@ export function ReservationForm({
     heure_fin: heureFin || null,
   });
 
-  // Prix convenu protégé. Le tarif automatique (calculer_prix_total) est recalculé à chaque
-  // changement de véhicule ou de dates et gardé dans prixAuto. Deux modes :
-  //   - automatique : le prix suit le tarif, et chaque mise à jour est annoncée (jamais en
-  //     silence) ;
-  //   - protégé : le prix a été saisi à la main, ou le prix enregistré diffère du tarif à
-  //     l'ouverture (remise négociée, ancien tarif). Un changement de dates ou de véhicule ne
-  //     le touche alors jamais : un encadré montre le tarif automatique et laisse choisir.
-  // Vider le champ repasse en mode automatique. Sans tarif pour le véhicule (null), le prix
-  // n'est pas modifié et rien n'est affiché.
-  const [prixAuto, setPrixAuto] = useState<number | null>(null);
-  const [protege, setProtege] = useState(false);
-  const [avis, setAvis] = useState<
-    { type: "ecart"; auto: number } | { type: "maj"; avant: number | null; apres: number } | null
-  >(null);
-  const etat = useRef({ prixTotal, protege });
-  etat.current = { prixTotal, protege };
-  // Ouverture : premier calcul pour le véhicule et les dates initiaux. Marquée traitée seulement
-  // quand ce calcul aboutit (le double appel des effets en mode strict ne la consomme pas).
-  const cleInitiale = useRef(`${vehiculeId}|${dateDebut}|${dateFin}`);
-  const ouvertureTraitee = useRef(false);
+  // Nombre de jours : même règle que la base et le contrat (joursLocation). Null tant que les
+  // dates ne sont pas complètes et cohérentes.
+  const jours = dateDebut && dateFin && fechasValidas ? joursLocation(dateDebut, dateFin) : null;
+
+  // Tarification (voir src/lib/prix-reservation.ts) : prix par jour pré-rempli avec le tarif
+  // automatique, prix total = jours × prix par jour, ou total convenu saisi à la main.
+  // À l'ouverture d'une réservation existante, le prix total enregistré n'est jamais recalculé.
+  const [prix, dispatchPrix] = useReducer(
+    reducerPrix,
+    {
+      total: reservation?.prix_total_usd?.toString() ?? prefill?.prixEstime?.toString() ?? "",
+      jours,
+      remplirSiVide: !editing,
+    },
+    etatInitial,
+  );
+  const [tentative, setTentative] = useState(false);
+  const prixJour = prixJourAffiche(prix);
+  const erreurTarif = erreurPrix(prix);
 
   useEffect(() => {
-    const ouverture = !ouvertureTraitee.current && `${vehiculeId}|${dateDebut}|${dateFin}` === cleInitiale.current;
+    dispatchPrix({ type: "jours", jours });
+  }, [jours]);
 
+  // Tarif automatique par jour du véhicule pour ces dates : calculer_prix_total (palier de la
+  // catégorie × jours) ÷ jours. Recalculé à chaque changement de véhicule ou de dates.
+  useEffect(() => {
     const categorieId = vehicules.find((v) => v.id === vehiculeId)?.categorie_id;
-    if (!categorieId || !dateDebut || !dateFin || !fechasValidas) {
-      setPrixAuto(null);
+    if (!categorieId || !dateDebut || !dateFin || jours === null) {
+      dispatchPrix({ type: "auto", autoJour: null });
       return;
     }
 
@@ -158,35 +166,10 @@ export function ReservationForm({
       })
       .then(({ data }) => {
         if (cancelado) return;
-        const ouvertureEnAttente = !ouvertureTraitee.current;
-        ouvertureTraitee.current = true;
-        const auto = typeof data === "number" ? data : null;
-        setPrixAuto(auto);
-        if (auto === null) {
-          setAvis(null);
-          return;
-        }
-        const actuel = etat.current.prixTotal === "" ? null : Number(etat.current.prixTotal);
-
-        // Ouverture (réservation existante ou préremplie) : le prix affiché n'est jamais modifié ;
-        // s'il diffère du tarif, il est considéré comme convenu.
-        if (ouverture) {
-          if (actuel !== null && !memePrix(actuel, auto)) setProtege(true);
-          return;
-        }
-        // Dates changées avant la fin du calcul d'ouverture : un prix déjà présent est
-        // considéré comme convenu (comportement sûr), jamais écrasé.
-        if (ouvertureEnAttente && actuel !== null && !memePrix(actuel, auto)) {
-          setProtege(true);
-          setAvis({ type: "ecart", auto });
-          return;
-        }
-        if (etat.current.protege) {
-          setAvis(actuel !== null && !memePrix(actuel, auto) ? { type: "ecart", auto } : null);
-          return;
-        }
-        setPrixTotal(auto.toString());
-        setAvis(actuel !== null && memePrix(actuel, auto) ? null : { type: "maj", avant: actuel, apres: auto });
+        dispatchPrix({
+          type: "auto",
+          autoJour: typeof data === "number" ? prixJourDepuisTotal(data, jours) : null,
+        });
       });
 
     return () => {
@@ -194,20 +177,6 @@ export function ReservationForm({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vehiculeId, dateDebut, dateFin]);
-
-  function saisirPrix(valeur: string) {
-    setPrixTotal(valeur);
-    setAvis(null);
-    // Une valeur différente du tarif automatique active la protection ; vider le champ ou
-    // retaper exactement le tarif repasse en mode automatique.
-    setProtege(valeur !== "" && (prixAuto === null || !memePrix(Number(valeur), prixAuto)));
-  }
-
-  function utiliserTarifAuto(auto: number) {
-    setPrixTotal(auto.toString());
-    setProtege(false);
-    setAvis(null);
-  }
 
   // Message clair quand le véhicule n'est pas libre : la réservation en conflit est cherchée
   // avec la même règle que la base (2 h de préparation entre retour et livraison). La base
@@ -266,6 +235,8 @@ export function ReservationForm({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!fechasValidas || !heuresValides) return;
+    setTentative(true);
+    if (erreurTarif) return;
 
     setLoading(true);
     setError(null);
@@ -297,7 +268,7 @@ export function ReservationForm({
       ...(!editing || heureFin !== heureFinInitiale ? { heure_fin: heureFin || null } : {}),
       lieu_prise_en_charge: lieu || null,
       statut,
-      prix_total_usd: prixTotal ? Number(prixTotal) : null,
+      prix_total_usd: prix.total ? Number(prix.total) : null,
       caution_usd: caution ? Number(caution) : null,
       assurance: assurance.trim() || null,
       notes: notes || null,
@@ -464,51 +435,70 @@ export function ReservationForm({
 
         <div className="flex flex-col gap-5">
           <Card title={t("section_tarifa")}>
+            <div className="block text-sm">
+              <span className={labelClass}>{t("field_jours")}</span>
+              <output
+                aria-live="polite"
+                data-testid="nombre-jours"
+                className="block w-full rounded-md border border-black/10 bg-black/[0.03] px-3 py-2 font-semibold text-ink"
+              >
+                {jours ?? tCommon("dash")}
+              </output>
+              <span className="mt-1 block text-xs text-ink-soft">{t("field_jours_hint")}</span>
+            </div>
+
+            <label className="block text-sm">
+              <span className={labelClass}>{t("field_prix_jour")}</span>
+              <input
+                type="number"
+                min={0.01}
+                step="0.01"
+                value={prixJour}
+                onChange={(e) => dispatchPrix({ type: "prixJour", valeur: e.target.value })}
+                aria-invalid={erreurTarif === "prix_jour" && (tentative || prixJour !== "")}
+                className={inputClass}
+              />
+              {prix.mode === "total" ? (
+                <span className="mt-1 block text-xs text-ink-soft">{t("prix_convenu_total")}</span>
+              ) : prix.manuel && prix.autoJour !== null ? (
+                <span className="mt-1 block text-xs text-ink-soft">
+                  {t("prix_jour_negocie", { auto: prix.autoJour })}
+                </span>
+              ) : null}
+              {peutRevenirAuto(prix) && (
+                <button
+                  type="button"
+                  onClick={() => dispatchPrix({ type: "revenirAuto" })}
+                  className="mt-1 text-xs font-medium text-ink-soft underline underline-offset-2 hover:text-ink"
+                >
+                  {t("prix_revenir_auto", { auto: prix.autoJour ?? 0 })}
+                </button>
+              )}
+            </label>
+
+            {erreurTarif === "prix_jour" && (tentative || prixJour !== "") && (
+              <p role="alert" className="text-sm text-red-600">
+                {t("error_prix_jour")}
+              </p>
+            )}
+            {erreurTarif === "jours" && tentative && fechasValidas && (
+              <p role="alert" className="text-sm text-red-600">
+                {t("error_jours")}
+              </p>
+            )}
+
             <label className="block text-sm">
               <span className={labelClass}>{t("field_precio")}</span>
               <input
                 type="number"
                 min={0}
                 step="0.01"
-                value={prixTotal}
-                onChange={(e) => saisirPrix(e.target.value)}
+                value={prix.total}
+                onChange={(e) => dispatchPrix({ type: "total", valeur: e.target.value })}
                 className={inputClass}
               />
-              <span className="mt-1 block text-xs text-ink-soft">
-                {protege ? t("prix_convenu_hint") : t("field_precio_hint")}
-              </span>
+              <span className="mt-1 block text-xs text-ink-soft">{t("field_precio_hint")}</span>
             </label>
-
-            {avis?.type === "ecart" && (
-              <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-950">
-                <p>
-                  {t("prix_convenu_ecart", { convenu: Number(prixTotal), auto: avis.auto })}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => utiliserTarifAuto(avis.auto)}
-                    className="rounded-md bg-ink px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-black"
-                  >
-                    {t("prix_utiliser_auto")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAvis(null)}
-                    className="rounded-md border border-amber-400 bg-white px-3 py-1.5 text-xs font-semibold text-amber-950 transition-colors hover:bg-amber-100"
-                  >
-                    {t("prix_garder_convenu")}
-                  </button>
-                </div>
-              </div>
-            )}
-            {avis?.type === "maj" && (
-              <p role="status" className="rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-950">
-                {avis.avant === null
-                  ? t("prix_auto_applique", { apres: avis.apres })
-                  : t("prix_auto_maj", { avant: avis.avant, apres: avis.apres })}
-              </p>
-            )}
 
             <label className="block text-sm">
               <span className={labelClass}>{t("field_deposito")}</span>
@@ -563,9 +553,4 @@ export function ReservationForm({
       </div>
     </form>
   );
-}
-
-// Comparaison au centime près (le champ accepte deux décimales, la base renvoie un numeric).
-function memePrix(a: number, b: number) {
-  return Math.abs(a - b) < 0.005;
 }

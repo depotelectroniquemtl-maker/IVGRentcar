@@ -3,10 +3,18 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
+import { formatDate } from "@/lib/calendrier-dates";
+import {
+  MARGE_PREPARATION_MINUTES,
+  enConflit,
+  expliquerConflit,
+  heuresCoherentes,
+  type PeriodeReservation,
+} from "@/lib/disponibilite";
 
 const STATUTS = ["en_attente", "confirmee", "annulee"] as const;
 
@@ -58,6 +66,7 @@ export function ReservationForm({
   const router = useRouter();
   const t = useTranslations("admin.reservations");
   const tCommon = useTranslations("admin.common");
+  const locale = useLocale();
   const editing = Boolean(reservation);
 
   const STATUT_LABELS: Record<(typeof STATUTS)[number], string> = {
@@ -100,6 +109,14 @@ export function ReservationForm({
   const [error, setError] = useState<string | null>(null);
 
   const fechasValidas = !dateDebut || !dateFin || dateFin >= dateDebut;
+  // Location d'une journée : l'heure de retour ne peut pas précéder la prise en charge
+  // (même contrôle en base : heures_valides_meme_jour).
+  const heuresValides = heuresCoherentes({
+    date_debut: dateDebut,
+    date_fin: dateFin,
+    heure_debut: heureDebut || null,
+    heure_fin: heureFin || null,
+  });
 
   // Prix convenu protégé. Le tarif automatique (calculer_prix_total) est recalculé à chaque
   // changement de véhicule ou de dates et gardé dans prixAuto. Deux modes :
@@ -192,14 +209,83 @@ export function ReservationForm({
     setAvis(null);
   }
 
+  // Message clair quand le véhicule n'est pas libre : la réservation en conflit est cherchée
+  // avec la même règle que la base (2 h de préparation entre retour et livraison). La base
+  // reste l'arbitre final (contrainte pas_de_chevauchement), y compris en cas
+  // d'enregistrements simultanés ; si cette lecture échoue, l'enregistrement est tenté
+  // et la base répond.
+  async function messageConflit(
+    supabase: ReturnType<typeof createClient>,
+    nouvelle: PeriodeReservation,
+  ): Promise<string | null> {
+    const veille = new Date(`${nouvelle.date_debut}T00:00:00Z`);
+    veille.setUTCDate(veille.getUTCDate() - 1);
+    const lendemain = new Date(`${nouvelle.date_fin}T00:00:00Z`);
+    lendemain.setUTCDate(lendemain.getUTCDate() + 1);
+    let requete = supabase
+      .from("reservations")
+      .select("id, date_debut, date_fin, heure_debut, heure_fin")
+      .eq("vehicule_id", vehiculeId)
+      .neq("statut", "annulee")
+      .lte("date_debut", lendemain.toISOString().slice(0, 10))
+      .gte("date_fin", veille.toISOString().slice(0, 10));
+    if (editing) requete = requete.neq("id", reservation!.id);
+    const { data } = await requete;
+    const existante = (data ?? []).find((r) => enConflit(nouvelle, r));
+    if (!existante) return null;
+
+    const jour = (iso: string) => formatDate(iso, locale, { day: "numeric", month: "long" });
+    // Français : « 8 h 00 » ; anglais et espagnol : « 08:00 ».
+    const heure = (h: string) => (locale.startsWith("fr") ? h.replace(/^0(?=\d)/, "").replace(":", " h ") : h);
+    const marge = MARGE_PREPARATION_MINUTES / 60;
+    const e = expliquerConflit(nouvelle, existante);
+    if (e.type === "rendu") {
+      const memeJour = e.retourDate === nouvelle.date_debut && e.possibleDate === e.retourDate;
+      return memeJour
+        ? t("conflit_rendu_meme_jour", { retour: heure(e.retourHeure), possible: heure(e.possibleHeure), marge })
+        : t("conflit_rendu", {
+            retourDate: jour(e.retourDate),
+            retour: heure(e.retourHeure),
+            possibleDate: jour(e.possibleDate),
+            possible: heure(e.possibleHeure),
+            marge,
+          });
+    }
+    if (e.type === "suivante") {
+      return t("conflit_suivante", {
+        debutDate: jour(e.debutDate),
+        debut: heure(e.debutHeure),
+        limiteDate: jour(e.limiteDate),
+        limite: heure(e.limiteHeure),
+        marge,
+      });
+    }
+    return t("conflit_dates", { debut: jour(e.debut), fin: jour(e.fin) });
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!fechasValidas) return;
+    if (!fechasValidas || !heuresValides) return;
 
     setLoading(true);
     setError(null);
 
     const supabase = createClient();
+
+    // Une réservation annulée n'occupe pas le véhicule (exclue de la contrainte en base).
+    if (statut !== "annulee") {
+      const conflit = await messageConflit(supabase, {
+        date_debut: dateDebut,
+        date_fin: dateFin,
+        heure_debut: heureDebut || null,
+        heure_fin: heureFin || null,
+      });
+      if (conflit) {
+        setError(conflit);
+        setLoading(false);
+        return;
+      }
+    }
     // Lien vers la demande d'origine, seulement à la création depuis une demande.
     const demandeId = !editing ? prefill?.demandeId : undefined;
     const payload = {
@@ -250,7 +336,7 @@ export function ReservationForm({
           <Link href="/admin/reservations" className={secondaryLinkClass}>
             {tCommon("cancel")}
           </Link>
-          <button type="submit" disabled={loading || !fechasValidas} className={primaryButtonClass}>
+          <button type="submit" disabled={loading || !fechasValidas || !heuresValides} className={primaryButtonClass}>
             {loading ? tCommon("saving") : editing ? t("save_changes") : t("submit_create")}
           </button>
         </div>
@@ -361,6 +447,8 @@ export function ReservationForm({
                 />
               </label>
             </div>
+
+            {!heuresValides && <p className="text-sm text-red-600">{t("error_heures")}</p>}
 
             <label className="block text-sm">
               <span className={labelClass}>{t("field_lugar")}</span>

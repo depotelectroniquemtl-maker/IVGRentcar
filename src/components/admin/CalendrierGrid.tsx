@@ -356,11 +356,25 @@ export function CalendrierGrid({
                       ]
                         .filter(Boolean)
                         .join(" — ");
+                      // Jour de relève (deux locations le même jour, 2 h de préparation
+                      // entre elles) : la barre qui se termine ce jour-là occupe la moitié
+                      // gauche de la case, celle qui commence la moitié droite, pour que
+                      // les deux restent visibles. Les marges en % se rapportent à la
+                      // largeur de la barre (longueur cases).
+                      const partageDebut =
+                        !avant && liste.some((o) => o !== it && o.fin === it.debut);
+                      const partageFin = !apres && liste.some((o) => o !== it && o.debut === it.fin);
+                      const coinceUnJour = partageDebut && partageFin && longueur === 1;
+                      const demiCase = `calc(${coinceUnJour ? 25 : 100 / (2 * longueur)}% + 1px)`;
                       const style: CSSProperties = {
                         gridRow: 1,
                         gridColumn: `${debutIdx + 2} / span ${longueur}`,
+                        ...(partageDebut ? { marginLeft: demiCase } : {}),
+                        ...(partageFin ? { marginRight: demiCase } : {}),
                       };
-                      const classe = `z-10 mx-px my-1 flex min-w-0 items-center gap-0.5 overflow-hidden border px-1 text-[10px] font-semibold leading-tight ${couleur} ${accent} ${coins}`;
+                      // Location d'un seul jour entre deux relèves : le quart de chaque côté,
+                      // gardée au-dessus de ses voisines.
+                      const classe = `${coinceUnJour ? "z-20" : "z-10"} mx-px my-1 flex min-w-0 items-center gap-0.5 overflow-hidden border px-1 text-[10px] font-semibold leading-tight ${couleur} ${accent} ${coins}`;
                       const contenu = (
                         <>
                           {avant && <span aria-hidden="true">‹</span>}

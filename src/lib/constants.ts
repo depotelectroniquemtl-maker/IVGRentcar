@@ -21,6 +21,11 @@ export const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=IVJ%20Rentcar%20Las%20Terrenas&query_place_id=ChIJU1vGf-77ro4RIzLeBzA-Ep4";
 export const BUSINESS_EMAIL = "contact@ivjrentcar.com";
 
+// Taux de la taxe exigée par le Gouvernement, en pourcentage. Seule source du chiffre affiché
+// dans la clause des conditions du contrat (« {taux} » dans condiciones_items, fr/es/en).
+// Aucun calcul de prix n'ajoute cette taxe : c'est un texte contractuel.
+export const TAUX_TAXE = 18;
+
 // Domaine canonique du site public — utilisé par les metadata (canonical/hreflang/OG),
 // robots.txt, sitemap.xml et le balisage JSON-LD, tous regroupés sur cette seule source.
 export const SITE_URL = "https://ivjrentcar.com";

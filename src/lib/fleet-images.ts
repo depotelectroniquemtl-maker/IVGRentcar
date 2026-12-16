@@ -3,7 +3,7 @@
 // fiche tarifaire — volontairement absents.
 export const FLEET_IMAGES: Record<string, string[]> = {
   Hyundai: ["/fleet/hyundai-i20.jpg"],
-  Changan: ["/fleet/changan.jpg"],
+  Changan: ["/fleet/changan-rouge-las-terrenas-principale.jpg"],
   "Tucson 4x4": ["/fleet/hyundai-tucson-4x4.jpg"],
   "Chevrolet 4x4": ["/fleet/chevrolet-4x4.jpg"],
   "Suzuki XL 7 Personas": ["/fleet/suzuki-black.jpg"],

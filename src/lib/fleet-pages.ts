@@ -83,7 +83,12 @@ export const FLEET_PAGES: Record<FleetPageSlug, FleetPageConfig> = {
   changan: {
     hub: "voitures",
     label: "Changan",
-    photos: [{ src: "/fleet/changan.jpg", width: 1200, height: 800 }],
+    // Photos réelles du véhicule (déc. 2026). Modèle et année non confirmés : absents des noms.
+    photos: [
+      { src: "/fleet/changan-rouge-las-terrenas-principale.jpg", width: 960, height: 720 },
+      { src: "/fleet/changan-rouge-las-terrenas-avant-droit.jpg", width: 840, height: 630 },
+      { src: "/fleet/changan-rouge-las-terrenas-trois-quarts-avant.jpg", width: 912, height: 684 },
+    ],
     related: ["kia-picanto", "kia-seltos"],
   },
   "pasola-175cc": {

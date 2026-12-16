@@ -10,12 +10,16 @@ export function ContratCondicionesPrintable({ t }: { t: ContratTranslator }) {
   const clauses = t.raw("condiciones_items") as string[];
 
   return (
-    <div className="mx-auto w-full max-w-[680px] break-inside-avoid bg-white p-8 text-[10.5px] leading-relaxed text-black print:p-4">
-      <h1 className="border-b-2 border-black pb-3 text-center text-sm font-bold uppercase">
+    // À l'impression, le verso doit tenir sur une seule page Lettre dans les 3 langues
+    // (l'espagnol est le plus long) : pas de marge intérieure en plus de @page (10 mm),
+    // police à 8 pt (minimum demandé par le client), interligne et espaces resserrés.
+    // Marge mesurée : l'espagnol occupe ~810 px sur ~980 px utiles.
+    <div className="mx-auto w-full max-w-[680px] break-inside-avoid bg-white p-8 text-[10.5px] leading-relaxed text-black print:p-0 print:text-[8pt] print:leading-[1.45]">
+      <h1 className="border-b-2 border-black pb-3 text-center text-sm font-bold uppercase print:pb-1.5">
         {t("condiciones_titulo")}
       </h1>
 
-      <ol className="mt-4 flex flex-col gap-3">
+      <ol className="mt-4 flex flex-col gap-3 print:mt-2 print:gap-1.5">
         {clauses.map((clause, i) => (
           <li key={i} className="flex gap-2 text-justify">
             <span className="shrink-0 font-bold">{i + 1}.</span>
@@ -24,7 +28,7 @@ export function ContratCondicionesPrintable({ t }: { t: ContratTranslator }) {
         ))}
       </ol>
 
-      <p className="mt-4 text-justify font-medium">{t("condiciones_cierre")}</p>
+      <p className="mt-4 text-justify font-medium print:mt-2">{t("condiciones_cierre")}</p>
     </div>
   );
 }

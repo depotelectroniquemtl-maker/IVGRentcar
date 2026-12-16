@@ -1,4 +1,5 @@
 import type { getAdminTranslator } from "@/lib/admin-i18n";
+import { TAUX_TAXE } from "@/lib/constants";
 
 type ContratTranslator = Awaited<ReturnType<typeof getAdminTranslator<"admin.contratoImprimible">>>;
 
@@ -7,7 +8,11 @@ type ContratTranslator = Awaited<ReturnType<typeof getAdminTranslator<"admin.con
 // fourni par le client, transcrit tel quel (y compris sa ponctuation d'origine côté
 // espagnol) plutôt que "corrigé" : c'est un texte juridique, pas une simple chaîne d'UI.
 export function ContratCondicionesPrintable({ t }: { t: ContratTranslator }) {
-  const clauses = t.raw("condiciones_items") as string[];
+  // t.raw() ne fait aucune interpolation : le taux de taxe ({taux}) est inséré ici, depuis
+  // la constante unique TAUX_TAXE.
+  const clauses = (t.raw("condiciones_items") as string[]).map((clause) =>
+    clause.replaceAll("{taux}", String(TAUX_TAXE)),
+  );
 
   return (
     // À l'impression, le verso doit tenir sur une seule page Lettre dans les 3 langues

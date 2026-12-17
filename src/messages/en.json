@@ -26,6 +26,7 @@
       "link_conditions": "Rental conditions",
       "link_legal": "Legal notice",
       "link_privacy": "Privacy",
+      "link_guide": "Rental guide",
       "phone": "Phone / WhatsApp"
     },
     "reviews": {
@@ -66,6 +67,10 @@
     "aeroport": {
       "title": "El Catey Airport to Las Terrenas: how to get there | IVJ Rentcar",
       "description": "Las Terrenas is about 35 minutes by car from Samaná El Catey Airport. We have no desk at the airport: vehicles are handed over at our office in Las Terrenas."
+    },
+    "guide": {
+      "title": "Renting a Car in Las Terrenas: Prices, 4x4, License | IVJ Rentcar",
+      "description": "Practical guide to renting a car, 4x4 or ATV in Las Terrenas: daily rates, what is included, deposit, minimum age, driver's license and vehicle pick-up."
     },
     "faq": {
       "title": "Frequently Asked Questions | IVJ Rentcar",
@@ -217,6 +222,57 @@
       { "caption": "The freedom to explore the coast" },
       { "caption": "Beaches waiting to be discovered, at your pace" }
     ]
+  },
+  "guide": {
+    "breadcrumb": "Rental guide",
+    "eyebrow": "Practical guide",
+    "h1": "Renting a car in Las Terrenas: prices, 4x4 and license",
+    "intro": "Everything you need to know before renting a car, 4x4, ATV or scooter from IVJ Rentcar, a local rental agency in Las Terrenas, on the Samaná peninsula (Dominican Republic).",
+    "prix": {
+      "title": "How much does a rental cost in Las Terrenas?",
+      "voitures": "Cars: US$ {min} to US$ {max} per day, depending on the model and rental length.",
+      "quads": "ATVs: US$ {min} to US$ {max} per day, depending on rental length.",
+      "scooters": "Scooter: US$ {min} to US$ {max} per day, depending on rental length.",
+      "paliers": "Prices are daily rates that go down with rental length: one rate for 1 to 3 days, one from 4 days and one from 15 days. The total is the tier's daily rate multiplied by the number of days.",
+      "inclus_title": "What is included and what to plan for",
+      "inclus": [
+        "Unlimited mileage.",
+        "Basic insurance included; full insurance on request (+US$ 12 per day).",
+        "Deposit: US$ 1,000 for the Kia Seltos, US$ 500 for other cars, US$ 300 for ATVs. For the scooter, the amount is confirmed before booking.",
+        "The vehicle must be returned with a full tank; otherwise a US$ 10 fee is charged.",
+        "Returning more than 2 hours late means one extra rental day is charged.",
+        "Card payments accepted. Currencies accepted: US dollars, euros, Canadian dollars and Dominican pesos."
+      ]
+    },
+    "quatre_quatre": {
+      "title": "Do you need a 4x4 in Las Terrenas?",
+      "paragraphs": [
+        "It depends on your itinerary. All our cars are automatic, petrol and air-conditioned, and can be driven anywhere in the Dominican Republic.",
+        "If you want a 4x4, we offer the Hyundai Tucson 4x4: 5 seats, 2 to 3 bags plus small suitcases. ATVs are limited to the Las Terrenas area.",
+        "Not sure? Tell us your itinerary on WhatsApp and we will help you choose the right vehicle for your stay."
+      ],
+      "link": "See the Hyundai Tucson 4x4"
+    },
+    "permis": {
+      "title": "License, minimum age and documents",
+      "points": [
+        "Cars: a valid driver's license and an ID. The driver must be at least 25.",
+        "ATVs: minimum age 16, helmet provided.",
+        "Pasola 175cc scooter: no driver's license required, minimum age 16."
+      ]
+    },
+    "retrait": {
+      "title": "Where do you pick up the vehicle?",
+      "paragraphs": [
+        "Vehicles are handed over and returned at our office: Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas. Hotel delivery is available on request.",
+        "We do not have an airport counter. From Samaná El Catey airport, the drive to Las Terrenas takes about 35 minutes.",
+        "If the vehicle breaks down, contact us on WhatsApp: we send a tow truck."
+      ],
+      "link": "How to get from El Catey airport to Las Terrenas"
+    },
+    "cta_reserver": "Request a vehicle",
+    "cta_whatsapp": "Message us on WhatsApp",
+    "faq_link": "Frequently asked questions"
   },
   "aeroport": {
     "eyebrow": "Practical info",

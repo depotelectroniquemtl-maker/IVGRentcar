@@ -4,8 +4,11 @@ import {
   BUSINESS_HOURS,
   BUSINESS_ID,
   BUSINESS_NAME,
+  BUSINESS_POSTAL_CODE,
   FACEBOOK_URL,
+  GOOGLE_MAPS_CID_URL,
   GOOGLE_MAPS_URL,
+  INSTAGRAM_URL,
   SITE_URL,
   WHATSAPP_NUMBER,
 } from "@/lib/constants";
@@ -35,6 +38,7 @@ export function LocalBusinessJsonLd() {
       streetAddress: "Plaza Italia #22, Avenida Juan Pablo Duarte",
       addressLocality: "Las Terrenas",
       addressRegion: "Samaná",
+      postalCode: BUSINESS_POSTAL_CODE,
       addressCountry: "DO",
     },
     geo: { "@type": "GeoCoordinates", ...BUSINESS_GEO },
@@ -51,7 +55,9 @@ export function LocalBusinessJsonLd() {
       { "@type": "City", name: "Las Terrenas" },
       { "@type": "AdministrativeArea", name: "Samaná" },
     ],
-    sameAs: [FACEBOOK_URL],
+    // Profils officiels : permettent aux moteurs et aux assistants IA (ChatGPT, etc.) de
+    // reconnaître que ces pages décrivent la même entreprise que le site.
+    sameAs: [FACEBOOK_URL, INSTAGRAM_URL, GOOGLE_MAPS_CID_URL],
   };
 
   return (

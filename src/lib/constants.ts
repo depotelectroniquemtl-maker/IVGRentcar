@@ -70,3 +70,10 @@ export const BUSINESS_HOURS = {
   closes: "19:00",
 };
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61574743263900";
+// Compte Instagram de l'entreprise (@rentcar.ivj.lasterrenas), dont la bio renvoie vers ivjrentcar.com.
+export const INSTAGRAM_URL = "https://www.instagram.com/rentcar.ivj.lasterrenas/";
+// Lien permanent de la fiche Google (identifiant CID = partie droite de 0x…:0x9e123e3007de3223 en
+// décimal). Sert aux moteurs et aux assistants IA à relier le site à la fiche Google.
+export const GOOGLE_MAPS_CID_URL = "https://maps.google.com/?cid=11390234783584760355";
+// Code postal de Las Terrenas, tel qu'affiché sur la fiche Google.
+export const BUSINESS_POSTAL_CODE = "32000";

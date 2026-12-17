@@ -67,6 +67,11 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
             </h3>
             <ul className="mt-2 flex flex-col">
               <li>
+                <LocaleLink href="/guide-location-las-terrenas" className={LINK_CLASS}>
+                  {t("footer.link_guide")}
+                </LocaleLink>
+              </li>
+              <li>
                 <LocaleLink href="/conditions" className={LINK_CLASS}>
                   {t("footer.link_conditions")}
                 </LocaleLink>

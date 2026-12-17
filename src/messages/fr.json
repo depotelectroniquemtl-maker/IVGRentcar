@@ -26,6 +26,7 @@
       "link_conditions": "Conditions de location",
       "link_legal": "Mentions légales",
       "link_privacy": "Confidentialité",
+      "link_guide": "Guide de location",
       "phone": "Tél / WhatsApp"
     },
     "reviews": {
@@ -66,6 +67,10 @@
     "aeroport": {
       "title": "Aéroport El Catey – Las Terrenas : comment s'y rendre | IVJ Rentcar",
       "description": "Las Terrenas est à environ 35 minutes en voiture de l'aéroport de Samaná El Catey. Nous n'avons pas de comptoir à l'aéroport : les véhicules sont remis à notre local de Las Terrenas."
+    },
+    "guide": {
+      "title": "Louer une voiture à Las Terrenas : prix, 4x4, permis | IVJ Rentcar",
+      "description": "Guide pratique pour louer une voiture, un 4x4 ou un quad à Las Terrenas : prix par jour, ce qui est inclus, caution, âge minimum, permis et remise du véhicule."
     },
     "faq": {
       "title": "Questions fréquentes | IVJ Rentcar",
@@ -217,6 +222,57 @@
       { "caption": "La liberté de découvrir la côte" },
       { "caption": "Des plages à explorer à votre rythme" }
     ]
+  },
+  "guide": {
+    "breadcrumb": "Guide de location",
+    "eyebrow": "Guide pratique",
+    "h1": "Louer une voiture à Las Terrenas : prix, 4x4 et permis",
+    "intro": "Tout ce qu'il faut savoir avant de louer une voiture, un 4x4, un quad ou un scooter chez IVJ Rentcar, agence locale de location à Las Terrenas, dans la péninsule de Samaná (République dominicaine).",
+    "prix": {
+      "title": "Combien coûte une location à Las Terrenas ?",
+      "voitures": "Voitures : de {min} à {max} US$ par jour, selon le modèle et la durée.",
+      "quads": "Quads : de {min} à {max} US$ par jour, selon la durée.",
+      "scooters": "Scooter : de {min} à {max} US$ par jour, selon la durée.",
+      "paliers": "Le prix est un tarif par jour qui baisse avec la durée : un tarif de 1 à 3 jours, un tarif à partir de 4 jours et un tarif à partir de 15 jours. Le total est le tarif du palier multiplié par le nombre de jours.",
+      "inclus_title": "Ce qui est inclus et ce qu'il faut prévoir",
+      "inclus": [
+        "Kilométrage illimité.",
+        "Assurance de base incluse ; assurance complète sur demande (+12 US$ par jour).",
+        "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour les quads. Pour le scooter, le montant est confirmé avant la réservation.",
+        "Le véhicule est rendu avec le réservoir plein ; sinon, un supplément de 10 US$ est facturé.",
+        "Un retard de plus de 2 heures entraîne la facturation d'un jour de location supplémentaire.",
+        "Paiement par carte accepté. Devises acceptées : dollars américains, euros, dollars canadiens et pesos dominicains."
+      ]
+    },
+    "quatre_quatre": {
+      "title": "Faut-il un 4x4 à Las Terrenas ?",
+      "paragraphs": [
+        "Cela dépend de votre itinéraire. Toutes nos voitures sont automatiques, à essence et climatisées, et peuvent circuler partout en République dominicaine.",
+        "Si vous voulez un 4x4, nous proposons le Hyundai Tucson 4x4 : 5 places, 2 à 3 bagages et de petites valises. Les quads, eux, sont réservés aux alentours de Las Terrenas.",
+        "Vous hésitez ? Décrivez-nous votre itinéraire sur WhatsApp pour choisir le véhicule adapté à votre séjour."
+      ],
+      "link": "Voir le Hyundai Tucson 4x4"
+    },
+    "permis": {
+      "title": "Permis, âge minimum et documents",
+      "points": [
+        "Voitures : un permis de conduire valide et une pièce d'identité. Le conducteur doit avoir au moins 25 ans.",
+        "Quads : 16 ans minimum, casque fourni.",
+        "Scooter Pasola 175cc : permis de conduire non exigé, 16 ans minimum."
+      ]
+    },
+    "retrait": {
+      "title": "Où récupérer le véhicule ?",
+      "paragraphs": [
+        "Les véhicules sont remis et rendus à notre local : Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas. La livraison à l'hôtel est possible sur demande.",
+        "Nous n'avons pas de comptoir à l'aéroport. Depuis l'aéroport de Samaná El Catey, le trajet jusqu'à Las Terrenas dure environ 35 minutes en voiture.",
+        "En cas de panne, contactez-nous sur WhatsApp : nous envoyons une dépanneuse."
+      ],
+      "link": "Comment se rendre de l'aéroport El Catey à Las Terrenas"
+    },
+    "cta_reserver": "Demander un véhicule",
+    "cta_whatsapp": "Écrire sur WhatsApp",
+    "faq_link": "Questions fréquentes"
   },
   "aeroport": {
     "eyebrow": "Infos pratiques",

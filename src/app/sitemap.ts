@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   ...FLEET_HUBS.map((hub) => `/flotte/${hub}`),
   "/las-terrenas",
   "/aeroport-el-catey-las-terrenas",
+  "/guide-location-las-terrenas",
   "/faq",
   "/contact",
   "/reservar",

@@ -26,6 +26,7 @@
       "link_conditions": "Condiciones de alquiler",
       "link_legal": "Aviso legal",
       "link_privacy": "Privacidad",
+      "link_guide": "Guía de alquiler",
       "phone": "Tel. / WhatsApp"
     },
     "reviews": {
@@ -66,6 +67,10 @@
     "aeroport": {
       "title": "Aeropuerto El Catey – Las Terrenas: cómo llegar | IVJ Rentcar",
       "description": "Las Terrenas está a unos 35 minutos en carro del aeropuerto de Samaná El Catey. No tenemos mostrador en el aeropuerto: los vehículos se entregan en nuestro local de Las Terrenas."
+    },
+    "guide": {
+      "title": "Rent car en Las Terrenas: precios, 4x4 y licencia | IVJ Rentcar",
+      "description": "Guía práctica para alquilar un carro, una jeepeta 4x4 o un quad en Las Terrenas: precio por día, qué incluye, depósito, edad mínima, licencia y entrega."
     },
     "faq": {
       "title": "Preguntas frecuentes | IVJ Rentcar",
@@ -217,6 +222,57 @@
       { "caption": "La libertad de recorrer la costa" },
       { "caption": "Playas por descubrir a tu ritmo" }
     ]
+  },
+  "guide": {
+    "breadcrumb": "Guía de alquiler",
+    "eyebrow": "Guía práctica",
+    "h1": "Alquilar un carro en Las Terrenas: precios, 4x4 y licencia",
+    "intro": "Todo lo que hay que saber antes de alquilar un carro, una jeepeta 4x4, un quad o una pasola con IVJ Rentcar, agencia local de alquiler en Las Terrenas, en la península de Samaná (República Dominicana).",
+    "prix": {
+      "title": "¿Cuánto cuesta alquilar en Las Terrenas?",
+      "voitures": "Carros: de US$ {min} a US$ {max} por día, según el modelo y la duración.",
+      "quads": "Quads: de US$ {min} a US$ {max} por día, según la duración.",
+      "scooters": "Pasola: de US$ {min} a US$ {max} por día, según la duración.",
+      "paliers": "El precio es una tarifa por día que baja con la duración: una tarifa de 1 a 3 días, otra desde 4 días y otra desde 15 días. El total es la tarifa del tramo multiplicada por el número de días.",
+      "inclus_title": "Qué incluye y qué hay que prever",
+      "inclus": [
+        "Kilometraje ilimitado.",
+        "Seguro básico incluido; seguro completo a solicitud (+US$ 12 por día).",
+        "Depósito de garantía: US$ 1,000 para el Kia Seltos, US$ 500 para los demás carros, US$ 300 para los quads. Para la pasola, el monto se confirma antes de reservar.",
+        "El vehículo se devuelve con el tanque lleno; si no, se cobra un cargo de US$ 10.",
+        "Un retraso de más de 2 horas conlleva el cobro de un día de alquiler adicional.",
+        "Se acepta el pago con tarjeta. Monedas aceptadas: dólares estadounidenses, euros, dólares canadienses y pesos dominicanos."
+      ]
+    },
+    "quatre_quatre": {
+      "title": "¿Hace falta una 4x4 en Las Terrenas?",
+      "paragraphs": [
+        "Depende de su itinerario. Todos nuestros carros son automáticos, de gasolina y con aire acondicionado, y pueden circular por toda la República Dominicana.",
+        "Si quiere una 4x4, ofrecemos el Hyundai Tucson 4x4: 5 plazas, 2 a 3 maletas y maletas pequeñas. Los quads, en cambio, solo circulan en los alrededores de Las Terrenas.",
+        "¿Tiene dudas? Cuéntenos su itinerario por WhatsApp para elegir el vehículo adecuado para su estadía."
+      ],
+      "link": "Ver el Hyundai Tucson 4x4"
+    },
+    "permis": {
+      "title": "Licencia, edad mínima y documentos",
+      "points": [
+        "Carros: licencia de conducir vigente y un documento de identidad. El conductor debe tener al menos 25 años.",
+        "Quads: edad mínima 16 años, casco incluido.",
+        "Pasola 175cc: no se requiere licencia de conducir, edad mínima 16 años."
+      ]
+    },
+    "retrait": {
+      "title": "¿Dónde se recoge el vehículo?",
+      "paragraphs": [
+        "Los vehículos se entregan y se devuelven en nuestro local: Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas. La entrega en el hotel es posible a solicitud.",
+        "No tenemos mostrador en el aeropuerto. Desde el aeropuerto de Samaná El Catey, el trayecto hasta Las Terrenas dura unos 35 minutos en carro.",
+        "En caso de avería, contáctenos por WhatsApp: enviamos una grúa."
+      ],
+      "link": "Cómo llegar del aeropuerto El Catey a Las Terrenas"
+    },
+    "cta_reserver": "Solicitar un vehículo",
+    "cta_whatsapp": "Escribir por WhatsApp",
+    "faq_link": "Preguntas frecuentes"
   },
   "aeroport": {
     "eyebrow": "Información práctica",

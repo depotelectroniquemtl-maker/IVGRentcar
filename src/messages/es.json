@@ -267,6 +267,26 @@
         }
       },
       {
+        "question": "¿Entregan el vehículo en el hotel?",
+        "answer": "Sí, a solicitud. También puede recogerlo en nuestro local, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas.",
+        "schema": true
+      },
+      {
+        "question": "¿Dónde se puede conducir?",
+        "answer": "Los carros pueden circular por toda la República Dominicana. Los quads se usan solo en los alrededores de Las Terrenas.",
+        "schema": true
+      },
+      {
+        "question": "¿Qué monedas aceptan?",
+        "answer": "Aceptamos dólares estadounidenses, euros, dólares canadienses y pesos dominicanos.",
+        "schema": true
+      },
+      {
+        "question": "¿Qué pasa en caso de avería?",
+        "answer": "En caso de avería, contáctenos por WhatsApp: enviamos una grúa.",
+        "schema": true
+      },
+      {
         "question": "¿Cómo confirmo?",
         "answer": "IVJ confirmará disponibilidad, precio, depósito y pasos para asegurar el vehículo. La confirmación también se hace por correo electrónico."
       },
@@ -396,7 +416,7 @@
             "Cuadriciclos: US$ 300"
           ],
           "after": [
-            "Para la scooter, el monto del depósito se confirma antes de reservar."
+            "Pasola 175cc: sin depósito."
           ]
         },
         {
@@ -412,7 +432,8 @@
         {
           "heading": "Pago",
           "paragraphs": [
-            "Se acepta el pago con tarjeta."
+            "Se acepta el pago con tarjeta.",
+            "Aceptamos dólares estadounidenses, euros, dólares canadienses y pesos dominicanos."
           ]
         },
         {
@@ -426,7 +447,14 @@
           "heading": "Entrega del vehículo",
           "paragraphs": [
             "El vehículo se entrega en nuestro local: {address}",
+            "También podemos entregar el vehículo en su hotel, a solicitud.",
             "No tenemos mostrador en el aeropuerto."
+          ]
+        },
+        {
+          "heading": "¿Dónde se puede conducir?",
+          "paragraphs": [
+            "Los carros pueden circular por toda la República Dominicana. Los quads se usan solo en los alrededores de Las Terrenas."
           ]
         },
         {
@@ -446,6 +474,12 @@
           "heading": "Daños",
           "paragraphs": [
             "En caso de daños al vehículo, se retiene una parte del depósito."
+          ]
+        },
+        {
+          "heading": "En caso de avería",
+          "paragraphs": [
+            "En caso de avería, contáctenos por WhatsApp: enviamos una grúa."
           ]
         },
         {
@@ -1463,6 +1497,9 @@
       "hub_quads": "Alquiler de quads",
       "hub_voitures": "Alquiler de carros",
       "specs_title": "Características",
+      "deposit": "Depósito: {amount}",
+      "no_deposit": "Sin depósito",
+      "insurance": "Seguro básico incluido; seguro completo a solicitud (+12 US$ por día).",
       "prices_title": "Tarifas en US$",
       "price_note": "Precios en dólares (US$) por día, según la duración del alquiler. Los detalles están en la página de Condiciones de alquiler.",
       "reserve": "Reservar",
@@ -1488,8 +1525,7 @@
           "Quad de 4 ruedas, 300cc",
           "Casco incluido",
           "Alquiler mínimo: un día",
-          "Edad mínima: 16 años",
-          "Depósito: US$ 300"
+          "Edad mínima: 16 años"
         ],
         "intro": [
           "El quad de 4 ruedas 300cc tiene capacidad para 2 personas y se alquila desde un día, con el casco incluido. Se retira en nuestro local de Plaza Italia #22, en Las Terrenas, donde también se devuelve.",
@@ -1541,7 +1577,6 @@
           "Modelo 2027, gris plata",
           "Caja automática, gasolina",
           "Aire acondicionado",
-          "Depósito: US$ 500",
           "Edad mínima del conductor: 25 años"
         ],
         "intro": [
@@ -1588,7 +1623,6 @@
         "eyebrow": "Jeepeta · 5 plazas",
         "specs": [
           "Aire acondicionado",
-          "Depósito: US$ 500",
           "Licencia de conducir requerida",
           "Edad mínima del conductor: 25 años"
         ],

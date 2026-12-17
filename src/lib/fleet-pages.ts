@@ -99,6 +99,30 @@ export const FLEET_PAGES: Record<FleetPageSlug, FleetPageConfig> = {
   },
 };
 
+// Caution (garantie contre les dégâts) affichée sur chaque fiche, en US$. Il n'existe aucune
+// caution par véhicule ou par catégorie en base (reservations.caution_usd est une saisie
+// manuelle par réservation) : ces montants publiés vivent donc ici, à garder alignés avec la
+// page Conditions de location (messages/*.json, legal.conditions). null = aucune caution.
+export const FLEET_DEPOSIT_USD: Record<FleetPageSlug, number | null> = {
+  "kia-seltos": 1000,
+  "kia-picanto": 500,
+  "suzuki-xl7": 500,
+  "hyundai-tucson-4x4": 500,
+  changan: 500,
+  "quad-300cc": 300,
+  "pasola-175cc": null,
+};
+
+// Montant en US$ écrit comme sur la page Conditions : « 1 000 US$ », « US$1,000 », « US$ 1,000 ».
+export function formatDepositUsd(amount: number, locale: string): string {
+  if (locale === "fr") {
+    const n = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return `${n}\u00a0US$`;
+  }
+  const n = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return locale === "es" ? `US$ ${n}` : `US$${n}`;
+}
+
 export function isFleetPageSlug(value: string): value is FleetPageSlug {
   return (FLEET_PAGE_SLUGS as readonly string[]).includes(value);
 }

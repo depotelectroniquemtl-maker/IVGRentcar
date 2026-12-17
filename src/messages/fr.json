@@ -267,6 +267,26 @@
         }
       },
       {
+        "question": "Livrez-vous le véhicule à l'hôtel ?",
+        "answer": "Oui, sur demande. Le véhicule peut aussi être récupéré à notre local, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas.",
+        "schema": true
+      },
+      {
+        "question": "Où peut-on rouler ?",
+        "answer": "Les voitures peuvent circuler partout en République dominicaine. Les quads sont réservés aux alentours de Las Terrenas.",
+        "schema": true
+      },
+      {
+        "question": "Quelles devises acceptez-vous ?",
+        "answer": "Nous acceptons les dollars américains, les euros, les dollars canadiens et les pesos dominicains.",
+        "schema": true
+      },
+      {
+        "question": "Que se passe-t-il en cas de panne ?",
+        "answer": "En cas de panne, contactez-nous sur WhatsApp : nous envoyons une dépanneuse.",
+        "schema": true
+      },
+      {
         "question": "Comment confirmer ?",
         "answer": "IVJ confirme la disponibilité, le prix, le dépôt et les étapes de réservation. La confirmation se fait aussi par courriel."
       },
@@ -396,7 +416,7 @@
             "Quads : 300 US$"
           ],
           "after": [
-            "Pour le scooter, le montant de la caution est confirmé avant la réservation."
+            "Pasola 175cc (scooter) : aucune caution."
           ]
         },
         {
@@ -412,7 +432,8 @@
         {
           "heading": "Paiement",
           "paragraphs": [
-            "Le paiement par carte est accepté."
+            "Le paiement par carte est accepté.",
+            "Nous acceptons les dollars américains, les euros, les dollars canadiens et les pesos dominicains."
           ]
         },
         {
@@ -426,7 +447,14 @@
           "heading": "Remise du véhicule",
           "paragraphs": [
             "Le véhicule est remis à notre local : {address}",
+            "Nous pouvons aussi livrer le véhicule à votre hôtel, sur demande.",
             "Nous n'avons pas de comptoir à l'aéroport."
+          ]
+        },
+        {
+          "heading": "Où peut-on rouler ?",
+          "paragraphs": [
+            "Les voitures peuvent circuler partout en République dominicaine. Les quads sont réservés aux alentours de Las Terrenas."
           ]
         },
         {
@@ -446,6 +474,12 @@
           "heading": "Dommages",
           "paragraphs": [
             "En cas de dommages au véhicule, une partie de la caution est retenue."
+          ]
+        },
+        {
+          "heading": "En cas de panne",
+          "paragraphs": [
+            "En cas de panne, contactez-nous sur WhatsApp : nous envoyons une dépanneuse."
           ]
         },
         {
@@ -1463,6 +1497,9 @@
       "hub_quads": "Location de quad",
       "hub_voitures": "Location de voiture",
       "specs_title": "Caractéristiques",
+      "deposit": "Caution : {amount}",
+      "no_deposit": "Aucune caution",
+      "insurance": "Assurance de base incluse ; assurance complète sur demande (+12 US$ par jour).",
       "prices_title": "Tarifs en US$",
       "price_note": "Prix en dollars US par jour, selon la durée de location. Les conditions détaillées figurent sur la page Conditions de location.",
       "reserve": "Réserver",
@@ -1488,8 +1525,7 @@
           "Quad 4 roues, 300cc",
           "Casque fourni",
           "Location minimale : une journée",
-          "Âge minimum : 16 ans",
-          "Caution : 300 US$"
+          "Âge minimum : 16 ans"
         ],
         "intro": [
           "Le quad 4 roues 300cc accueille 2 personnes et se loue à partir d'une journée, casque fourni. Il se récupère à notre local de Plaza Italia #22, à Las Terrenas, où il est aussi rendu.",
@@ -1541,7 +1577,6 @@
           "Modèle 2027, gris argent",
           "Boîte automatique, essence",
           "Climatisation",
-          "Caution : 500 US$",
           "Âge minimum du conducteur : 25 ans"
         ],
         "intro": [
@@ -1588,7 +1623,6 @@
         "eyebrow": "SUV · 5 places",
         "specs": [
           "Climatisation",
-          "Caution : 500 US$",
           "Permis de conduire exigé",
           "Âge minimum du conducteur : 25 ans"
         ],

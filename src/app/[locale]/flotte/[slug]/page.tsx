@@ -14,9 +14,11 @@ import { TierPrices } from "@/components/site/TierPrices";
 import { SITE_URL, whatsappContactUrl } from "@/lib/constants";
 import { getCatalogue } from "@/lib/data/catalogue";
 import {
+  FLEET_DEPOSIT_USD,
   FLEET_PAGES,
   FLEET_PAGE_SLUGS,
   categoryForSlug,
+  formatDepositUsd,
   isFleetPageSlug,
 } from "@/lib/fleet-pages";
 import { routing, type AppLocale } from "@/i18n/routing";
@@ -88,7 +90,15 @@ export default async function FleetVehiclePage({
   const path = `/flotte/${slug}`;
 
   const intro = t.raw(`pages.${slug}.intro`) as string[];
-  const specs = t.raw(`pages.${slug}.specs`) as string[];
+  const deposit = FLEET_DEPOSIT_USD[slug];
+  // Deux lignes communes à toutes les fiches, après les caractéristiques propres au véhicule.
+  const specs = [
+    ...(t.raw(`pages.${slug}.specs`) as string[]),
+    deposit !== null
+      ? t("ui.deposit", { amount: formatDepositUsd(deposit, locale) })
+      : t("ui.no_deposit"),
+    t("ui.insurance"),
+  ];
   const alts = t.raw(`pages.${slug}.alts`) as string[];
   // Les réponses mentionnant la capacité n'existent que si la base la fournit.
   const faq = (t.raw(`pages.${slug}.faq`) as { question: string; answer: string }[])

@@ -267,6 +267,26 @@
         }
       },
       {
+        "question": "Do you deliver to my hotel?",
+        "answer": "Yes, on request. You can also pick up the vehicle at our office, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas.",
+        "schema": true
+      },
+      {
+        "question": "Where can I drive?",
+        "answer": "Cars can be driven anywhere in the Dominican Republic. Quads are limited to the Las Terrenas area.",
+        "schema": true
+      },
+      {
+        "question": "Which currencies do you accept?",
+        "answer": "We accept US dollars, euros, Canadian dollars and Dominican pesos.",
+        "schema": true
+      },
+      {
+        "question": "What happens if the vehicle breaks down?",
+        "answer": "If the vehicle breaks down, contact us on WhatsApp: we send a tow truck.",
+        "schema": true
+      },
+      {
         "question": "How do I confirm my reservation?",
         "answer": "After your request, IVJ will confirm availability, total price, deposit and the steps required to secure the vehicle. Confirmation is also sent by email."
       },
@@ -396,7 +416,7 @@
             "Quads: US$300"
           ],
           "after": [
-            "For the scooter, the deposit amount is confirmed before booking."
+            "Pasola 175cc (scooter): no deposit."
           ]
         },
         {
@@ -412,7 +432,8 @@
         {
           "heading": "Payment",
           "paragraphs": [
-            "Card payments are accepted."
+            "Card payments are accepted.",
+            "We accept US dollars, euros, Canadian dollars and Dominican pesos."
           ]
         },
         {
@@ -426,7 +447,14 @@
           "heading": "Vehicle pickup",
           "paragraphs": [
             "The vehicle is handed over at our office: {address}",
+            "We can also deliver the vehicle to your hotel, on request.",
             "We do not have a desk at the airport."
+          ]
+        },
+        {
+          "heading": "Where can you drive?",
+          "paragraphs": [
+            "Cars can be driven anywhere in the Dominican Republic. Quads are limited to the Las Terrenas area."
           ]
         },
         {
@@ -446,6 +474,12 @@
           "heading": "Damage",
           "paragraphs": [
             "If the vehicle is damaged, part of the security deposit is withheld."
+          ]
+        },
+        {
+          "heading": "In case of breakdown",
+          "paragraphs": [
+            "If the vehicle breaks down, contact us on WhatsApp: we send a tow truck."
           ]
         },
         {
@@ -1463,6 +1497,9 @@
       "hub_quads": "Quad rental",
       "hub_voitures": "Car rental",
       "specs_title": "Key facts",
+      "deposit": "Deposit: {amount}",
+      "no_deposit": "No deposit",
+      "insurance": "Basic insurance included; full insurance on request (+US$12 per day).",
       "prices_title": "Rates in US$",
       "price_note": "Prices in US dollars per day, depending on rental length. Full details are on the Rental conditions page.",
       "reserve": "Book now",
@@ -1488,8 +1525,7 @@
           "4-wheel quad, 300cc",
           "Helmet provided",
           "Minimum rental: one day",
-          "Minimum age: 16",
-          "Deposit: US$ 300"
+          "Minimum age: 16"
         ],
         "intro": [
           "The 300cc four-wheel quad seats 2 people and is rented from one day, helmet provided. You pick it up at our office on Plaza Italia #22 in Las Terrenas and bring it back there.",
@@ -1541,7 +1577,6 @@
           "2027 model, silver grey",
           "Automatic gearbox, petrol",
           "Air conditioning",
-          "Deposit: US$500",
           "Minimum driver age: 25"
         ],
         "intro": [
@@ -1588,7 +1623,6 @@
         "eyebrow": "SUV · 5 seats",
         "specs": [
           "Air conditioning",
-          "Deposit: US$500",
           "Driver's license required",
           "Minimum driver age: 25"
         ],

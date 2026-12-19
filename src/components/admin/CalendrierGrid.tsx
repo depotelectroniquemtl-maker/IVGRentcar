@@ -169,6 +169,47 @@ export function CalendrierGrid({
 
   const stickyCell = "sticky left-0 z-20 border-r border-black/10";
 
+  // Ligne de synthèse d'un groupe : véhicules libres par jour. « distincte » : fond bleu
+  // clair et trait supérieur, pour la ligne Quads placée en bas du tableau.
+  const ligneLibres = (groupe: CalendrierGroupe, distincte = false) => (
+    <div
+      key={`libres-${groupe.cle}`}
+      className={`grid border-b border-black/10 ${
+        distincte ? "border-t-2 border-t-sky-300 bg-sky-50" : "bg-black/[0.02]"
+      }`}
+      style={rowStyle}
+    >
+      <div
+        className={`${stickyCell} flex items-center gap-1 truncate ${
+          distincte ? "bg-sky-100" : "bg-[#fafafa]"
+        } px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-ink`}
+      >
+        {groupeLabel[groupe.cle]}
+        <span className="font-medium normal-case tracking-normal text-ink-soft">
+          · {t("free_row")}
+        </span>
+      </div>
+      {jours.map((jour) => {
+        const libres = groupe.vehicules.filter((v) => !occupe[v.id]?.has(jour)).length;
+        return (
+          <div
+            key={jour}
+            aria-label={t("free_aria", { count: libres, date: fmtLong(jour) })}
+            className={`flex items-center justify-center border-l border-black/5 py-1.5 font-semibold tabular-nums ${fondJour(
+              jour,
+            )} ${libres === 0 ? "text-red-600" : "text-ink-soft"}`}
+          >
+            {libres}
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  // La ligne « QUADS · libres » est affichée tout en bas du tableau, sous tous les
+  // véhicules ; les autres groupes gardent leur ligne en tête de groupe.
+  const groupeQuads = groupes.find((g) => g.cle === "quads");
+
   return (
     <div className="flex flex-col gap-4">
       <div
@@ -238,31 +279,7 @@ export function CalendrierGrid({
           )}
           {groupes.map((groupe) => (
             <div key={groupe.cle}>
-              {/* Ligne de synthèse du groupe : véhicules libres par jour */}
-              <div className="grid border-b border-black/10 bg-black/[0.02]" style={rowStyle}>
-                <div
-                  className={`${stickyCell} flex items-center gap-1 truncate bg-[#fafafa] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-ink`}
-                >
-                  {groupeLabel[groupe.cle]}
-                  <span className="font-medium normal-case tracking-normal text-ink-soft">
-                    · {t("free_row")}
-                  </span>
-                </div>
-                {jours.map((jour) => {
-                  const libres = groupe.vehicules.filter((v) => !occupe[v.id]?.has(jour)).length;
-                  return (
-                    <div
-                      key={jour}
-                      aria-label={t("free_aria", { count: libres, date: fmtLong(jour) })}
-                      className={`flex items-center justify-center border-l border-black/5 py-1.5 font-semibold tabular-nums ${fondJour(
-                        jour,
-                      )} ${libres === 0 ? "text-red-600" : "text-ink-soft"}`}
-                    >
-                      {libres}
-                    </div>
-                  );
-                })}
-              </div>
+              {groupe.cle !== "quads" && ligneLibres(groupe)}
 
               {groupe.vehicules.map((v) => {
                 const liste = intervalles[v.id] ?? [];
@@ -413,6 +430,7 @@ export function CalendrierGrid({
               })}
             </div>
           ))}
+          {groupeQuads && ligneLibres(groupeQuads, true)}
 
           </div>
 

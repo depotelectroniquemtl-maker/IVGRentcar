@@ -180,6 +180,10 @@ export default async function CalendrierPage({
 
   // Navigation : liens d'URL (vue, début ou mois, filtre).
   const moisCourant = start.slice(0, 7);
+  // Noms des 12 mois dans la langue de l'admin, pour le sélecteur de mois.
+  const moisNoms = Array.from({ length: 12 }, (_, i) =>
+    majuscule(formatDate(`2000-${String(i + 1).padStart(2, "0")}-01`, locale, { month: "long" })),
+  );
   function href(p: { vue?: CalendrierVue; start?: string; mois?: string; filtre?: Filtre }) {
     const v = p.vue ?? vue;
     const q = new URLSearchParams();
@@ -241,6 +245,18 @@ export default async function CalendrierPage({
           <Link href={precedent} aria-label={t("prev_aria")} title={t("prev_aria")} className={boutonClass}>
             ←
           </Link>
+          <CalendrierMoisPicker
+            value={moisCourant}
+            today={today.slice(0, 7)}
+            filtre={filtre}
+            moisNoms={moisNoms}
+            labels={{
+              ouvrir: t("month_picker"),
+              anneePrecedente: t("prev_year"),
+              anneeSuivante: t("next_year"),
+              ceMois: t("this_month"),
+            }}
+          />
           <Link href={suivant} aria-label={t("next_aria")} title={t("next_aria")} className={boutonClass}>
             →
           </Link>
@@ -261,8 +277,6 @@ export default async function CalendrierPage({
             </Link>
           ))}
         </nav>
-
-        <CalendrierMoisPicker value={moisCourant} filtre={filtre} label={t("month_picker")} />
 
         <nav
           aria-label={t("filters_aria")}

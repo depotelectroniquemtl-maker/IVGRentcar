@@ -237,7 +237,7 @@
       "inclus_title": "What is included and what to plan for",
       "inclus": [
         "Unlimited mileage.",
-        "Basic insurance included; full insurance on request (+US$ 15 per day).",
+        "Basic insurance included; full insurance on request.",
         "Deposit: US$ 1,000 for the Kia Seltos, US$ 500 for other cars, US$ 300 for ATVs. For the scooter, the amount is confirmed before booking.",
         "The vehicle must be returned with a full tank; otherwise a US$ 10 fee is charged.",
         "Returning more than 2 hours late means one extra rental day is charged.",
@@ -1558,7 +1558,7 @@
       "specs_title": "Key facts",
       "deposit": "Deposit: {amount}",
       "no_deposit": "No deposit",
-      "insurance": "Basic insurance included; full insurance on request (+US$15 per day).",
+      "insurance": "Basic insurance included; full insurance on request.",
       "prices_title": "Rates in US$",
       "price_note": "Prices in US dollars per day, depending on rental length. Full details are on the Rental conditions page.",
       "reserve": "Book now",

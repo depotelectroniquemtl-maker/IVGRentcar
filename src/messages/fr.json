@@ -237,7 +237,7 @@
       "inclus_title": "Ce qui est inclus et ce qu'il faut prévoir",
       "inclus": [
         "Kilométrage illimité.",
-        "Assurance de base incluse ; assurance complète sur demande (+15 US$ par jour).",
+        "Assurance de base incluse ; assurance complète sur demande.",
         "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour les quads. Pour le scooter, le montant est confirmé avant la réservation.",
         "Le véhicule est rendu avec le réservoir plein ; sinon, un supplément de 10 US$ est facturé.",
         "Un retard de plus de 2 heures entraîne la facturation d'un jour de location supplémentaire.",
@@ -1558,7 +1558,7 @@
       "specs_title": "Caractéristiques",
       "deposit": "Caution : {amount}",
       "no_deposit": "Aucune caution",
-      "insurance": "Assurance de base incluse ; assurance complète sur demande (+15 US$ par jour).",
+      "insurance": "Assurance de base incluse ; assurance complète sur demande.",
       "prices_title": "Tarifs en US$",
       "price_note": "Prix en dollars US par jour, selon la durée de location. Les conditions détaillées figurent sur la page Conditions de location.",
       "reserve": "Réserver",

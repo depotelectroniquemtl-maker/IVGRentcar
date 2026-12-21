@@ -4,10 +4,9 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator, getContratTranslator } from "@/lib/admin-i18n";
 import { ContratImpression } from "@/components/admin/ContratImpression";
-import { NOMS_MODELES } from "@/components/admin/ContratViergeBouton";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
-import { isModeleContrat, numeroContratVierge } from "@/lib/contrat-accessoires";
+import { NOMS_MODELES, isModeleContrat, numeroContratVierge } from "@/lib/contrat-accessoires";
 
 // Contrat vierge déjà numéroté (table contrats_vierges) : recto + verso en espagnol,
 // champs vides, signature d'Isabel. Ouvrir ou réimprimer cette page ne crée rien.

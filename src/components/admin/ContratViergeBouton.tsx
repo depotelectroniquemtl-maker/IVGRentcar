@@ -4,15 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
-import { MODELES_CONTRAT, type ModeleContrat } from "@/lib/contrat-accessoires";
+import { MODELES_CONTRAT, NOMS_MODELES, type ModeleContrat } from "@/lib/contrat-accessoires";
 import { inputClass, secondaryLinkClass } from "@/components/admin/form-ui";
-
-// Noms des modèles tels qu'imprimés (contrat en espagnol), identiques dans les 3 langues.
-export const NOMS_MODELES: Record<ModeleContrat, string> = {
-  automovil: "Automóvil",
-  quad: "Quad",
-  pasola: "Pasola",
-};
 
 // « Imprimir contrato en blanco » : attribue un numéro unique (table contrats_vierges,
 // V-0001…) puis ouvre la page imprimable de ce contrat vierge. Aucune réservation ni

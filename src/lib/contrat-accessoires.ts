@@ -65,6 +65,15 @@ export function isModeleContrat(value: unknown): value is ModeleContrat {
   return typeof value === "string" && (MODELES_CONTRAT as readonly string[]).includes(value);
 }
 
+// Noms des modèles tels qu'imprimés (contrat en espagnol), identiques dans les 3 langues.
+// Ici et non dans ContratViergeBouton : une constante exportée d'un module "use client"
+// n'est pas lisible depuis un Server Component (page Réservations, page contrat vierge).
+export const NOMS_MODELES: Record<ModeleContrat, string> = {
+  automovil: "Automóvil",
+  quad: "Quad",
+  pasola: "Pasola",
+};
+
 // Repli sur le modèle automobile pour toute valeur absente ou inconnue.
 export function modeleContratDeType(type: string | null | undefined): ModeleContrat {
   if (type === "quad") return "quad";

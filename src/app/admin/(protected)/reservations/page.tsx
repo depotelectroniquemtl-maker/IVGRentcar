@@ -5,8 +5,8 @@ import { EditRowLink, Pill, StatCard, tableCardClass, thClass, theadClass, trCla
 import { SearchInput } from "@/components/admin/SearchInput";
 import { Pagination } from "@/components/admin/Pagination";
 import { RetournerReservationButton } from "@/components/admin/RetournerReservationButton";
-import { ContratViergeBouton, NOMS_MODELES } from "@/components/admin/ContratViergeBouton";
-import { isModeleContrat, numeroContratVierge } from "@/lib/contrat-accessoires";
+import { ContratViergeBouton } from "@/components/admin/ContratViergeBouton";
+import { NOMS_MODELES, isModeleContrat, numeroContratVierge } from "@/lib/contrat-accessoires";
 import { FASE_BADGE_CLASSES, calcularFase } from "@/lib/reservation-fase";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 

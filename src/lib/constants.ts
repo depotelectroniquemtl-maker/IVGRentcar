@@ -12,6 +12,9 @@ export const PHONE_DISPLAY = formatPhoneDisplay(WHATSAPP_NUMBER);
 export const WHATSAPP_NUMBER_2 = "15149947652";
 export const PHONE_2_DISPLAY = formatPhoneDisplay(WHATSAPP_NUMBER_2);
 export const BUSINESS_NAME = "IVJ Rentcar";
+// RNC (numéro fiscal dominicain) de IVJ Polanco Rent a Car SRL, affiché en haut du contrat.
+// Le même numéro est écrit en dur dans les Mentions légales (src/messages/*.json).
+export const BUSINESS_RNC = "132-87003-4";
 
 // Fiche Google : valeurs statiques saisies à la main (note sur 5, nombre d'avis). À mettre à
 // jour ici quand les avis changent. Affichées par GoogleReviews ; jamais dans le JSON-LD.

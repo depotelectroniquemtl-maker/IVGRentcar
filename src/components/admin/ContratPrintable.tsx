@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ACCESSOIRES_CONTRAT, NIVEAUX_ESSENCE } from "@/lib/contrat-accessoires";
 import type { getAdminTranslator } from "@/lib/admin-i18n";
 import type { AdminLocale } from "@/lib/admin-locale";
+import { BUSINESS_ADDRESS, BUSINESS_RNC } from "@/lib/constants";
 
 // Reproduit le contrat papier I.V.J Rent A Car — contenu et libellés fixés par le client
 // (relecture du document original). Le texte suit désormais la langue admin sélectionnée
@@ -98,6 +99,8 @@ export function ContratPrintable({
         <div className="text-right">
           <p className="text-sm font-bold">TU CONFIANZA EN EL VOLANTE</p>
           <p className="mt-0.5">📞 849-205-2571 · Isabel Hulmann Polanco</p>
+          <p className="mt-0.5">{BUSINESS_ADDRESS}</p>
+          <p className="mt-0.5">RNC: {BUSINESS_RNC}</p>
           <p className="mt-1.5 text-base font-bold">{t("numero_contrat", { numero })}</p>
         </div>
       </div>

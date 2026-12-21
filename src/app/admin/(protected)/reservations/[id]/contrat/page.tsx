@@ -83,6 +83,7 @@ export default async function ContratImprimablePage({
     reservation.prix_total_usd != null ? prixJourDepuisTotal(reservation.prix_total_usd, dias) : null;
 
   const donnees = {
+    numero: reservation.numero,
     signatureClient: contrat?.signature_client ?? null,
     cliente: {
       nom: reservation.clients.nom,

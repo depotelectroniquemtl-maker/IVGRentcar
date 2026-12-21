@@ -1121,6 +1121,7 @@
       "legal_signature": "Hecho y firmado de buena fe con una original y una copia, en la ciudad de Las Terrenas, Rep. Dom. hoy dia <b>{dia}</b> del mes de <b>{mes}</b> del año <b>{anio}</b> (declarado haber leido el dorso de este contrato)",
       "copia_cliente": "Copia Cliente",
       "copia_compania": "Copia Compañía",
+      "numero_contrat": "Contrato N.º {numero}",
       "signature_cliente": "Cliente",
       "signature_garante": "Garante",
       "signature_rentado_por": "Rentado por",

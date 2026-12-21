@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ACCESSOIRES_CONTRAT, NIVEAUX_ESSENCE } from "@/lib/contrat-accessoires";
 import type { getAdminTranslator } from "@/lib/admin-i18n";
 import type { AdminLocale } from "@/lib/admin-locale";
+import { BUSINESS_ADDRESS, BUSINESS_RNC } from "@/lib/constants";
 
 // Reproduit le contrat papier I.V.J Rent A Car — contenu et libellés fixés par le client
 // (relecture du document original). Le texte suit désormais la langue admin sélectionnée
@@ -29,6 +30,9 @@ function Champ({ label, value, extra }: { label: string; value?: string | null; 
 
 export type ContratPrintableData = {
   copyLabel: "cliente" | "compania";
+  // Numéro du contrat = numéro de la réservation (reservations.numero, 1 contrat par
+  // réservation) : le même que dans le nom du PDF « Contrato IVJ #142 - … ».
+  numero: number;
   signatureClient: string | null;
   cliente: {
     nom: string;
@@ -81,7 +85,7 @@ export function ContratPrintable({
   t: ContratTranslator;
   locale: AdminLocale;
 }) {
-  const { cliente, vehicule, reservation, contrat, copyLabel, signatureClient } = data;
+  const { numero, cliente, vehicule, reservation, contrat, copyLabel, signatureClient } = data;
 
   const fechaSalida = new Date(reservation.dateDebut + "T00:00:00");
   const dia = fechaSalida.getDate();
@@ -95,6 +99,9 @@ export function ContratPrintable({
         <div className="text-right">
           <p className="text-sm font-bold">TU CONFIANZA EN EL VOLANTE</p>
           <p className="mt-0.5">📞 849-205-2571 · Isabel Hulmann Polanco</p>
+          <p className="mt-0.5">{BUSINESS_ADDRESS}</p>
+          <p className="mt-0.5">RNC: {BUSINESS_RNC}</p>
+          <p className="mt-1.5 text-base font-bold">{t("numero_contrat", { numero })}</p>
         </div>
       </div>
 

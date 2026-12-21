@@ -1121,6 +1121,7 @@
       "legal_signature": "Made and signed in good faith, in one original and one copy, in the city of Las Terrenas, Dominican Republic, this <b>{dia}</b> day of <b>{mes}</b>, <b>{anio}</b> (having declared that I have read the back of this contract)",
       "copia_cliente": "Client Copy",
       "copia_compania": "Company Copy",
+      "numero_contrat": "Contract No. {numero}",
       "signature_cliente": "Client",
       "signature_garante": "Guarantor",
       "signature_rentado_por": "Rented by",

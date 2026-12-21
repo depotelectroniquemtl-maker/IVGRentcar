@@ -1,38 +1,53 @@
 import Image from "next/image";
-import { ACCESSOIRES_CONTRAT, NIVEAUX_ESSENCE } from "@/lib/contrat-accessoires";
-import type { getAdminTranslator } from "@/lib/admin-i18n";
-import type { AdminLocale } from "@/lib/admin-locale";
-import { BUSINESS_ADDRESS, BUSINESS_RNC } from "@/lib/constants";
+import type { ReactNode } from "react";
+import {
+  NIVEAUX_ESSENCE,
+  accessoiresDuModele,
+  type ModeleContrat,
+} from "@/lib/contrat-accessoires";
+import type { getContratTranslator } from "@/lib/admin-i18n";
+import { BUSINESS_RNC } from "@/lib/constants";
+import { DessinVehicule, type VueVehicule } from "@/components/admin/contrat-dessins";
+import { LIBELLES_CONTRAT as L, mentionNumero, titreContrat } from "@/lib/contrat-libelles";
 
-// Reproduit le contrat papier I.V.J Rent A Car — contenu et libellés fixés par le client
-// (relecture du document original). Le texte suit désormais la langue admin sélectionnée
-// (admin_locale, même mécanisme que le reste du panneau) via le traducteur "t" passé en
-// prop — seul le slogan de marque "TU CONFIANZA EN EL VOLANTE" reste figé dans les 3
-// langues, c'est une identité de marque intégrée au logo, pas une phrase d'interface. Un
-// "Field" vide affiche une ligne à compléter à la main plutôt qu'un tiret, pour rester
-// utilisable comme un vrai formulaire papier si une donnée n'a pas été saisie en amont.
-const BLANC = "_______________";
-// Ligne vide plus courte pour la Caution : son libellé est long en espagnol
-// (« Depósito de garantía ») et la ligne standard déborderait de la colonne.
-const BLANC_COURT = "__________";
+// Recto du contrat de location IVJ : un seul composant pour les 3 modèles (automobile,
+// quad, pasola), une configuration par modèle (titre, champs client, zone d'usage,
+// caution, accessoires, dessins). Toujours imprimé en espagnol (libellés de
+// contrat-libelles.ts, textes juridiques via getContratTranslator),
+// en noir et blanc, sur une page US Letter. Trois tailles de texte seulement :
+// titre (11 pt), valeurs et titres de section (8,5 pt), libellés (7 pt).
+//
+// Les textes juridiques (nota_no_devolucion, legal_garantia, legal_signature) sont repris
+// mot pour mot. Aucun montant n'est calculé ici : tout vient de la page appelante.
 
-type ContratTranslator = Awaited<ReturnType<typeof getAdminTranslator<"admin.contratoImprimible">>>;
+export type ContratTranslator = ReturnType<typeof getContratTranslator>;
 
-function Champ({ label, value, extra }: { label: string; value?: string | null; extra?: string }) {
-  return (
-    <div className="flex items-baseline gap-1 border-b border-black/20 pb-0.5">
-      <span className="shrink-0 text-black/60">{label}:</span>
-      <span className="flex-1 font-medium">{value || BLANC}</span>
-      {extra && <span className="shrink-0 text-[10px] text-black/50">{extra}</span>}
-    </div>
-  );
-}
+// Coordonnées propres au contrat imprimé (ne modifient pas les paramètres du site).
+const ENTREPRISE = {
+  raisonSociale: "IVJ Polanco Rent a Car SRL",
+  gerante: "Isabel Hulmann Polanco",
+  adresse: "Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas",
+  adresseCourte: "Plaza Italia #22, Las Terrenas",
+  telephone: "+1 849 205 2571",
+  whatsapp: "+1 829 341 0539",
+  site: "ivjrentcar.com",
+};
+
+const CONFIG: Record<
+  ModeleContrat,
+  { deuxRoues: boolean; zoneUsage: boolean; cautionNonApplicable: boolean }
+> = {
+  automovil: { deuxRoues: false, zoneUsage: false, cautionNonApplicable: false },
+  quad: { deuxRoues: true, zoneUsage: true, cautionNonApplicable: false },
+  pasola: { deuxRoues: true, zoneUsage: false, cautionNonApplicable: true },
+};
 
 export type ContratPrintableData = {
-  copyLabel: "cliente" | "compania";
-  // Numéro du contrat = numéro de la réservation (reservations.numero, 1 contrat par
-  // réservation) : le même que dans le nom du PDF « Contrato IVJ #142 - … ».
-  numero: number;
+  modele: ModeleContrat;
+  // Numéro déjà formaté : numéro de réservation (« 142 ») ou de contrat vierge (« V-0001 »).
+  numero: string;
+  // Copie imprimée : la case correspondante est cochée. null = contrat vierge, aucune case.
+  copyLabel: "cliente" | "compania" | null;
   signatureClient: string | null;
   cliente: {
     nom: string;
@@ -45,22 +60,24 @@ export type ContratPrintableData = {
     passeportExpiration: string | null;
     numeroPermis: string | null;
     permisExpiration: string | null;
-  };
+  } | null;
   vehicule: {
     categorieNom: string;
     plaque: string | null;
     couleur: string | null;
-  };
+  } | null;
   reservation: {
     dateDebut: string;
+    heureDebut: string | null;
     dateFin: string;
+    heureFin: string | null;
     diasRentado: number;
     precioPorDia: number | null;
-    // Case « Masquer le prix par jour » de la réservation.
+    // Case « Masquer le prix par jour » de la réservation : la ligne n'est pas imprimée.
     masquerPrixJour?: boolean;
     precioTotal: number | null;
     assurance: string | null;
-  };
+  } | null;
   contrat: {
     heureRemise: string | null;
     couleurVehicule: string | null;
@@ -76,187 +93,344 @@ export type ContratPrintableData = {
   } | null;
 };
 
-export function ContratPrintable({
-  data,
-  t,
-  locale,
-}: {
-  data: ContratPrintableData;
-  t: ContratTranslator;
-  locale: AdminLocale;
-}) {
-  const { numero, cliente, vehicule, reservation, contrat, copyLabel, signatureClient } = data;
+const MOIS_ES = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
 
-  const fechaSalida = new Date(reservation.dateDebut + "T00:00:00");
-  const dia = fechaSalida.getDate();
-  const mes = new Intl.DateTimeFormat(locale, { month: "long" }).format(fechaSalida).toLowerCase();
-  const anio = fechaSalida.getFullYear();
+// "2026-12-21" → "21/12/2026" ; sans date : null.
+function dateCourte(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const [a, m, j] = iso.slice(0, 10).split("-");
+  return a && m && j ? `${j}/${m}/${a}` : iso;
+}
+
+function dateHeure(date: string | null | undefined, heure: string | null | undefined): string | null {
+  const d = dateCourte(date);
+  if (!d) return null;
+  return heure ? `${d} · ${heure.slice(0, 5)}` : `${d} · ____ : ____`;
+}
+
+function montant(n: number | null | undefined): string | null {
+  return n == null ? null : String(n);
+}
+
+function Titre({ children, note }: { children: ReactNode; note?: string }) {
+  return (
+    <h2 className="mb-[2pt] text-[8.5pt] font-bold uppercase tracking-[0.12em]">
+      {children}
+      {note && <span className="ml-1 font-normal normal-case tracking-normal text-[7pt]">{note}</span>}
+    </h2>
+  );
+}
+
+// Ligne de formulaire : libellé puis valeur imprimée (ou espace vide à remplir à la main)
+// sur un trait continu. Aucune troncature : une valeur longue passe à la ligne.
+function Ligne({ label, value }: { label: string; value?: string | null }) {
+  return (
+    <div className="flex min-h-[13.5pt] items-end gap-[4pt] border-b border-black/70 pb-[1pt]">
+      <span className="shrink-0 text-[7pt]">{label}</span>
+      <span className="min-w-0 flex-1 break-words text-[8.5pt] font-semibold">{value ?? ""}</span>
+    </div>
+  );
+}
+
+function LigneMontant({ label, value, gras }: { label: string; value?: string | null; gras?: boolean }) {
+  return (
+    <div className="flex min-h-[14pt] items-end justify-between gap-[6pt]">
+      <span className={gras ? "text-[8.5pt] font-bold" : "text-[7pt]"}>{label}</span>
+      <span
+        className={`min-w-[70pt] border-b border-black/70 pb-[1pt] text-right text-[8.5pt] ${gras ? "font-bold" : "font-semibold"}`}
+      >
+        {value ?? ""}
+      </span>
+    </div>
+  );
+}
+
+function Case({ coche }: { coche: boolean }) {
+  return (
+    <span className="inline-flex h-[8pt] w-[8pt] shrink-0 items-center justify-center border border-black text-[7pt] font-bold leading-none">
+      {coche ? "X" : ""}
+    </span>
+  );
+}
+
+export function ContratPrintable({ data, t }: { data: ContratPrintableData; t: ContratTranslator }) {
+  const { modele, numero, cliente, vehicule, reservation, contrat, copyLabel, signatureClient } = data;
+  const config = CONFIG[modele];
+  const accessoires = accessoiresDuModele(modele);
+
+  // Date du contrat = date de début de la réservation (comme la phrase « hoy día … »).
+  const dateContrat = reservation?.dateDebut ?? null;
+  const [anneeStr, moisStr, jourStr] = dateContrat ? dateContrat.split("-") : [];
+  const dia = jourStr ? String(Number(jourStr)) : "____";
+  const mes = moisStr ? MOIS_ES[Number(moisStr) - 1] : "______________";
+  const anio = anneeStr ?? "______";
+
+  const heureEntrega = contrat?.heureRemise ?? reservation?.heureDebut ?? null;
+  const vues: { vue: VueVehicule; label: string; classe: string }[] = [
+    { vue: "izquierda", label: L.vista_izquierda, classe: "h-[45pt] w-[127pt]" },
+    { vue: "derecha", label: L.vista_derecha, classe: "h-[45pt] w-[127pt]" },
+    { vue: "superior", label: L.vista_superior, classe: "h-[50pt] w-[127pt]" },
+    { vue: "frente", label: L.vista_frente, classe: "h-[45pt] w-[69pt]" },
+    { vue: "trasera", label: L.vista_trasera, classe: "h-[45pt] w-[69pt]" },
+  ];
 
   return (
-    <div className="mx-auto w-full max-w-[680px] break-inside-avoid bg-white p-8 text-[11px] leading-snug text-black print:p-4">
-      <div className="flex items-start justify-between gap-4 border-b-2 border-black pb-3">
-        <Image src="/logo.png" alt="I.V.J" width={160} height={51} className="h-12 w-auto" />
-        <div className="text-right">
-          <p className="text-sm font-bold">TU CONFIANZA EN EL VOLANTE</p>
-          <p className="mt-0.5">📞 849-205-2571 · Isabel Hulmann Polanco</p>
-          <p className="mt-0.5">{BUSINESS_ADDRESS}</p>
-          <p className="mt-0.5">RNC: {BUSINESS_RNC}</p>
-          <p className="mt-1.5 text-base font-bold">{t("numero_contrat", { numero })}</p>
+    <div className="mx-auto flex w-full max-w-[816px] flex-col bg-white p-8 font-sans text-[8.5pt] leading-tight text-black print:h-[259mm] print:max-w-none print:p-0">
+      {/* En-tête */}
+      <header className="flex items-start justify-between gap-4">
+        <div className="flex flex-col items-start">
+          <Image
+            src="/logo.png"
+            alt="IVJ Rentcar"
+            width={160}
+            height={51}
+            className="h-[32pt] w-auto grayscale"
+            priority
+          />
+          <p className="mt-[2pt] text-[7pt] tracking-[0.18em]">TU CONFIANZA EN EL VOLANTE</p>
+        </div>
+        <div className="text-right text-[7pt] leading-snug">
+          <p className="text-[8.5pt] font-bold">{ENTREPRISE.raisonSociale}</p>
+          <p>
+            RNC {BUSINESS_RNC} · {ENTREPRISE.gerante}
+          </p>
+          <p>{ENTREPRISE.adresse}</p>
+          <p>
+            Tel. {ENTREPRISE.telephone} · WhatsApp {ENTREPRISE.whatsapp}
+          </p>
+        </div>
+      </header>
+
+      <div className="mt-[4pt] flex items-end justify-between gap-4 border-b-[1.5pt] border-black pb-[3pt]">
+        <h1 className="whitespace-nowrap text-[11pt] font-bold">{titreContrat(modele, numero)}</h1>
+        <div className="flex flex-col items-end gap-[2pt]">
+          <p className="whitespace-nowrap">
+            <span className="text-[7pt]">{L.fecha}: </span>
+            <span className="font-semibold">{dateCourte(dateContrat) ?? "____ / ____ / ______"}</span>
+          </p>
+          <div className="flex gap-[10pt] text-[7pt]">
+            <span className="flex items-center gap-[3pt]">
+              <Case coche={copyLabel === "cliente"} /> {L.copia_cliente}
+            </span>
+            <span className="flex items-center gap-[3pt]">
+              <Case coche={copyLabel === "compania"} /> {L.copia_empresa}
+            </span>
+          </div>
         </div>
       </div>
 
-      <p className="mt-1 text-right text-[10px] font-bold uppercase tracking-wider text-black/50">
-        {copyLabel === "cliente" ? t("copia_cliente") : t("copia_compania")}
-      </p>
-
-      <section className="mt-3">
-        <h2 className="border-b border-black bg-black/5 px-1 py-0.5 text-xs font-bold uppercase">
-          {t("section_cliente")}
-        </h2>
-        <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5">
-          <Champ label={t("field_nombre")} value={cliente.nom} />
-          <Champ label={t("field_direccion")} value={cliente.adresse} />
-          <Champ label={t("field_telefonos")} value={cliente.telephone} />
-          <Champ label={t("field_nacionalidad")} value={cliente.nationalite} />
-          <Champ label={t("field_cedula")} value={cliente.cedula} />
-          <Champ label={t("field_residencia")} value={cliente.residencia} />
-          <Champ
-            label={t("field_pasaporte")}
-            value={cliente.passeport}
-            extra={
-              cliente.passeportExpiration
-                ? `${t("expira_en")}: ${cliente.passeportExpiration}`
-                : undefined
-            }
+      {/* A — Datos del cliente */}
+      <section className="mt-[6pt]">
+        <Titre note={config.deuxRoues ? L.section_cliente_edad : undefined}>
+          {L.section_cliente}
+        </Titre>
+        <div className="grid grid-cols-2 gap-x-[18pt]">
+          <Ligne label={L.nombre} value={cliente?.nom} />
+          <Ligne label={L.nacionalidad} value={cliente?.nationalite} />
+          <Ligne label={L.telefono} value={cliente?.telephone} />
+          <Ligne label={L.residencia} value={cliente?.residencia} />
+          <Ligne label={L.direccion} value={cliente?.adresse} />
+          <Ligne label={L.cedula} value={cliente?.cedula} />
+          <Ligne label={L.pasaporte} value={cliente?.passeport} />
+          <Ligne
+            label={L.vencimiento_pasaporte}
+            value={dateCourte(cliente?.passeportExpiration)}
           />
-          <Champ
-            label={t("field_licencia")}
-            value={cliente.numeroPermis}
-            extra={
-              cliente.permisExpiration ? `${t("expira_en")}: ${cliente.permisExpiration}` : undefined
-            }
-          />
+          {config.deuxRoues ? (
+            <>
+              {/* Aucune date de naissance en base : toujours à remplir à la main. */}
+              <Ligne label={L.fecha_nacimiento} />
+              <Ligne label={L.licencia_no_requerida} value={cliente?.numeroPermis} />
+            </>
+          ) : (
+            <>
+              <Ligne label={L.licencia} value={cliente?.numeroPermis} />
+              <Ligne
+                label={L.vencimiento_licencia}
+                value={dateCourte(cliente?.permisExpiration)}
+              />
+            </>
+          )}
         </div>
       </section>
 
-      <section className="mt-3">
-        <h2 className="border-b border-black bg-black/5 px-1 py-0.5 text-xs font-bold uppercase">
-          {t("section_vehiculo")}
-        </h2>
-        <div className="mt-2 grid grid-cols-3 gap-x-6 gap-y-1.5">
-          <Champ label={t("field_hora")} value={contrat?.heureRemise?.slice(0, 5)} />
-          <Champ label={t("field_color_vehiculo")} value={contrat?.couleurVehicule ?? vehicule.couleur} />
-          <Champ label={t("field_tipo_vehiculo")} value={vehicule.categorieNom} />
-          <Champ label={t("field_placa")} value={vehicule.plaque} />
-          <Champ
-            label={t("field_deducible")}
-            value={contrat?.deducibleUsd != null ? `US$ ${contrat.deducibleUsd}` : null}
+      {/* B — Datos del vehículo  |  C — Montos */}
+      <div className="mt-[4pt] grid grid-cols-[1fr_200pt] gap-x-[18pt]">
+        <section>
+          <Titre>{L.section_vehiculo}</Titre>
+          <Ligne label={L.vehiculo} value={vehicule?.categorieNom} />
+          <Ligne label={L.placa} value={vehicule?.plaque} />
+          <Ligne label={L.color} value={contrat?.couleurVehicule ?? vehicule?.couleur} />
+          <Ligne label={L.entrega} value={dateHeure(reservation?.dateDebut, heureEntrega)} />
+          <Ligne
+            label={L.devolucion}
+            value={dateHeure(reservation?.dateFin, reservation?.heureFin)}
           />
-          <Champ label={t("field_fecha_salida")} value={reservation.dateDebut} />
-          <Champ label={t("field_retorno")} value={reservation.dateFin} />
-          {/* Prix par jour masqué : case vide à la place, pour garder la grille (les autres
-              lignes ne changent pas de colonne). */}
-          {reservation.masquerPrixJour ? (
-            <div aria-hidden="true" />
-          ) : (
-            <Champ
-              label={t("field_precio_dia")}
-              value={reservation.precioPorDia != null ? `US$ ${reservation.precioPorDia}` : null}
-            />
+          {config.zoneUsage && (
+            <div className="flex min-h-[14pt] items-end border-b border-black/70 pb-[1pt] text-[7pt]">
+              {L.zona_uso}
+            </div>
           )}
-          <Champ
-            label={t("field_precio_total")}
-            value={reservation.precioTotal != null ? `US$ ${reservation.precioTotal}` : null}
-          />
-          {/* Caution (garantie remboursable contre les dégâts) : toujours une ligne vide à
-              remplir à la main. Ne pas la pré-remplir avec reservations.caution_usd : ce
-              champ, libellé « Dépôt » dans le formulaire de réservation, contient souvent
-              l'avance de réservation, pas la caution. */}
-          <Champ label={t("field_caution")} value={BLANC_COURT} />
-          <Champ label={t("field_dias_rentado")} value={String(reservation.diasRentado)} />
-          <Champ label={t("field_abono")} value={contrat?.abonoUsd != null ? `US$ ${contrat.abonoUsd}` : null} />
-          <Champ label={t("field_assurance")} value={reservation.assurance} />
-          {/* Case vide au milieu : garde « Solde à payer » dans la colonne de droite, sous l'acompte. */}
-          <div aria-hidden="true" />
-          <Champ
-            label={t("field_balance")}
-            value={contrat?.soldeUsd != null ? `US$ ${contrat.soldeUsd}` : null}
-          />
-        </div>
 
-        <div className="relative mt-3 flex items-center justify-between px-4">
-          <div className="absolute inset-x-4 top-1/2 h-px -translate-y-1/2 bg-black/30" />
-          {NIVEAUX_ESSENCE.map((n) => (
-            <span
-              key={n}
-              className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full border-2 border-black bg-white text-[9px] font-bold ${
-                n === contrat?.niveauEssence ? "bg-black text-white" : "text-black/50"
-              }`}
-            >
-              {n}
+          <p className="mt-[3pt] text-[7pt]">{L.combustible}</p>
+          <div className="relative mx-[6pt] mb-[2pt] mt-[4pt] flex items-center justify-between">
+            <div className="absolute inset-x-0 top-1/2 h-px bg-black" />
+            {NIVEAUX_ESSENCE.map((n) => {
+              const marque = n === contrat?.niveauEssence;
+              return (
+                <span
+                  key={n}
+                  className={`relative z-10 flex h-[17pt] w-[17pt] items-center justify-center rounded-full border border-black text-[7pt] font-bold ${
+                    marque ? "bg-black text-white" : "bg-white"
+                  }`}
+                >
+                  {n}
+                </span>
+              );
+            })}
+          </div>
+        </section>
+
+        <section>
+          <Titre>{L.section_montos}</Titre>
+          <div className="border border-black px-[6pt] py-[3pt]">
+            {!reservation?.masquerPrixJour && (
+              <LigneMontant label={L.precio_dia} value={montant(reservation?.precioPorDia)} />
+            )}
+            <LigneMontant
+              label={L.dias}
+              value={reservation ? String(reservation.diasRentado) : null}
+            />
+            <LigneMontant label={L.precio_total} value={montant(reservation?.precioTotal)} />
+            <LigneMontant label={L.seguro} value={reservation?.assurance} />
+            <LigneMontant label={L.anticipo} value={montant(contrat?.abonoUsd)} />
+            <div className="mt-[2pt] border-t border-black pt-[1pt]">
+              <LigneMontant label={L.saldo} value={montant(contrat?.soldeUsd)} gras />
+            </div>
+          </div>
+          <div className="mt-[4pt] border border-black px-[6pt] py-[3pt]">
+            <p className="text-[7pt] font-bold">{L.garantias}</p>
+            {/* Caution : jamais pré-remplie avec reservations.caution_usd (souvent l'avance) ;
+                jamais additionnée au solde. Pasola : sans caution. */}
+            <LigneMontant
+              label={L.deposito_garantia}
+              value={config.cautionNonApplicable ? L.no_aplica : null}
+              gras={false}
+            />
+            <LigneMontant label={L.franquicia} value={montant(contrat?.deducibleUsd)} />
+          </div>
+        </section>
+      </div>
+
+      {/* D — Datos del garante */}
+      <section className="mt-[4pt]">
+        <Titre note={L.section_garante_nota}>{L.section_garante}</Titre>
+        <div className="grid grid-cols-2 gap-x-[18pt]">
+          <Ligne label={L.nombre} value={contrat?.garantNom} />
+          <Ligne label={L.telefono} value={contrat?.garantTelephone} />
+          <Ligne label={L.cedula} value={contrat?.garantCedula} />
+          <Ligne label={L.direccion} value={contrat?.garantAdresse} />
+        </div>
+      </section>
+
+      {/* E — Accesorios entregados */}
+      <section className="mt-[4pt]">
+        <Titre note={L.section_accesorios_nota}>{L.section_accesorios}</Titre>
+        <div className="grid grid-cols-4 gap-x-[10pt] gap-y-[1.5pt]">
+          {accessoires.map((item) => (
+            <span key={item.key} className="flex items-center gap-[4pt] text-[7pt]">
+              <Case coche={Boolean(contrat?.accessoires?.[item.key])} />
+              {"impression" in item ? item.impression : item.label}
             </span>
           ))}
         </div>
       </section>
 
-      <section className="mt-3">
-        <h2 className="border-b border-black bg-black/5 px-1 py-0.5 text-xs font-bold uppercase">
-          {t("section_garante")}
-        </h2>
-        <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1.5">
-          <Champ label={t("field_nombre")} value={contrat?.garantNom} />
-          <Champ label={t("field_garante_direccion")} value={contrat?.garantAdresse} />
-          <Champ label={t("field_cedula")} value={contrat?.garantCedula} />
-          <Champ label={t("field_garante_telefono")} value={contrat?.garantTelephone} />
-        </div>
-      </section>
-
-      <section className="mt-3">
-        <div className="grid grid-cols-4 gap-x-3 gap-y-1">
-          {ACCESSOIRES_CONTRAT.map((item) => (
-            <label key={item.key} className="flex items-center gap-1.5">
-              <span className="flex h-3 w-3 shrink-0 items-center justify-center border border-black text-[8px] leading-none">
-                {contrat?.accessoires?.[item.key] ? "X" : ""}
-              </span>
-              {t(`accesorios.${item.key}` as never)}
-            </label>
+      {/* F — Estado del vehículo a la entrega */}
+      <section className="mt-[4pt]">
+        <Titre>{L.section_estado}</Titre>
+        {/* Cinq vues sur une ligne, pleine largeur ; légende encadrée en dessous. */}
+        <div className="flex items-end justify-between gap-[6pt]">
+          {vues.map(({ vue, label, classe }) => (
+            <figure key={vue} className="flex flex-col items-center">
+              <DessinVehicule modele={modele} vue={vue} className={classe} />
+              <figcaption className="mt-[1pt] whitespace-nowrap text-[7pt]">{label}</figcaption>
+            </figure>
           ))}
         </div>
+        <div className="mt-[4pt] flex flex-wrap items-center gap-x-[12pt] gap-y-[2pt] border border-black px-[6pt] py-[3pt] text-[7pt]">
+          <span className="font-bold">{L.leyenda_titulo}</span>
+          {(
+            [
+              ["X", L.leyenda_rayon],
+              ["O", L.leyenda_golpe],
+              ["#", L.leyenda_rotura],
+              ["P", L.leyenda_pintura],
+            ] as const
+          ).map(([signe, texte]) => (
+            <span key={signe} className="flex items-center gap-[4pt]">
+              <span className="inline-flex h-[10pt] w-[10pt] items-center justify-center border border-black font-bold">
+                {signe}
+              </span>
+              {texte}
+            </span>
+          ))}
+        </div>
+        <Ligne label={`${L.observaciones}:`} />
+        <div className="min-h-[13.5pt] border-b border-black/70" />
       </section>
 
-      <p className="mt-3 text-center text-[10px] font-bold">{t("nota_no_devolucion")}</p>
+      {/* G — Déclaration (textes existants, mot pour mot) */}
+      <section className="mt-[4pt] border border-black px-[8pt] py-[3pt]">
+        <p className="text-center text-[8.5pt] font-bold">{t("nota_no_devolucion")}</p>
+        <p className="mt-[3pt] text-justify text-[7pt] leading-tight">{t("legal_garantia")}</p>
+        <p className="mt-[2pt] text-justify text-[7pt] leading-tight">
+          {t.rich("legal_signature", {
+            b: (chunks: ReactNode) => <strong>{chunks}</strong>,
+            dia,
+            mes,
+            anio,
+          })}
+        </p>
+      </section>
 
-      <p className="mt-3 text-justify text-[10px] leading-relaxed">{t("legal_garantia")}</p>
-
-      <p className="mt-2 text-justify text-[10px] leading-relaxed">
-        {t.rich("legal_signature", {
-          b: (chunks: React.ReactNode) => <strong>{chunks}</strong>,
-          dia,
-          mes,
-          anio,
-        })}
-      </p>
-
-      <div className="mt-8 grid grid-cols-3 gap-6 text-center text-[10px]">
+      {/* Signatures */}
+      <div className="mt-[4pt] grid grid-cols-3 gap-[18pt] text-center">
         {[
-          { label: t("signature_cliente"), imagen: signatureClient, nombre: null },
-          { label: t("signature_garante"), imagen: null, nombre: null },
-          // Signature de la gérante toujours présente (asset statique), pas liée à la
-          // capture de signature par réservation comme celle du client.
-          { label: t("signature_rentado_por"), imagen: "/firma-isabel-hulmann.png", nombre: "Isabel Hulmann Polanco" },
+          { label: L.firma_cliente, imagen: signatureClient, nombre: null },
+          { label: L.firma_garante, imagen: null, nombre: null },
+          // Signature de la gérante : asset statique, imprimée sur tous les contrats,
+          // y compris les contrats vierges.
+          {
+            label: L.firma_entregado_por,
+            imagen: "/firma-isabel-hulmann.png",
+            nombre: ENTREPRISE.gerante,
+          },
         ].map(({ label, imagen, nombre }) => (
           <div key={label} className="flex flex-col">
-            <div className="flex h-12 flex-col items-center justify-end border-b border-black">
-              {nombre && <p className="text-[8px] font-medium text-black/70">{nombre}</p>}
+            <div className="flex h-[26pt] items-end justify-center border-b border-black">
               {imagen && (
                 // eslint-disable-next-line @next/next/no-img-element -- data URI (signature écran) ou asset statique
-                <img src={imagen} alt="" className="max-h-8 object-contain" />
+                <img src={imagen} alt="" className="max-h-[24pt] object-contain" />
               )}
             </div>
-            <p className="mt-1">{label}</p>
+            <p className="mt-[2pt] text-[7pt]">{label}</p>
+            {nombre && <p className="text-[7pt]">{nombre}</p>}
           </div>
         ))}
       </div>
+
+      {/* Pied de page */}
+      <footer className="mt-auto border-t border-black pt-[3pt] text-center text-[7pt] print:pt-[3pt]">
+        <p>
+          {ENTREPRISE.raisonSociale} · RNC {BUSINESS_RNC} · {ENTREPRISE.adresseCourte} · {ENTREPRISE.site} ·{" "}
+          {mentionNumero(numero)}
+        </p>
+        <p className="italic">{L.pie_reverso}</p>
+      </footer>
     </div>
   );
 }

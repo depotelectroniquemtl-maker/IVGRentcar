@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
-import { ACCESSOIRES_CONTRAT, NIVEAUX_ESSENCE } from "@/lib/contrat-accessoires";
+import { NIVEAUX_ESSENCE, accessoiresDuModele, type ModeleContrat } from "@/lib/contrat-accessoires";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 
 type Contrat = {
@@ -42,6 +42,7 @@ export function ContratForm({
   couleurVehiculeParDefaut,
   garantesGuardados,
   contrat,
+  modele,
 }: {
   title: string;
   reservationId: string;
@@ -49,6 +50,8 @@ export function ContratForm({
   couleurVehiculeParDefaut: string | null;
   garantesGuardados: GaranteGuardado[];
   contrat?: Contrat;
+  // Modèle du contrat (selon le type du véhicule) : choisit la liste d'accessoires.
+  modele: ModeleContrat;
 }) {
   const router = useRouter();
   const t = useTranslations("admin.contrats");
@@ -340,7 +343,7 @@ export function ContratForm({
 
           <Card title={t("section_accesorios")}>
             <div className="grid grid-cols-2 gap-2">
-              {ACCESSOIRES_CONTRAT.map((item) => (
+              {accessoiresDuModele(modele).map((item) => (
                 <label key={item.key} className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"

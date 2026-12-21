@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import { getAdminLocale, getAdminTranslator } from "@/lib/admin-i18n";
-import { ContratPrintable } from "@/components/admin/ContratPrintable";
-import { ContratCondicionesPrintable } from "@/components/admin/ContratCondicionesPrintable";
+import { getAdminLocale, getAdminTranslator, getContratTranslator } from "@/lib/admin-i18n";
+import { ContratImpression } from "@/components/admin/ContratImpression";
+import { modeleContratDeType } from "@/lib/contrat-accessoires";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
 import { joursLocation } from "@/lib/calendrier-dates";
@@ -42,13 +42,14 @@ export default async function ContratImprimablePage({
   const { id } = await params;
   const supabase = createClient();
   const t = await getAdminTranslator("admin.contrats");
-  const tImprimible = await getAdminTranslator("admin.contratoImprimible");
+  // Recto et verso toujours en espagnol, quelle que soit la langue du panneau.
+  const tImprimible = getContratTranslator();
   const locale = await getAdminLocale();
 
   const { data: reservation } = await supabase
     .from("reservations")
     .select(
-      "id, numero, date_debut, date_fin, prix_total_usd, assurance, clients(nom, adresse, telephone, nationalite, cedula, residencia, passeport, passeport_expiration, numero_permis, permis_expiration), vehicules(plaque, couleur, categories_vehicules(nom))",
+      "id, numero, date_debut, date_fin, heure_debut, heure_fin, prix_total_usd, assurance, clients(nom, adresse, telephone, nationalite, cedula, residencia, passeport, passeport_expiration, numero_permis, permis_expiration), vehicules(plaque, couleur, categories_vehicules(nom, type))",
     )
     .eq("id", id)
     .single();
@@ -82,8 +83,13 @@ export default async function ContratImprimablePage({
   const precioPorDia =
     reservation.prix_total_usd != null ? prixJourDepuisTotal(reservation.prix_total_usd, dias) : null;
 
+  // Modèle imprimé selon le type de la catégorie du véhicule (voiture / quad / scooter) ;
+  // repli sur le modèle automobile si le type manque.
+  const modele = modeleContratDeType(reservation.vehicules.categories_vehicules?.type);
+
   const donnees = {
-    numero: reservation.numero,
+    modele,
+    numero: String(reservation.numero),
     signatureClient: contrat?.signature_client ?? null,
     cliente: {
       nom: reservation.clients.nom,
@@ -104,7 +110,9 @@ export default async function ContratImprimablePage({
     },
     reservation: {
       dateDebut: reservation.date_debut,
+      heureDebut: reservation.heure_debut,
       dateFin: reservation.date_fin,
+      heureFin: reservation.heure_fin,
       diasRentado: dias,
       precioPorDia,
       masquerPrixJour,
@@ -157,26 +165,7 @@ export default async function ContratImprimablePage({
         </div>
       </div>
 
-      <div className="flex flex-col gap-8 print:gap-0">
-        <div className="print:break-after-page">
-          <ContratPrintable
-            data={{ ...donnees, copyLabel: "cliente" }}
-            t={tImprimible}
-            locale={locale}
-          />
-        </div>
-        <div className="print:break-after-page">
-          <ContratCondicionesPrintable t={tImprimible} />
-        </div>
-        <div className="print:break-after-page">
-          <ContratPrintable
-            data={{ ...donnees, copyLabel: "compania" }}
-            t={tImprimible}
-            locale={locale}
-          />
-        </div>
-        <ContratCondicionesPrintable t={tImprimible} />
-      </div>
+      <ContratImpression data={donnees} t={tImprimible} />
     </div>
   );
 }

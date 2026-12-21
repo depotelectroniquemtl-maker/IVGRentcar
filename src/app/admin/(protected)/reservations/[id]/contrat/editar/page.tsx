@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
 import { getCurrentProfile } from "@/lib/supabase/queries/profile";
 import { ContratForm } from "@/components/admin/ContratForm";
+import { modeleContratDeType } from "@/lib/contrat-accessoires";
 
 export default async function EditarContratoPage({
   params,
@@ -19,7 +20,7 @@ export default async function EditarContratoPage({
   const [{ data: reservation }, { data: contrat }, { data: garantesGuardados }] = await Promise.all([
     supabase
       .from("reservations")
-      .select("id, prix_total_usd, vehicules(couleur, plaque, categories_vehicules(nom))")
+      .select("id, prix_total_usd, vehicules(couleur, plaque, categories_vehicules(nom, type))")
       .eq("id", id)
       .single(),
     supabase
@@ -43,6 +44,7 @@ export default async function EditarContratoPage({
       prixTotalUsd={reservation.prix_total_usd}
       couleurVehiculeParDefaut={reservation.vehicules?.couleur ?? null}
       garantesGuardados={garantesGuardados ?? []}
+      modele={modeleContratDeType(reservation.vehicules?.categories_vehicules?.type)}
       contrat={
         contrat
           ? { ...contrat, accessoires: (contrat.accessoires as Record<string, boolean>) ?? {} }

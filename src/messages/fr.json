@@ -1085,7 +1085,15 @@
       "firma_signed_badge": "Signé électroniquement le {fecha}",
       "firma_clear": "Effacer",
       "firma_confirm": "Confirmer la signature",
-      "firma_error": "La signature n'a pas pu être enregistrée. Réessayez."
+      "firma_error": "La signature n'a pas pu être enregistrée. Réessayez.",
+      "vierge_bouton": "Imprimer un contrat vierge",
+      "vierge_type": "Type de contrat",
+      "vierge_creando": "Création…",
+      "vierge_error": "Impossible d'attribuer un numéro au contrat vierge.",
+      "vierge_recientes": "Contrats vierges récents",
+      "vierge_title": "Contrat vierge {numero}",
+      "vierge_intro": "Contrat sans données client, avec son numéro unique. Il s'imprime en espagnol (recto et verso).",
+      "vierge_volver": "Retour aux réservations"
     },
     "contratoImprimible": {
       "section_cliente": "Informations Client",

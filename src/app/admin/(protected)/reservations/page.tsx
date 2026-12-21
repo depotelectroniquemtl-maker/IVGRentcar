@@ -5,6 +5,8 @@ import { EditRowLink, Pill, StatCard, tableCardClass, thClass, theadClass, trCla
 import { SearchInput } from "@/components/admin/SearchInput";
 import { Pagination } from "@/components/admin/Pagination";
 import { RetournerReservationButton } from "@/components/admin/RetournerReservationButton";
+import { ContratViergeBouton, NOMS_MODELES } from "@/components/admin/ContratViergeBouton";
+import { isModeleContrat, numeroContratVierge } from "@/lib/contrat-accessoires";
 import { FASE_BADGE_CLASSES, calcularFase } from "@/lib/reservation-fase";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
 
@@ -20,6 +22,7 @@ export default async function ReservationsPage({
   const page = Math.max(1, Number(pageRaw) || 1);
   const supabase = createClient();
   const t = await getAdminTranslator("admin.reservations");
+  const tContrats = await getAdminTranslator("admin.contrats");
   const tCommon = await getAdminTranslator("admin.common");
 
   const FASE_LABELS: Record<string, string> = {
@@ -36,6 +39,14 @@ export default async function ReservationsPage({
       "id, numero, date_debut, date_fin, date_retour_reelle, statut, prix_total_usd, vehicules(plaque, categories_vehicules(nom)), clients(nom)",
     )
     .order("date_debut", { ascending: false });
+
+  // Derniers contrats vierges numérotés, pour les réimprimer avec le même numéro.
+  // Requête à part : si la table n'existe pas encore (migration 0044), la liste reste vide.
+  const { data: contratsVierges } = await supabase
+    .from("contrats_vierges")
+    .select("numero, type_modele")
+    .order("numero", { ascending: false })
+    .limit(8);
 
   const fases =
     reservations?.map((r) =>
@@ -63,15 +74,34 @@ export default async function ReservationsPage({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-ink">{t("title")}</h1>
-        <Link
-          href="/admin/reservations/nueva"
-          className="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-        >
-          {t("new")}
-        </Link>
+        <div className="flex flex-wrap items-start gap-3">
+          <ContratViergeBouton />
+          <Link
+            href="/admin/reservations/nueva"
+            className="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+          >
+            {t("new")}
+          </Link>
+        </div>
       </div>
+
+      {contratsVierges && contratsVierges.length > 0 && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft">
+          <span>{tContrats("vierge_recientes")} :</span>
+          {contratsVierges.map((c) => (
+            <Link
+              key={c.numero}
+              href={`/admin/contrats/vierge/${c.numero}`}
+              className="font-mono text-xs font-semibold text-ink hover:underline"
+            >
+              {numeroContratVierge(c.numero)}
+              {isModeleContrat(c.type_modele) ? ` (${NOMS_MODELES[c.type_modele]})` : ""}
+            </Link>
+          ))}
+        </p>
+      )}
 
       {error && <p className="text-sm text-red-600">{error.message}</p>}
 

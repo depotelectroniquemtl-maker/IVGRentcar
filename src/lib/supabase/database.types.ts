@@ -231,6 +231,35 @@ export type Database = {
           },
         ]
       }
+      contrats_vierges: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          numero: number
+          type_modele: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          numero?: never
+          type_modele: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          numero?: never
+          type_modele?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contrats_vierges_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       demandes_reservation: {
         Row: {
           client_id: string | null

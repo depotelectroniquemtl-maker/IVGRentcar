@@ -38,3 +38,9 @@ export async function getAdminTranslator<NestedKey extends string = never>(
   const locale = await getAdminLocale();
   return createTranslator({ locale, messages: MESSAGES[locale], namespace });
 }
+
+// Le contrat imprimé (recto et verso, les 3 modèles) est toujours en espagnol, quelle que
+// soit la langue choisie pour le panneau.
+export function getContratTranslator() {
+  return createTranslator({ locale: "es", messages: esMessages, namespace: "admin.contratoImprimible" });
+}

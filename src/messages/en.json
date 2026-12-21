@@ -1085,7 +1085,15 @@
       "firma_signed_badge": "Signed electronically on {fecha}",
       "firma_clear": "Clear",
       "firma_confirm": "Confirm signature",
-      "firma_error": "The signature could not be saved. Please try again."
+      "firma_error": "The signature could not be saved. Please try again.",
+      "vierge_bouton": "Print blank contract",
+      "vierge_type": "Contract type",
+      "vierge_creando": "Creating…",
+      "vierge_error": "Could not assign a number to the blank contract.",
+      "vierge_recientes": "Recent blank contracts",
+      "vierge_title": "Blank contract {numero}",
+      "vierge_intro": "Contract with no customer data, with its own unique number. It prints in Spanish (front and back).",
+      "vierge_volver": "Back to reservations"
     },
     "contratoImprimible": {
       "section_cliente": "Client Information",

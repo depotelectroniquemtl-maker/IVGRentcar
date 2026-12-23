@@ -27,7 +27,8 @@
       "link_legal": "Mentions légales",
       "link_privacy": "Confidentialité",
       "link_guide": "Guide de location",
-      "phone": "Tél / WhatsApp"
+      "phone": "Tél / WhatsApp",
+      "link_scooters": "Location de scooters"
     },
     "reviews": {
       "summary": "Note de {rating} sur 5 selon {count} avis Google",
@@ -161,6 +162,7 @@
     "card_details": "Voir la fiche",
     "hub_voitures": "Location de voiture à Las Terrenas",
     "hub_quads": "Location de quad à Las Terrenas",
+    "hub_scooters": "Location de scooter à Las Terrenas",
     "vehicle_names": {
       "Quad 4 Roues 300cc": "Quad 300cc",
       "Suzuki XL 7 Personas": "Suzuki XL7, 7 places"
@@ -1581,7 +1583,9 @@
       "details": "Voir la fiche",
       "capacity": "{count} personnes",
       "tiers_title": "Durée de location",
-      "other_models": "D'autres modèles sont disponibles : consultez la page flotte et tarifs."
+      "other_models": "D'autres modèles sont disponibles : consultez la page flotte et tarifs.",
+      "hub_scooters": "Location de scooters",
+      "see_all_scooters": "Voir tous nos scooters"
     },
     "pages": {
       "quad-300cc": {
@@ -1956,6 +1960,31 @@
           "Réservez en ligne ou par WhatsApp ; nous confirmons la disponibilité avant tout engagement."
         ],
         "quads_link": "Vous cherchez un quad ? Voir la location de quad à Las Terrenas"
+      },
+      "scooters": {
+        "faq": [
+          {
+            "question": "Combien coûte la location d'un scooter par jour ?",
+            "answer": "Le tarif est calculé par jour et baisse avec la durée de la location (1 à 3 jours, 4 jours et plus, 15 jours et plus). Les prix sont affichés sur la fiche de la Pasola 175cc ; pour une longue durée, ils sont négociables."
+          },
+          {
+            "question": "Faut-il un permis pour louer un scooter ?",
+            "answer": "Non, le permis de conduire n'est pas exigé pour la Pasola 175cc. Le conducteur doit avoir au moins 16 ans."
+          },
+          {
+            "question": "Où récupère-t-on le scooter ?",
+            "answer": "À notre local de Plaza Italia #22, Avenida Juan Pablo Duarte, à Las Terrenas, où il est aussi rendu. Nous n'avons pas de comptoir à l'aéroport."
+          }
+        ],
+        "seo_title": "Location de scooter à Las Terrenas | IVJ Rentcar",
+        "seo_description": "Location de scooter à Las Terrenas : Pasola 175cc pour 2 personnes, sans permis, dès 16 ans et sans caution. Réservation en ligne ou par WhatsApp.",
+        "h1": "Location de scooter à Las Terrenas",
+        "intro": [
+          "Le scooter est le moyen le plus agile de circuler dans le village et d'aller aux plages de Las Terrenas. Notre Pasola 175cc est un modèle récent pour 2 personnes.",
+          "Le permis de conduire n'est pas exigé et aucune caution n'est demandée ; le conducteur doit avoir au moins 16 ans. Le scooter se récupère et se rend à notre local de Plaza Italia #22, à Las Terrenas.",
+          "Le tarif est calculé par jour et baisse avec la durée de la location. Réservez en ligne ou par WhatsApp : nous confirmons la disponibilité avant tout engagement."
+        ],
+        "quads_link": "Plutôt un quad ? Voir la location de quad à Las Terrenas"
       }
     }
   }

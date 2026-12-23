@@ -1,4 +1,5 @@
 import { BUSINESS_ID, SITE_URL } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/seo";
 
 type Crumb = { name: string; path: string };
 
@@ -11,7 +12,7 @@ export function BreadcrumbJsonLd({ locale, crumbs }: { locale: string; crumbs: C
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      item: `${SITE_URL}/${locale}${c.path}`,
+      item: absoluteUrl(locale, c.path),
     })),
   };
   return <JsonLd data={data} />;
@@ -36,7 +37,7 @@ export function ProductJsonLd({
   images: string[];
   offers: { name: string; price: number }[];
 }) {
-  const url = `${SITE_URL}/${locale}${path}`;
+  const url = absoluteUrl(locale, path);
   const data = {
     "@context": "https://schema.org",
     "@type": "Product",

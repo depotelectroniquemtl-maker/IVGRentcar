@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
-// Liens vers les deux pages hub (accueil et page flotte), pour le maillage interne.
+// Liens vers les pages hub (accueil et page flotte), pour le maillage interne.
 export function FleetHubLinks() {
   const t = useTranslations("flotte");
 
@@ -12,6 +12,9 @@ export function FleetHubLinks() {
       </Link>
       <Link href="/flotte/quads" className="text-brand hover:underline">
         {t("hub_quads")} →
+      </Link>
+      <Link href="/flotte/scooters" className="text-brand hover:underline">
+        {t("hub_scooters")} →
       </Link>
     </div>
   );

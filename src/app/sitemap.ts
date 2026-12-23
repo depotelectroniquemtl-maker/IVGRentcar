@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { SITE_URL } from "@/lib/constants";
+import { absoluteUrl } from "@/lib/seo";
 import { getCatalogue } from "@/lib/data/catalogue";
 import { FLEET_HUBS, FLEET_PAGE_SLUGS, categoryForSlug } from "@/lib/fleet-pages";
 
@@ -31,13 +31,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [...STATIC_PATHS, ...vehiclePaths].flatMap((path) =>
     routing.locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}${path}`,
+      url: absoluteUrl(locale, path),
       // Pas de lastModified : aucune date de modification fiable n'existe pour ces pages (le
       // catalogue lu ne la fournit pas, les textes sont dans le code). `new Date()` changeait à
       // chaque génération, ce que les moteurs apprennent à ignorer.
       alternates: {
         languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
+          routing.locales.map((l) => [l, absoluteUrl(l, path)]),
         ),
       },
     })),

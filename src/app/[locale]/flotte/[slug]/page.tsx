@@ -15,6 +15,8 @@ import { SITE_URL, whatsappContactUrl } from "@/lib/constants";
 import { getCatalogue } from "@/lib/data/catalogue";
 import {
   FLEET_DEPOSIT_USD,
+  FLEET_HUB_LABEL_KEY,
+  FLEET_HUB_SEE_ALL_KEY,
   FLEET_PAGES,
   FLEET_PAGE_SLUGS,
   categoryForSlug,
@@ -82,10 +84,8 @@ export default async function FleetVehiclePage({
   const count = categorie.capacite_personnes;
   const photo = page.photos[0];
   const extraPhotos = page.photos.slice(1);
-  // Fiche sans page de catégorie (scooter) : rattachée directement à /flotte.
-  const hubLabel = page.hub
-    ? t(page.hub === "quads" ? "ui.hub_quads" : "ui.hub_voitures")
-    : null;
+  // Fiche sans page de catégorie : rattachée directement à /flotte.
+  const hubLabel = page.hub ? t(`ui.${FLEET_HUB_LABEL_KEY[page.hub]}`) : null;
   const hubPath = page.hub ? `/flotte/${page.hub}` : "/flotte";
   const path = `/flotte/${slug}`;
 
@@ -295,7 +295,7 @@ export default async function FleetVehiclePage({
       <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-brand">
         {page.hub && (
           <Link href={hubPath} className="hover:underline">
-            {t(page.hub === "quads" ? "ui.see_all_quads" : "ui.see_all_cars")} →
+            {t(`ui.${FLEET_HUB_SEE_ALL_KEY[page.hub]}`)} →
           </Link>
         )}
         <Link href="/conditions" className="hover:underline">

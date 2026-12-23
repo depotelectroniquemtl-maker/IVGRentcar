@@ -64,6 +64,11 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
                   {t("footer.link_quads")}
                 </LocaleLink>
               </li>
+              <li>
+                <LocaleLink href="/flotte/scooters" className={LINK_CLASS}>
+                  {t("footer.link_scooters")}
+                </LocaleLink>
+              </li>
             </ul>
           </nav>
 

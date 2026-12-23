@@ -4,13 +4,25 @@ import type { CategorieAvecTarifs } from "@/lib/types";
 // par categories_vehicules.slug (stable, voir migration 0033) et non par son nom : renommer
 // une catégorie ne change donc pas l'URL. Catégorie inactive ou sans slug → 404, jamais de
 // page pour un véhicule que la base ne confirme pas.
-export type FleetHub = "quads" | "voitures";
+export type FleetHub = "quads" | "voitures" | "scooters";
 
-export const FLEET_HUBS: FleetHub[] = ["quads", "voitures"];
+export const FLEET_HUBS: FleetHub[] = ["quads", "voitures", "scooters"];
 
 export function isFleetHub(value: string): value is FleetHub {
-  return value === "quads" || value === "voitures";
+  return (FLEET_HUBS as string[]).includes(value);
 }
+
+// Clés de messages (fleetPages.ui) du libellé de chaque page de catégorie et de son lien « voir tout ».
+export const FLEET_HUB_LABEL_KEY: Record<FleetHub, string> = {
+  quads: "hub_quads",
+  voitures: "hub_voitures",
+  scooters: "hub_scooters",
+};
+export const FLEET_HUB_SEE_ALL_KEY: Record<FleetHub, string> = {
+  quads: "see_all_quads",
+  voitures: "see_all_cars",
+  scooters: "see_all_scooters",
+};
 
 export const FLEET_PAGE_SLUGS = [
   "quad-300cc",
@@ -27,7 +39,7 @@ export type FleetPageSlug = (typeof FLEET_PAGE_SLUGS)[number];
 export type FleetPhoto = { src: string; width: number; height: number };
 
 type FleetPageConfig = {
-  // null : pas de page de catégorie (ex. le scooter) ; la fiche se rattache alors à /flotte.
+  // null : pas de page de catégorie ; la fiche se rattache alors à /flotte.
   hub: FleetHub | null;
   // Nom affiché (identique dans les 3 langues : nom de modèle).
   label: string;
@@ -92,7 +104,7 @@ export const FLEET_PAGES: Record<FleetPageSlug, FleetPageConfig> = {
     related: ["kia-picanto", "kia-seltos"],
   },
   "pasola-175cc": {
-    hub: null,
+    hub: "scooters",
     label: "Pasola 175cc",
     photos: [{ src: "/fleet/BWS-175-Lateral-derecho.png", width: 1080, height: 1080 }],
     related: ["quad-300cc"],

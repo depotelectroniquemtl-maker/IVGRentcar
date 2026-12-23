@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { BUSINESS_NAME, SITE_URL } from "@/lib/constants";
+import { localizedHref } from "@/i18n/pathnames";
 
 // Recadrage 1200x630 (ratio 1.91:1 recommandé par Facebook) de la photo du hero, en JPEG :
 // Facebook/WhatsApp gèrent mal le WebP pour og:image. Image sociale par défaut de toutes
@@ -18,9 +19,13 @@ const OG_LOCALE: Record<AppLocale, string> = {
   fr: "fr_FR",
 };
 
-// `path` est le segment SANS préfixe de langue (ex: "", "/flotte") — chaque locale garde
-// toujours son préfixe ("/es", "/en", "/fr"), y compris la langue par défaut, donc les URLs
-// hreflang et canonical se construisent toutes de la même façon, sans cas particulier.
+// `path` est le chemin INTERNE sans préfixe de langue (ex: "", "/flotte") — chaque locale garde
+// toujours son préfixe ("/es", "/en", "/fr"), y compris la langue par défaut. L'adresse de
+// chaque langue passe par localizedHref (adresses espagnoles traduites, voir pathnames.ts).
+export function absoluteUrl(locale: string, path: string): string {
+  return `${SITE_URL}${localizedHref(locale, path)}`;
+}
+
 export function pageMetadata({
   locale,
   path,
@@ -36,17 +41,15 @@ export function pageMetadata({
   image?: { url: string; width: number; height: number };
 }): Metadata {
   const ogImage = image ? { ...image, alt: title } : { ...OG_IMAGE, alt: title };
-  const url = `${SITE_URL}/${locale}${path}`;
-  const languages = Object.fromEntries(
-    routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`]),
-  );
+  const url = absoluteUrl(locale, path);
+  const languages = Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(l, path)]));
 
   return {
     title,
     description,
     alternates: {
       canonical: url,
-      languages: { ...languages, "x-default": `${SITE_URL}/${routing.defaultLocale}${path}` },
+      languages: { ...languages, "x-default": absoluteUrl(routing.defaultLocale, path) },
     },
     openGraph: {
       title,

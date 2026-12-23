@@ -1,4 +1,5 @@
 import { defineRouting } from "next-intl/routing";
+import { PATHNAMES } from "./pathnames";
 
 // Espagnol par défaut (marché dominicain), anglais et français pour la clientèle
 // touristique de Las Terrenas.
@@ -9,6 +10,8 @@ export const routing = defineRouting({
   // HTTP « Link » automatique de next-intl donnait en plus un x-default = « / » (redirection)
   // qui contredisait la balise HTML.
   alternateLinks: false,
+  // Adresses traduites (espagnol seulement), voir pathnames.ts.
+  pathnames: PATHNAMES,
 });
 
 export type AppLocale = (typeof routing.locales)[number];

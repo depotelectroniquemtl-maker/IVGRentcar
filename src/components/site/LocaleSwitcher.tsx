@@ -3,6 +3,7 @@
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { internalPath, localizePath } from "@/i18n/pathnames";
 
 const LABELS: Record<string, string> = {
   es: "ES",
@@ -20,7 +21,11 @@ export function LocaleSwitcher() {
       {routing.locales.map((l) => (
         <button
           key={l}
-          onClick={() => router.replace(pathname, { locale: l })}
+          // usePathname rend l'adresse de la langue actuelle (/flota/cuatrimotos) : on repasse
+          // par le chemin interne pour viser directement l'adresse de l'autre langue.
+          onClick={() =>
+            router.replace(localizePath(l, internalPath(locale, pathname)), { locale: l })
+          }
           className={`border-b-2 px-1.5 py-1 transition-colors ${
             l === locale
               ? "border-brand font-black text-ink"

@@ -27,7 +27,8 @@
       "link_legal": "Legal notice",
       "link_privacy": "Privacy",
       "link_guide": "Rental guide",
-      "phone": "Phone / WhatsApp"
+      "phone": "Phone / WhatsApp",
+      "link_scooters": "Scooter rental"
     },
     "reviews": {
       "summary": "Rated {rating} out of 5 based on {count} Google reviews",
@@ -161,6 +162,7 @@
     "card_details": "View details",
     "hub_voitures": "Car rental in Las Terrenas",
     "hub_quads": "ATV & quad rental in Las Terrenas",
+    "hub_scooters": "Scooter rental in Las Terrenas",
     "vehicle_names": {
       "Quad 4 Roues 300cc": "300cc ATV",
       "Suzuki XL 7 Personas": "Suzuki XL7, 7 seats"
@@ -1581,7 +1583,9 @@
       "details": "View details",
       "capacity": "{count} people",
       "tiers_title": "Rental length",
-      "other_models": "More models are available: see the fleet and rates page."
+      "other_models": "More models are available: see the fleet and rates page.",
+      "hub_scooters": "Scooter rental",
+      "see_all_scooters": "See all our scooters"
     },
     "pages": {
       "quad-300cc": {
@@ -1956,6 +1960,31 @@
           "Book online or on WhatsApp, and we will confirm availability before you commit."
         ],
         "quads_link": "Looking for a quad? See quad rental in Las Terrenas"
+      },
+      "scooters": {
+        "faq": [
+          {
+            "question": "How much does it cost to rent a scooter per day?",
+            "answer": "The rate is charged per day and goes down with the rental length (1 to 3 days, 4+ days, 15+ days). Prices are shown on the Pasola 175cc page; long rentals are negotiable."
+          },
+          {
+            "question": "Do I need a license to rent a scooter?",
+            "answer": "No, a driver's license is not required for the Pasola 175cc. The driver must be at least 16."
+          },
+          {
+            "question": "Where do I pick up the scooter?",
+            "answer": "At our office on Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, where it is also returned. We have no desk at the airport."
+          }
+        ],
+        "seo_title": "Scooter Rental in Las Terrenas | IVJ Rentcar",
+        "seo_description": "Scooter rental in Las Terrenas: the Pasola 175cc seats 2, no driver's license needed, minimum age 16, no deposit. Book online or on WhatsApp.",
+        "h1": "Scooter rental in Las Terrenas",
+        "intro": [
+          "A scooter is the quickest way to get around Las Terrenas and reach the beaches. Our Pasola 175cc is a recent-model scooter for 2 people.",
+          "No driver's license is required and no deposit is asked; the driver must be at least 16. The scooter is picked up and returned at our office on Plaza Italia #22, Las Terrenas.",
+          "The rate is per day and goes down with the length of the rental. Book online or on WhatsApp, and we will confirm availability before you commit."
+        ],
+        "quads_link": "Prefer a quad? See ATV and quad rental in Las Terrenas"
       }
     }
   }

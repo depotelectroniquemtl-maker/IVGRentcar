@@ -15,7 +15,7 @@
       "col_fleet": "Flota",
       "col_info": "Información",
       "col_contact": "Contacto",
-      "link_quads": "Alquiler de quads",
+      "link_quads": "Alquiler de cuatrimotos",
       "link_cars": "Alquiler de carros",
       "link_contact": "Contacto",
       "rights": "Todos los derechos reservados.",
@@ -27,7 +27,8 @@
       "link_legal": "Aviso legal",
       "link_privacy": "Privacidad",
       "link_guide": "Guía de alquiler",
-      "phone": "Tel. / WhatsApp"
+      "phone": "Tel. / WhatsApp",
+      "link_scooters": "Alquiler de pasolas"
     },
     "reviews": {
       "summary": "Calificación de {rating} sobre 5 según {count} reseñas de Google",
@@ -53,12 +54,12 @@
   },
   "seo": {
     "home": {
-      "title": "Rent Car Las Terrenas: carros, jeepetas, quads | IVJ Rentcar",
-      "description": "Rent a Car en Las Terrenas: alquiler de carros, 4x4 y quads. Tarifas claras por día, reserva en línea o por WhatsApp, respuesta rápida."
+      "title": "Rent Car Las Terrenas: alquiler de carros y quads | IVJ Rentcar",
+      "description": "Rent car en Las Terrenas: alquiler de carros automáticos, jeepetas 4x4, cuatrimotos y pasolas. Tarifas claras por día, reserva en línea o por WhatsApp."
     },
     "flotte": {
-      "title": "Flota y tarifas: carros y quads, Las Terrenas | IVJ Rentcar",
-      "description": "Flota y tarifas de IVJ Rentcar en Las Terrenas: carros, 4x4 y quads con precio por día según la duración (1-3, 4+ y 15+ días)."
+      "title": "Alquiler de vehículos en Las Terrenas: flota y tarifas | IVJ Rentcar",
+      "description": "Alquiler de vehículos en Las Terrenas: carros, jeepetas 4x4, cuatrimotos y pasolas con precio por día según la duración (1-3, 4+ y 15+ días)."
     },
     "lasTerrenas": {
       "title": "Descubre Las Terrenas | IVJ Rentcar",
@@ -69,24 +70,24 @@
       "description": "Las Terrenas está a unos 35 minutos en carro del aeropuerto de Samaná El Catey. No tenemos mostrador en el aeropuerto: los vehículos se entregan en nuestro local de Las Terrenas."
     },
     "guide": {
-      "title": "Rent car en Las Terrenas: precios, 4x4 y licencia | IVJ Rentcar",
+      "title": "Guía para alquilar un carro en Las Terrenas | IVJ Rentcar",
       "description": "Guía práctica para alquilar un carro, una jeepeta 4x4 o un quad en Las Terrenas: precio por día, qué incluye, depósito, edad mínima, licencia y entrega."
     },
     "faq": {
-      "title": "Preguntas frecuentes | IVJ Rentcar",
-      "description": "Respuestas a las preguntas más frecuentes sobre el alquiler de carros y cuadriciclos en Las Terrenas: documentos, depósito, edad mínima, seguro."
+      "title": "Preguntas frecuentes: alquiler en Las Terrenas | IVJ Rentcar",
+      "description": "Respuestas a las preguntas más frecuentes sobre el alquiler de carros, cuatrimotos y pasolas en Las Terrenas: documentos, depósito, edad mínima, seguro."
     },
     "contact": {
-      "title": "Contacto | IVJ Rentcar",
+      "title": "Contacto: rent car en Las Terrenas | IVJ Rentcar",
       "description": "Contacta a IVJ Rentcar en Las Terrenas por WhatsApp. Dirección, horarios y datos para reservar tu vehículo."
     },
     "reservar": {
-      "title": "Reservar un vehículo | IVJ Rentcar",
-      "description": "Solicita disponibilidad y la tarifa del día para un carro, 4x4 o cuadriciclo en Las Terrenas. Respuesta rápida, sin compromiso."
+      "title": "Reservar un carro, quad o pasola en Las Terrenas | IVJ Rentcar",
+      "description": "Solicita disponibilidad y la tarifa del día para un carro, una jeepeta 4x4, una cuatrimoto o una pasola en Las Terrenas. Respuesta rápida, sin compromiso."
     },
     "conditions": {
-      "title": "Condiciones de alquiler | IVJ Rentcar",
-      "description": "Edad mínima, depósito por vehículo, pago, seguro, kilometraje y cancelación: lo esencial para alquilar un carro o cuadriciclo en Las Terrenas."
+      "title": "Condiciones de alquiler en Las Terrenas | IVJ Rentcar",
+      "description": "Edad mínima, depósito por vehículo, pago, seguro, kilometraje y cancelación: lo esencial para alquilar un carro, una cuatrimoto o una pasola en Las Terrenas."
     },
     "mentions": {
       "title": "Aviso legal | IVJ Rentcar",
@@ -100,8 +101,8 @@
   "home": {
     "hero": {
       "eyebrow": "Alquiler local · Las Terrenas",
-      "title": "Rent car en Las Terrenas: carros, jeepetas y quads.",
-      "subtitle": "Servicio sencillo y directo por WhatsApp. Consulta disponibilidad y la tarifa de hoy.",
+      "title": "Rent car en Las Terrenas: alquiler de carros, jeepetas y quads.",
+      "subtitle": "Alquiler de vehículos en Las Terrenas, Samaná, con un servicio sencillo y directo por WhatsApp. Consulta disponibilidad y la tarifa de hoy.",
       "cta_primary": "Solicitar vehículo",
       "cta_flotte": "Ver los vehículos",
       "cta_whatsapp": "Escribir por WhatsApp",
@@ -142,7 +143,7 @@
   },
   "flotte": {
     "per_day": "por día",
-    "title": "Flota y tarifas",
+    "title": "Alquiler de vehículos en Las Terrenas: flota y tarifas",
     "subtitle": "Precios en dólares (US$) por día, según la duración del alquiler.",
     "table": {
       "vehicle": "Vehículo",
@@ -161,6 +162,7 @@
     "card_details": "Ver detalles",
     "hub_voitures": "Alquiler de carros en Las Terrenas",
     "hub_quads": "Alquiler de cuatrimotos en Las Terrenas",
+    "hub_scooters": "Alquiler de pasolas y motores en Las Terrenas",
     "vehicle_names": {
       "Quad 4 Roues 300cc": "Quad 300cc (four wheel)",
       "Suzuki XL 7 Personas": "Suzuki XL 7 Personas"
@@ -212,7 +214,7 @@
     "places_title": "Lugares destacados",
     "places": ["Playa Bonita", "Pueblo de los Pescadores", "El Limón", "Península de Samaná"],
     "cta": "Ver flota y tarifas",
-    "link_quads": "Renta de quads en Las Terrenas",
+    "link_quads": "Alquiler de cuatrimotos (quads) en Las Terrenas",
     "link_cars": "Rent a Car: alquiler de carros en Las Terrenas",
     "banner_alt": "Vista aérea del mar turquesa y tres catamaranes frente a la costa de Las Terrenas",
     "aeroport_link": "Llegar por el aeropuerto El Catey: cómo ir a Las Terrenas",
@@ -1562,7 +1564,7 @@
       "see_all_cars": "Ver todos nuestros carros",
       "home": "Inicio",
       "fleet": "Flota",
-      "hub_quads": "Alquiler de quads",
+      "hub_quads": "Alquiler de cuatrimotos",
       "hub_voitures": "Alquiler de carros",
       "specs_title": "Características",
       "deposit": "Depósito: {amount}",
@@ -1581,7 +1583,9 @@
       "details": "Ver detalles",
       "capacity": "{count} personas",
       "tiers_title": "Duración del alquiler",
-      "other_models": "Hay otros modelos disponibles: consulta la página de flota y tarifas."
+      "other_models": "Hay otros modelos disponibles: consulta la página de flota y tarifas.",
+      "hub_scooters": "Alquiler de pasolas",
+      "see_all_scooters": "Ver todas nuestras pasolas"
     },
     "pages": {
       "quad-300cc": {
@@ -1724,9 +1728,9 @@
         ]
       },
       "pasola-175cc": {
-        "seo_title": "Renta de pasolas en Las Terrenas: Pasola 175cc | IVJ Rentcar",
+        "seo_title": "Pasola 175cc en alquiler en Las Terrenas | IVJ Rentcar",
         "seo_description": "Alquila una pasola 175cc en Las Terrenas: para 2 personas, modelo reciente, desde 16 años, sin licencia de conducir. Reserva en línea o por WhatsApp.",
-        "h1": "Renta de pasolas en Las Terrenas: Pasola 175cc",
+        "h1": "Pasola 175cc en alquiler en Las Terrenas",
         "eyebrow": "Pasola · modelo reciente",
         "specs": [
           "Modelo reciente",
@@ -1922,11 +1926,11 @@
             "answer": "En nuestro local de Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, donde también se devuelve. No tenemos mostrador en el aeropuerto."
           }
         ],
-        "seo_title": "Renta de quads y four wheel en Las Terrenas | IVJ Rentcar",
-        "seo_description": "Renta de quads en Las Terrenas desde 1 día: casco incluido, edad mínima 16 años, entrega en Plaza Italia #22. Reserva en línea o por WhatsApp.",
-        "h1": "Renta de quads (four wheel) en Las Terrenas",
+        "seo_title": "Alquiler de cuatrimotos y quads en Las Terrenas | IVJ Rentcar",
+        "seo_description": "Renta de cuatrimotos (quads, four wheel) en Las Terrenas desde 1 día: casco incluido, 16 años mínimo, entrega en Plaza Italia #22. Reserva en línea o WhatsApp.",
+        "h1": "Alquiler de cuatrimotos (quads, four wheel) en Las Terrenas",
         "intro": [
-          "Alquilar un quad en Las Terrenas es sencillo: el alquiler empieza en un día, el casco está incluido y el conductor debe tener al menos 16 años. IVJ Rentcar está en Plaza Italia #22, donde se entrega y se devuelve el quad.",
+          "Alquilar una cuatrimoto en Las Terrenas es sencillo: el alquiler empieza en un día, el casco está incluido y el conductor debe tener al menos 16 años. IVJ Rentcar está en Plaza Italia #22, donde se entrega y se devuelve el quad.",
           "La tarifa se calcula por día y baja con la duración del alquiler; para un quad se pide un depósito de US$ 300. Para alquileres de larga duración, los precios son negociables.",
           "Reserva en línea o por WhatsApp; confirmamos la disponibilidad antes de cualquier compromiso. Las características, las tarifas y las preguntas frecuentes del quad están en su ficha."
         ],
@@ -1947,15 +1951,40 @@
             "answer": "En nuestro local de Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, donde también se devuelve. No tenemos mostrador en el aeropuerto."
           }
         ],
-        "seo_title": "Renta de carros y jeepetas en Las Terrenas | IVJ Rentcar",
-        "seo_description": "Rent a car en Las Terrenas, Samaná: Kia Seltos, Suzuki XL7 de 7 plazas y Tucson 4x4. Automáticos, 25 años mínimo. Reserva en línea o WhatsApp.",
-        "h1": "Renta de carros y jeepetas en Las Terrenas",
+        "seo_title": "Alquiler de carros en Las Terrenas: rent car | IVJ Rentcar",
+        "seo_description": "Alquiler de carros en Las Terrenas, Samaná: Kia Seltos, Suzuki XL7 de 7 plazas y Tucson 4x4. Automáticos, desde 25 años. Reserva en línea o por WhatsApp.",
+        "h1": "Alquiler de carros y jeepetas en Las Terrenas",
         "intro": [
-          "Alquila un carro en Las Terrenas para recorrer la península de Samaná y el resto de la República Dominicana. Todos nuestros carros son automáticos, con aire acondicionado y de gasolina; el conductor debe tener al menos 25 años.",
+          "Alquiler de carros en Las Terrenas (rent car): alquila un carro para recorrer la península de Samaná y el resto de la República Dominicana. Todos nuestros carros son automáticos, con aire acondicionado y de gasolina; el conductor debe tener al menos 25 años.",
           "Kia Seltos, Suzuki XL7 de 7 plazas, Hyundai Tucson 4x4: elige según el número de personas y de maletas. Las tarifas por duración están en la ficha de cada carro. La entrega y la devolución se hacen en nuestro local de Plaza Italia #22.",
           "Reserva en línea o por WhatsApp; confirmamos la disponibilidad antes de cualquier compromiso."
         ],
-        "quads_link": "¿Buscas un quad? Ver alquiler de quads en Las Terrenas"
+        "quads_link": "¿Buscas un quad? Ver alquiler de cuatrimotos en Las Terrenas"
+      },
+      "scooters": {
+        "faq": [
+          {
+            "question": "¿Cuánto cuesta alquilar una pasola por día?",
+            "answer": "La tarifa es por día y baja según la duración del alquiler (1 a 3 días, 4 días o más, 15 días o más). Los precios están en la ficha de la Pasola 175cc; para alquileres largos son negociables."
+          },
+          {
+            "question": "¿Se necesita licencia para alquilar una pasola?",
+            "answer": "No, no se requiere licencia de conducir para la Pasola 175cc. El conductor debe tener al menos 16 años."
+          },
+          {
+            "question": "¿Dónde se recoge la pasola?",
+            "answer": "En nuestro local de Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, donde también se devuelve. No tenemos mostrador en el aeropuerto."
+          }
+        ],
+        "seo_title": "Alquiler de pasolas y motores en Las Terrenas | IVJ Rentcar",
+        "seo_description": "Renta de pasolas (scooters) en Las Terrenas: Pasola 175cc para 2 personas, sin licencia de conducir, desde 16 años y sin depósito. Reserva en línea o WhatsApp.",
+        "h1": "Alquiler de pasolas y motores en Las Terrenas",
+        "intro": [
+          "Alquilar una pasola en Las Terrenas es la forma más ágil de moverte por el pueblo y llegar a las playas. Nuestra Pasola 175cc es un motor de modelo reciente para 2 personas.",
+          "No se requiere licencia de conducir y no se pide depósito; el conductor debe tener al menos 16 años. La pasola se recoge y se devuelve en nuestro local de Plaza Italia #22, en Las Terrenas.",
+          "La tarifa es por día y baja según la duración del alquiler. Reserva en línea o por WhatsApp; confirmamos la disponibilidad antes de cualquier compromiso."
+        ],
+        "quads_link": "¿Prefieres un quad? Ver alquiler de cuatrimotos en Las Terrenas"
       }
     }
   }

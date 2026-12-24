@@ -212,7 +212,6 @@
     "title": "Las Terrenas\nis better with\nthe freedom\nto roam.",
     "intro": "Wake up by the beach, find a hidden lunch spot, follow the coast and take the long way home. Your own set of wheels turns every day into an open itinerary.",
     "places_title": "Featured spots",
-    "places": ["Playa Bonita", "Pueblo de los Pescadores", "El Limón", "Samaná Peninsula"],
     "cta": "See fleet & rates",
     "link_quads": "Quad & ATV rental in Las Terrenas",
     "link_cars": "Rent a car in Las Terrenas",
@@ -224,6 +223,80 @@
       { "caption": "The freedom to explore the coast" },
       { "caption": "Beaches waiting to be discovered, at your pace" }
     ]
+  },
+  "placePages": {
+    "ui": {
+      "home": "Home",
+      "las_terrenas": "Las Terrenas",
+      "eyebrow": "Places to discover",
+      "rent_title": "Rent a vehicle in Las Terrenas",
+      "rent_text_quads": "IVJ Rentcar rents cars and ATVs in Las Terrenas, handed over at our office on Plaza Italia. Ask for availability and today's rate on WhatsApp.",
+      "rent_text_cars": "IVJ Rentcar rents cars in Las Terrenas, handed over at our office on Plaza Italia. Ask for availability and today's rate on WhatsApp.",
+      "reserve": "Request a vehicle",
+      "whatsapp": "Message us on WhatsApp",
+      "whatsapp_message": "Hello, I would like to rent a vehicle to go to {place}.",
+      "link_cars": "Car rental in Las Terrenas",
+      "link_quads": "ATV rental in Las Terrenas",
+      "others_title": "More places to discover",
+      "back": "All places around Las Terrenas",
+      "photo_credit": "Photo: {author}, {license}, via Wikimedia Commons"
+    },
+    "pages": {
+      "playa-bonita": {
+        "name": "Playa Bonita",
+        "seo_title": "Playa Bonita, Las Terrenas: beach, surf and access | IVJ Rentcar",
+        "seo_description": "Playa Bonita is the long beach just west of Las Terrenas: golden sand, palm trees and surfable waves. Practical tips, plus car and ATV rental in Las Terrenas.",
+        "h1": "Playa Bonita, the surfers' beach in Las Terrenas",
+        "intro": "Playa Bonita stretches just west of central Las Terrenas, on the north coast of the Samaná Peninsula. It is a long, palm-lined beach of golden sand, and quieter than the town beach.",
+        "photo_alt": "Playa Bonita in Las Terrenas: golden sand beach lined with palm trees",
+        "sections": [
+          { "h": "Surf or just relax", "p": ["Playa Bonita is one of the best-known surf spots in Las Terrenas. There are often waves here, suiting beginners or experienced surfers depending on the day. If you don't surf, enjoy the sand, the shade of the palms and the beachfront hotel restaurants."] },
+          { "h": "Swim safely", "p": ["Waves and currents can be strong. Ask locally before going in, stay close to shore when the sea is rough, and don't leave your things unattended."] },
+          { "h": "Getting there", "p": ["Playa Bonita is a few minutes from central Las Terrenas. With a car or an ATV, you leave when you like: early for an almost empty beach, or late afternoon for the sunset. Keep heading west and you reach Playa Cosón, another long sandy beach."] }
+        ]
+      },
+      "pueblo-de-los-pescadores": {
+        "name": "Pueblo de los Pescadores",
+        "seo_title": "Pueblo de los Pescadores, Las Terrenas: restaurants and seaside walk | IVJ Rentcar",
+        "seo_description": "Pueblo de los Pescadores is the old fishing village of Las Terrenas, now a waterfront spot for restaurants and bars. Its history, a seaside walk and tips.",
+        "h1": "Pueblo de los Pescadores, the fishing village of Las Terrenas",
+        "intro": "Pueblo de los Pescadores, the “fishermen's village”, is the historic quarter of Las Terrenas. It sits on the waterfront at the eastern end of Playa Las Ballenas, a short walk from the town centre.",
+        "photo_alt": "Pueblo de los Pescadores in Las Terrenas, restaurants by the beach",
+        "sections": [
+          { "h": "A little history", "p": ["Fishing families lived here and launched their boats from the beach. Over time, the houses gave way to restaurants and bars. The village burned in 2012 and again in 2021. It was rebuilt on its original site, and the new plaza opened on 20 February 2025."] },
+          { "h": "What to do there", "p": ["Come for a coffee facing the sea, lunch almost on the sand, or dinner followed by a drink. The restaurants sit close together, so you can choose on the spot."] },
+          { "h": "A walk along the sea", "p": ["From the Pueblo, follow the waterfront east to Playa Las Terrenas, the town beach. Fishing boats are pulled up on the sand, and a fish market is held near the municipal cemetery."] },
+          { "h": "Getting there", "p": ["The Pueblo is in the heart of Las Terrenas, a good stop after a morning at Playa Bonita or Las Ballenas."] }
+        ]
+      },
+      "el-limon": {
+        "name": "El Limón",
+        "seo_title": "El Limón and its waterfall from Las Terrenas: practical guide | IVJ Rentcar",
+        "seo_description": "The village of El Limón is the starting point for the Salto El Limón waterfall, on foot or on horseback. How to get there from Las Terrenas and what to bring.",
+        "h1": "El Limón and the Salto El Limón waterfall",
+        "intro": "El Limón is a village on the Samaná Peninsula, on the road between Las Terrenas and Samaná. It is best known as the starting point for Salto El Limón, one of the most visited waterfalls in the region.",
+        "photo_alt": "Waterfall and pool in the Salto El Limón natural monument, in the tropical forest",
+        "sections": [
+          { "h": "The Salto El Limón waterfall", "p": ["The waterfall drops into a pool surrounded by tropical forest, where you can swim. You reach it on a trail through the countryside, on foot or on horseback with a local guide. Allow half a day for the round trip and a swim."] },
+          { "h": "What to bring", "list": ["Shoes with good grip: the trail can be muddy after rain.", "A swimsuit and a towel.", "Water, and Dominican pesos in small notes for the entrance, the guide or the horse.", "Leave in the morning to avoid the heat."] },
+          { "h": "Getting there by car or ATV from Las Terrenas", "p": ["With a rental car or ATV, you reach El Limón at your own pace and can add a beach on the way back."] }
+        ]
+      },
+      "peninsule-de-samana": {
+        "name": "Samaná Peninsula",
+        "seo_title": "Things to do on the Samaná Peninsula from Las Terrenas | IVJ Rentcar",
+        "seo_description": "Humpback whales from mid-January to March, Cayo Levantado, Los Haitises and the beaches of Las Galeras: the Samaná Peninsula highlights, by car from Las Terrenas.",
+        "h1": "Exploring the Samaná Peninsula by car from Las Terrenas",
+        "intro": "Las Terrenas lies on the north coast of the Samaná Peninsula, a green, hilly region in the north-east of the Dominican Republic. With a car, the whole peninsula is within reach as a day trip.",
+        "photo_alt": "Aerial view of Playa Rincón, near Las Galeras, Samaná Peninsula",
+        "sections": [
+          { "h": "Samaná and the humpback whales", "p": ["The town of Santa Bárbara de Samaná, usually just called Samaná, sits on a wide bay about 45 minutes from Las Terrenas. From mid-January to March, thousands of humpback whales come here to breed. Boats leave from the harbour to watch them; February is the peak."] },
+          { "h": "Cayo Levantado and Los Haitises", "p": ["Just offshore from Samaná, Cayo Levantado is a small island beach. Across the bay, Los Haitises National Park is visited by boat: mangroves, limestone islets and caves with Taíno drawings."] },
+          { "h": "Las Galeras and its beaches", "p": ["At the eastern tip of the peninsula, the village of Las Galeras leads to some of the country's finest beaches: Playa Rincón, Playa Frontón and Playa Madama. Some are reached by boat or on foot. For road conditions and the right vehicle for your route, ask us on WhatsApp."] },
+          { "h": "Local flavour", "p": ["Samaná's speciality is fish or shrimp in coconut sauce."] }
+        ]
+      }
+    }
   },
   "guide": {
     "breadcrumb": "Rental guide",

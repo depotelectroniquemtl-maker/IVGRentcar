@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { splitLines } from "@/lib/splitLines";
+import { Link } from "@/i18n/navigation";
+import { PLACE_SLUGS, placePath } from "@/lib/places";
 
 // Reproduit le bandeau immersif de l'ancien site (classe .discover, dernière révision de
 // globals.css) : photo pleine largeur en fond + superposition sombre en dégradé, texte
@@ -16,7 +18,7 @@ export async function LasTerrenasBanner({
 } = {}) {
   const t = await getTranslations("lasTerrenas");
   const gallery = t.raw("gallery") as { caption: string }[];
-  const places = t.raw("places") as string[];
+  const tPlaces = await getTranslations("placePages");
   const Heading = headingLevel;
 
   return (
@@ -38,13 +40,14 @@ export async function LasTerrenasBanner({
           </Heading>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/90">{t("intro")}</p>
           <div className="mt-6 flex flex-wrap gap-2">
-            {places.map((place) => (
-              <span
-                key={place}
-                className="rounded-full border border-white/50 bg-[#001c2866] px-3.5 py-2 text-xs text-white backdrop-blur-sm"
+            {PLACE_SLUGS.map((slug) => (
+              <Link
+                key={slug}
+                href={placePath(slug)}
+                className="rounded-full border border-white/50 bg-[#001c2866] px-3.5 py-2 text-xs text-white backdrop-blur-sm hover:bg-white/20"
               >
-                ↗ {place}
-              </span>
+                ↗ {tPlaces(`pages.${slug}.name`)}
+              </Link>
             ))}
           </div>
           <p className="mt-8 text-xs text-white/70">{t("photo_credit")}</p>

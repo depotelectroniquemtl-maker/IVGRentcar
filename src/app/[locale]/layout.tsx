@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -14,6 +14,8 @@ import { OG_IMAGE } from "@/lib/seo";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// Police des titres du site public (refonte lot 1) : servie par next/font, aucune dépendance.
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-display" });
 
 // Espaces de noms next-intl utilisés par des composants clients de la vitrine.
 const CLIENT_NAMESPACES = ["site", "cookies", "flotte", "reservar"] as const;
@@ -86,8 +88,8 @@ export default async function LocaleLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || undefined;
 
   return (
-    <html lang={locale} className={inter.variable}>
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+    <html lang={locale} className={`${inter.variable} ${outfit.variable}`}>
+      <body className="site-public flex min-h-screen flex-col font-sans antialiased">
         <LocalBusinessJsonLd />
         <NextIntlClientProvider messages={messages}>
           <Header />

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import {
   FormSection,
@@ -14,6 +14,8 @@ import {
   secondaryLinkClass,
 } from "@/components/admin/form-ui";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
+import { formatDate } from "@/lib/calendrier-dates";
+import { ERREUR_RESERVATION_SOUS_BLOCAGE } from "@/lib/disponibilite";
 
 type Blocage = {
   id: string;
@@ -40,6 +42,15 @@ export function BlocageForm({
 }) {
   const router = useRouter();
   const t = useTranslations("admin.blocages");
+  const locale = useLocale();
+
+  function messageReservation(code: string | undefined, detail: string | undefined): string | null {
+    if (code !== ERREUR_RESERVATION_SOUS_BLOCAGE) return null;
+    const [numero, debut, fin] = (detail ?? "").split("|");
+    if (!numero || !debut || !fin) return t("error_reservation_simple");
+    const jour = (iso: string) => formatDate(iso, locale, { day: "numeric", month: "long", year: "numeric" });
+    return t("error_reservation", { numero, debut: jour(debut), fin: jour(fin) });
+  }
   const tCommon = useTranslations("admin.common");
   const editing = Boolean(blocage);
 
@@ -80,8 +91,9 @@ export function BlocageForm({
       : await supabase.from("indisponibilites_vehicule").insert(payload);
 
     if (error) {
-      // Contrainte "pas_de_chevauchement_indispo" (exclusion GiST).
-      setError(error.code === "23P01" ? t("error_overlap") : error.message);
+      // Contrainte "pas_de_chevauchement_indispo" (exclusion GiST) ; réservation active sur ces
+      // jours (déclencheur verifier_blocage_libre, migration 0045).
+      setError(error.code === "23P01" ? t("error_overlap") : (messageReservation(error.code, error.details) ?? error.message));
       setLoading(false);
       return;
     }

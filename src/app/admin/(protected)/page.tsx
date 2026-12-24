@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
 import { Pill, StatCard, tableCardClass, thClass, theadClass, trClass } from "@/components/admin/admin-ui";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
+import { addDays, aujourdhui } from "@/lib/calendrier-dates";
 
 function diasDesde(dateFin: string, hoy: string) {
   const f = new Date(dateFin + "T00:00:00");
@@ -16,8 +17,10 @@ export default async function DashboardPage() {
   const tReservations = await getAdminTranslator("admin.reservations");
   const tCommon = await getAdminTranslator("admin.common");
 
-  const hoy = new Date().toISOString().slice(0, 10);
-  const manana = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  // Jour civil de Las Terrenas (et non l'UTC du serveur) : même règle que la liste des
+  // réservations et que les vues reservations_avec_phase / vehicules_disponibilite (0045).
+  const hoy = aujourdhui();
+  const manana = addDays(hoy, 1);
 
   const [{ count: enCoursCount }, { count: aVenirCount }, { data: vehicules }, { data: retornos }] =
     await Promise.all([

@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
-import { formatDate, joursLocation } from "@/lib/calendrier-dates";
+import { formatDate, jourLocal, joursLocation } from "@/lib/calendrier-dates";
 import {
   erreurPrix,
   etatInitial,
@@ -17,10 +17,17 @@ import {
   reducerPrix,
 } from "@/lib/prix-reservation";
 import {
+  ERREUR_BLOCAGE,
+  ERREUR_HORS_SERVICE,
   MARGE_PREPARATION_MINUTES,
+  MOTIFS_ANNULATION,
+  controleDisponibiliteRequis,
   enConflit,
+  estHorsService,
+  estMotifAnnulation,
   expliquerConflit,
   heuresCoherentes,
+  type MotifAnnulation,
   type PeriodeReservation,
 } from "@/lib/disponibilite";
 
@@ -41,6 +48,9 @@ type Reservation = {
   assurance: string | null;
   // Absent si la migration 0043 n'est pas encore appliquée : traité comme « non coché ».
   masquer_prix_jour?: boolean | null;
+  // Absents si la migration 0045 n'est pas encore appliquée.
+  motif_annulation?: string | null;
+  annulee_le?: string | null;
   notes: string | null;
 };
 
@@ -69,7 +79,13 @@ export function ReservationForm({
   title: string;
   secondaryActions?: ReactNode;
   clients: { id: string; nom: string }[];
-  vehicules: { id: string; plaque: string | null; categorie_nom: string; categorie_id: string }[];
+  vehicules: {
+    id: string;
+    plaque: string | null;
+    categorie_nom: string;
+    categorie_id: string;
+    etat_operationnel?: string | null;
+  }[];
   reservation?: Reservation;
   prefill?: Prefill;
 }) {
@@ -107,6 +123,9 @@ export function ReservationForm({
   const [lieu, setLieu] = useState(reservation?.lieu_prise_en_charge ?? prefill?.lieu ?? "");
   const [statut, setStatut] = useState<(typeof STATUTS)[number]>(
     reservation?.statut ?? "confirmee",
+  );
+  const [motifAnnulation, setMotifAnnulation] = useState<MotifAnnulation | "">(
+    estMotifAnnulation(reservation?.motif_annulation) ? reservation.motif_annulation : "",
   );
   const [caution, setCaution] = useState(reservation?.caution_usd?.toString() ?? "");
   const [assurance, setAssurance] = useState(reservation?.assurance ?? "");
@@ -236,11 +255,63 @@ export function ReservationForm({
     return t("conflit_dates", { debut: jour(e.debut), fin: jour(e.fin) });
   }
 
+  const jourLong = (iso: string) => formatDate(iso, locale, { day: "numeric", month: "long", year: "numeric" });
+
+  // Blocage ou véhicule hors service : même règle que la base (migration 0045, déclencheur
+  // verifier_reservation_disponible), vérifiée seulement si le véhicule, les dates ou le
+  // statut actif changent. Si cette lecture échoue, l'enregistrement est tenté et la base
+  // répond (message traduit plus bas).
+  async function messageIndisponibilite(supabase: ReturnType<typeof createClient>): Promise<string | null> {
+    const requis = controleDisponibiliteRequis(
+      reservation
+        ? {
+            vehicule_id: reservation.vehicule_id,
+            date_debut: reservation.date_debut,
+            date_fin: reservation.date_fin,
+            statut: reservation.statut,
+          }
+        : null,
+      { vehicule_id: vehiculeId, date_debut: dateDebut, date_fin: dateFin, statut },
+    );
+    if (!requis) return null;
+    const [{ data: vehicule }, { data: blocages }] = await Promise.all([
+      supabase.from("vehicules").select("etat_operationnel").eq("id", vehiculeId).maybeSingle(),
+      supabase
+        .from("indisponibilites_vehicule")
+        .select("date_debut, date_fin")
+        .eq("vehicule_id", vehiculeId)
+        .lte("date_debut", dateFin)
+        .gte("date_fin", dateDebut)
+        .order("date_debut")
+        .limit(1),
+    ]);
+    if (estHorsService(vehicule?.etat_operationnel)) {
+      return t("error_hors_service", { etat: vehicule.etat_operationnel });
+    }
+    const blocage = blocages?.[0];
+    if (blocage) return t("error_blocage", { debut: jourLong(blocage.date_debut), fin: jourLong(blocage.date_fin) });
+    return null;
+  }
+
+  // Refus des déclencheurs de la migration 0045, traduit.
+  function messageErreurBase(code: string | undefined, detail: string | undefined): string | null {
+    if (code === ERREUR_HORS_SERVICE) return t("error_hors_service", { etat: detail ?? "" });
+    if (code === ERREUR_BLOCAGE) {
+      const [debut, fin] = (detail ?? "").split("|");
+      return debut && fin ? t("error_blocage", { debut: jourLong(debut), fin: jourLong(fin) }) : t("error_blocage_simple");
+    }
+    return null;
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!fechasValidas || !heuresValides) return;
     setTentative(true);
     if (erreurTarif) return;
+    if (statut === "annulee" && !motifAnnulation) {
+      setError(t("error_motif_annulation"));
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -260,6 +331,12 @@ export function ReservationForm({
         setLoading(false);
         return;
       }
+      const indisponible = await messageIndisponibilite(supabase);
+      if (indisponible) {
+        setError(indisponible);
+        setLoading(false);
+        return;
+      }
     }
     // Lien vers la demande d'origine, seulement à la création depuis une demande.
     const demandeId = !editing ? prefill?.demandeId : undefined;
@@ -272,6 +349,9 @@ export function ReservationForm({
       ...(!editing || heureFin !== heureFinInitiale ? { heure_fin: heureFin || null } : {}),
       lieu_prise_en_charge: lieu || null,
       statut,
+      // Motif envoyé seulement pour une annulation (la base l'efface si la réservation est
+      // réactivée et remplit elle-même la date d'annulation).
+      ...(statut === "annulee" ? { motif_annulation: motifAnnulation } : {}),
       prix_total_usd: prix.total ? Number(prix.total) : null,
       caution_usd: caution ? Number(caution) : null,
       assurance: assurance.trim() || null,
@@ -289,7 +369,9 @@ export function ReservationForm({
     if (error) {
       // Contrainte "pas_de_chevauchement" (exclusion GiST) — deux réservations actives
       // qui se chevauchent sur le même véhicule sont rejetées au niveau base de données.
-      setError(error.code === "23P01" ? t("error_overlap") : error.message);
+      setError(
+        error.code === "23P01" ? t("error_overlap") : (messageErreurBase(error.code, error.details) ?? error.message),
+      );
       setLoading(false);
       return;
     }
@@ -370,6 +452,7 @@ export function ReservationForm({
                   {vehicules.map((v) => (
                     <option key={v.id} value={v.id}>
                       {libelleVehiculeAdmin({ categorie: v.categorie_nom, plaque: v.plaque }, tCommon("dash"))}
+                      {estHorsService(v.etat_operationnel) ? t("vehicule_etat_suffixe", { etat: v.etat_operationnel }) : ""}
                     </option>
                   ))}
                 </select>
@@ -559,6 +642,37 @@ export function ReservationForm({
                 ))}
               </select>
             </label>
+            {statut === "annulee" && (
+              <label className="block text-sm">
+                <span className={labelClass}>{t("field_motif_annulation")}</span>
+                <select
+                  required
+                  value={motifAnnulation}
+                  onChange={(e) => setMotifAnnulation(e.target.value as MotifAnnulation)}
+                  className={inputClass}
+                >
+                  <option value="" disabled>
+                    {t("field_motif_annulation_placeholder")}
+                  </option>
+                  {MOTIFS_ANNULATION.map((m) => (
+                    <option key={m} value={m}>
+                      {t(`motif_annulation_${m}`)}
+                    </option>
+                  ))}
+                </select>
+                {reservation?.statut === "annulee" && reservation.annulee_le && (
+                  <span className="mt-1 block text-xs text-ink-soft">
+                    {t("annulee_le", {
+                      date: formatDate(jourLocal(reservation.annulee_le), locale, {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      }),
+                    })}
+                  </span>
+                )}
+              </label>
+            )}
           </Card>
 
           <Card title={t("field_notas")}>

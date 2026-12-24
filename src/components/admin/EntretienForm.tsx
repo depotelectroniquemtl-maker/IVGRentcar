@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { GroupeVehicule } from "@/lib/vehicule-groupe";
 import { FormSection, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
+import { aujourdhui } from "@/lib/calendrier-dates";
 
 const TYPES = ["vidange", "freins", "pneus", "reparation", "inspection", "autre"] as const;
 
@@ -55,7 +56,7 @@ export function EntretienForm({
     (entretien?.type as (typeof TYPES)[number] | undefined) ?? "vidange",
   );
   const [dateEntretien, setDateEntretien] = useState(
-    entretien?.date_entretien ?? (() => new Date().toISOString().slice(0, 10))(),
+    entretien?.date_entretien ?? aujourdhui(),
   );
   const [cout, setCout] = useState(entretien?.cout_usd != null ? String(entretien.cout_usd) : "");
   const [prochainEntretien, setProchainEntretien] = useState(entretien?.prochain_entretien ?? "");

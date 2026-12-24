@@ -7,13 +7,18 @@
 export const FUSEAU_ENTREPRISE = "America/Santo_Domingo";
 
 export function aujourdhui(): string {
+  return jourLocal(new Date());
+}
+
+// Jour civil à Las Terrenas (AAAA-MM-JJ) d'un instant (timestamptz renvoyé par la base, ou Date).
+export function jourLocal(instant: string | Date): string {
   // en-CA formate en AAAA-MM-JJ.
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: FUSEAU_ENTREPRISE,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(new Date());
+  }).format(typeof instant === "string" ? new Date(instant) : instant);
 }
 
 function toUtc(iso: string): Date {

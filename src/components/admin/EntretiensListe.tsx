@@ -7,6 +7,7 @@ import { SearchInput } from "@/components/admin/SearchInput";
 import { Pagination } from "@/components/admin/Pagination";
 import { groupeDeType, type GroupeVehicule } from "@/lib/vehicule-groupe";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
+import { addDays, aujourdhui } from "@/lib/calendrier-dates";
 
 const PAGE_SIZE = 20;
 
@@ -44,8 +45,8 @@ export async function EntretiensListe({
     (e) => groupeDeType(e.vehicules?.categories_vehicules?.type) === groupe,
   );
 
-  const hoy = new Date().toISOString().slice(0, 10);
-  const en30dias = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+  const hoy = aujourdhui();
+  const en30dias = addDays(hoy, 30);
   const inicioMes = hoy.slice(0, 7);
 
   const registros = entretiens?.length ?? 0;

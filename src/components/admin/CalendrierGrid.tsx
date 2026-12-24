@@ -169,20 +169,16 @@ export function CalendrierGrid({
 
   const stickyCell = "sticky left-0 z-20 border-r border-black/10";
 
-  // Ligne de synthèse d'un groupe : véhicules libres par jour. « distincte » : fond bleu
-  // clair et trait supérieur, pour la ligne Quads placée en bas du tableau.
-  const ligneLibres = (groupe: CalendrierGroupe, distincte = false) => (
+  // Ligne de synthèse d'un groupe : véhicules libres par jour. Placée après le dernier
+  // véhicule du groupe, sur fond bleu clair avec un trait supérieur pour la distinguer.
+  const ligneLibres = (groupe: CalendrierGroupe) => (
     <div
       key={`libres-${groupe.cle}`}
-      className={`grid border-b border-black/10 ${
-        distincte ? "border-t-2 border-t-sky-300 bg-sky-50" : "bg-black/[0.02]"
-      }`}
+      className="grid border-b border-t-2 border-b-black/10 border-t-sky-300 bg-sky-50"
       style={rowStyle}
     >
       <div
-        className={`${stickyCell} flex items-center gap-1 truncate ${
-          distincte ? "bg-sky-100" : "bg-[#fafafa]"
-        } px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-ink`}
+        className={`${stickyCell} flex items-center gap-1 truncate bg-sky-100 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-ink`}
       >
         {groupeLabel[groupe.cle]}
         <span className="font-medium normal-case tracking-normal text-ink-soft">
@@ -205,10 +201,6 @@ export function CalendrierGrid({
       })}
     </div>
   );
-
-  // La ligne « QUADS · libres » est affichée tout en bas du tableau, sous tous les
-  // véhicules ; les autres groupes gardent leur ligne en tête de groupe.
-  const groupeQuads = groupes.find((g) => g.cle === "quads");
 
   return (
     <div className="flex flex-col gap-4">
@@ -279,8 +271,6 @@ export function CalendrierGrid({
           )}
           {groupes.map((groupe) => (
             <div key={groupe.cle}>
-              {groupe.cle !== "quads" && ligneLibres(groupe)}
-
               {groupe.vehicules.map((v) => {
                 const liste = intervalles[v.id] ?? [];
                 return (
@@ -428,9 +418,10 @@ export function CalendrierGrid({
                   </div>
                 );
               })}
+
+              {ligneLibres(groupe)}
             </div>
           ))}
-          {groupeQuads && ligneLibres(groupeQuads, true)}
 
           </div>
 

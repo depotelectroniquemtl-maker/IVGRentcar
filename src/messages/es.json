@@ -212,7 +212,6 @@
     "title": "Las Terrenas\nse disfruta\nmejor con\nlibertad.",
     "intro": "Despierta junto a la playa, descubre un almuerzo escondido, sigue la costa y regresa por el camino largo.",
     "places_title": "Lugares destacados",
-    "places": ["Playa Bonita", "Pueblo de los Pescadores", "El Limón", "Península de Samaná"],
     "cta": "Ver flota y tarifas",
     "link_quads": "Alquiler de cuatrimotos (quads) en Las Terrenas",
     "link_cars": "Rent a Car: alquiler de carros en Las Terrenas",
@@ -224,6 +223,80 @@
       { "caption": "La libertad de recorrer la costa" },
       { "caption": "Playas por descubrir a tu ritmo" }
     ]
+  },
+  "placePages": {
+    "ui": {
+      "home": "Inicio",
+      "las_terrenas": "Las Terrenas",
+      "eyebrow": "Lugares para descubrir",
+      "rent_title": "Alquila un vehículo en Las Terrenas",
+      "rent_text_quads": "IVJ Rentcar alquila carros y cuatrimotos en Las Terrenas, entregados en nuestro local de la Plaza Italia. Pregunta la disponibilidad y la tarifa del día por WhatsApp.",
+      "rent_text_cars": "IVJ Rentcar alquila carros en Las Terrenas, entregados en nuestro local de la Plaza Italia. Pregunta la disponibilidad y la tarifa del día por WhatsApp.",
+      "reserve": "Solicitar un vehículo",
+      "whatsapp": "Escribir por WhatsApp",
+      "whatsapp_message": "Hola, quisiera alquilar un vehículo para ir a {place}.",
+      "link_cars": "Alquiler de carros en Las Terrenas",
+      "link_quads": "Alquiler de cuatrimotos en Las Terrenas",
+      "others_title": "Otros lugares para descubrir",
+      "back": "Todos los lugares cerca de Las Terrenas",
+      "photo_credit": "Foto: {author}, {license}, vía Wikimedia Commons"
+    },
+    "pages": {
+      "playa-bonita": {
+        "name": "Playa Bonita",
+        "seo_title": "Playa Bonita, Las Terrenas: la playa, el surf y cómo llegar | IVJ Rentcar",
+        "seo_description": "Playa Bonita es la gran playa al oeste de Las Terrenas: arena dorada, cocoteros y olas para surfear. Consejos prácticos y alquiler de carros y cuatrimotos.",
+        "h1": "Playa Bonita, la playa de los surfistas en Las Terrenas",
+        "intro": "Playa Bonita se extiende justo al oeste del centro de Las Terrenas, en la costa norte de la península de Samaná. Es una playa larga de arena dorada bordeada de cocoteros, más tranquila que la playa del pueblo.",
+        "photo_alt": "Playa Bonita en Las Terrenas: playa de arena dorada bordeada de cocoteros",
+        "sections": [
+          { "h": "Surf o descanso", "p": ["Playa Bonita es uno de los spots de surf más conocidos de Las Terrenas. Suele haber olas, para principiantes o surfistas con experiencia según el día. Si no surfeas, disfruta de la arena, la sombra de las palmas y los restaurantes de los hoteles frente al mar."] },
+          { "h": "Bañarse con seguridad", "p": ["Las olas y las corrientes pueden ser fuertes. Pregunta en el lugar antes de entrar al agua, quédate cerca de la orilla cuando el mar esté agitado y no dejes tus cosas solas."] },
+          { "h": "Cómo llegar", "p": ["Playa Bonita está a pocos minutos del centro de Las Terrenas. Con un carro o una cuatrimoto sales cuando quieras: temprano para una playa casi vacía o al final de la tarde para el atardecer. Siguiendo hacia el oeste llegas a Playa Cosón, otra gran playa de arena."] }
+        ]
+      },
+      "pueblo-de-los-pescadores": {
+        "name": "Pueblo de los Pescadores",
+        "seo_title": "Pueblo de los Pescadores, Las Terrenas: restaurantes y paseo | IVJ Rentcar",
+        "seo_description": "El Pueblo de los Pescadores es la antigua aldea de pescadores de Las Terrenas, hoy un lugar de restaurantes y bares frente al mar. Historia, paseo y consejos.",
+        "h1": "Pueblo de los Pescadores, el barrio de pescadores de Las Terrenas",
+        "intro": "El Pueblo de los Pescadores es el barrio histórico de Las Terrenas. Está frente al mar, en el extremo este de Playa Las Ballenas, a pocos pasos del centro.",
+        "photo_alt": "El Pueblo de los Pescadores en Las Terrenas, restaurantes junto a la playa",
+        "sections": [
+          { "h": "Un poco de historia", "p": ["Aquí vivían las familias de pescadores, que sacaban sus botes desde la playa. Con el tiempo, las casas dieron paso a restaurantes y bares. El lugar se quemó en 2012 y de nuevo en 2021. Se reconstruyó en su ubicación original y la nueva plaza se inauguró el 20 de febrero de 2025."] },
+          { "h": "Qué hacer", "p": ["Ven por un café frente al mar, un almuerzo casi en la arena o una cena seguida de un trago. Los restaurantes están uno al lado del otro: eliges allí mismo."] },
+          { "h": "Un paseo junto al mar", "p": ["Desde el Pueblo, sigue la orilla hacia el este hasta la playa de Las Terrenas, la playa del pueblo. Los botes de los pescadores descansan en la arena y hay un mercado de pescado cerca del cementerio municipal."] },
+          { "h": "Cómo llegar", "p": ["El Pueblo está en el corazón de Las Terrenas: una buena parada después de una mañana en Playa Bonita o Las Ballenas."] }
+        ]
+      },
+      "el-limon": {
+        "name": "El Limón",
+        "seo_title": "El Limón y su salto desde Las Terrenas: guía práctica | IVJ Rentcar",
+        "seo_description": "El pueblo de El Limón es el punto de partida hacia el Salto El Limón, a pie o a caballo. Cómo llegar desde Las Terrenas y qué llevar.",
+        "h1": "El Limón y el Salto El Limón",
+        "intro": "El Limón es un pueblo de la península de Samaná, en la carretera entre Las Terrenas y Samaná. Es conocido sobre todo como punto de partida hacia el Salto El Limón, una de las cascadas más visitadas de la región.",
+        "photo_alt": "Cascada y poza del Monumento Natural Salto El Limón, en el bosque tropical",
+        "sections": [
+          { "h": "El Salto El Limón", "p": ["La cascada cae en una poza rodeada de bosque tropical, donde puedes bañarte. Se llega por un sendero entre fincas, a pie o a caballo con un guía local. Calcula medio día para ir, volver y darte un baño."] },
+          { "h": "Qué llevar", "list": ["Calzado que agarre bien: el sendero puede estar enlodado después de la lluvia.", "Traje de baño y toalla.", "Agua y pesos dominicanos en billetes pequeños para la entrada, el guía o el caballo.", "Salir temprano para evitar el calor."] },
+          { "h": "Cómo llegar en carro o cuatrimoto desde Las Terrenas", "p": ["Con un carro o una cuatrimoto de alquiler llegas a El Limón a tu ritmo y puedes sumar una playa al regreso."] }
+        ]
+      },
+      "peninsule-de-samana": {
+        "name": "Península de Samaná",
+        "seo_title": "Qué hacer en la península de Samaná desde Las Terrenas | IVJ Rentcar",
+        "seo_description": "Ballenas jorobadas de mediados de enero a marzo, Cayo Levantado, Los Haitises y las playas de Las Galeras: lo mejor de la península de Samaná en carro.",
+        "h1": "Recorrer la península de Samaná en carro desde Las Terrenas",
+        "intro": "Las Terrenas está en la costa norte de la península de Samaná, una región verde y montañosa del noreste de la República Dominicana. Con un carro, toda la península queda a tu alcance en excursiones de un día.",
+        "photo_alt": "Vista aérea de Playa Rincón, cerca de Las Galeras, península de Samaná",
+        "sections": [
+          { "h": "Samaná y las ballenas jorobadas", "p": ["La ciudad de Santa Bárbara de Samaná, conocida simplemente como Samaná, está frente a una gran bahía, a unos 45 minutos de Las Terrenas. De mediados de enero a marzo, miles de ballenas jorobadas llegan a la bahía para reproducirse. Salen barcos del puerto para verlas; febrero es el mejor mes."] },
+          { "h": "Cayo Levantado y Los Haitises", "p": ["Frente a Samaná, Cayo Levantado es una pequeña isla con playa. Al otro lado de la bahía, el Parque Nacional Los Haitises se visita en bote: manglares, islotes de piedra caliza y cuevas con dibujos taínos."] },
+          { "h": "Las Galeras y sus playas", "p": ["En la punta este de la península, el pueblo de Las Galeras da acceso a algunas de las mejores playas del país: Playa Rincón, Playa Frontón y Playa Madama. A algunas se llega en bote o a pie. Para el estado de las carreteras y el vehículo adecuado para tu ruta, pregúntanos por WhatsApp."] },
+          { "h": "Para probar", "p": ["La especialidad de Samaná es el pescado o los camarones con coco."] }
+        ]
+      }
+    }
   },
   "guide": {
     "breadcrumb": "Guía de alquiler",

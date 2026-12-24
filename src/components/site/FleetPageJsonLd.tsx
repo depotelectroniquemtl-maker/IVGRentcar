@@ -64,6 +64,39 @@ export function ProductJsonLd({
   return <JsonLd data={data} />;
 }
 
+// Lieu touristique (pages « Lieux à découvrir »). Aucune date ni aucun auteur : rien de tel
+// n'est publié pour ces pages.
+export function PlaceJsonLd({
+  locale,
+  path,
+  type,
+  name,
+  description,
+  image,
+}: {
+  locale: string;
+  path: string;
+  type: "TouristAttraction" | "TouristDestination";
+  name: string;
+  description: string;
+  image: string | null;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": type,
+    name,
+    description,
+    url: absoluteUrl(locale, path),
+    ...(image ? { image: `${SITE_URL}${image}` } : {}),
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Samaná",
+      addressCountry: "DO",
+    },
+  };
+  return <JsonLd data={data} />;
+}
+
 function JsonLd({ data }: { data: object }) {
   return (
     <script

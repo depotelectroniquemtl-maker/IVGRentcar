@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { LasTerrenasBanner } from "@/components/site/LasTerrenasBanner";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
+import { PLACE_SLUGS, placePath } from "@/lib/places";
 
 export async function generateMetadata({
   params,
@@ -30,8 +31,10 @@ export default async function LasTerrenasPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("lasTerrenas");
-  const places = t.raw("places") as string[];
+  const [t, tPlaces] = await Promise.all([
+    getTranslations("lasTerrenas"),
+    getTranslations("placePages"),
+  ]);
 
   return (
     <>
@@ -43,13 +46,18 @@ export default async function LasTerrenasPage({
             {t("places_title")}
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {places.map((place) => (
-              <li
-                key={place}
-                className="flex items-center gap-3 rounded-lg bg-white p-4 shadow-sm"
-              >
-                <span className="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden />
-                <span className="font-medium text-ink">{place}</span>
+            {PLACE_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link
+                  href={placePath(slug)}
+                  className="flex items-center gap-3 rounded-lg bg-white p-4 shadow-sm hover:text-brand"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden />
+                  <span className="font-medium text-ink">{tPlaces(`pages.${slug}.name`)}</span>
+                  <span className="ml-auto text-brand" aria-hidden>
+                    →
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

@@ -11,6 +11,15 @@ export const PATHNAMES = {
   "/flotte/scooters": { es: "/flota/pasolas", en: "/flotte/scooters", fr: "/flotte/scooters" },
   "/flotte/[slug]": { es: "/flota/[slug]", en: "/flotte/[slug]", fr: "/flotte/[slug]" },
   "/las-terrenas": "/las-terrenas",
+  // Articles « Lieux à découvrir » (déc. 2026). Seule la péninsule a un nom traduit.
+  "/las-terrenas/playa-bonita": "/las-terrenas/playa-bonita",
+  "/las-terrenas/pueblo-de-los-pescadores": "/las-terrenas/pueblo-de-los-pescadores",
+  "/las-terrenas/el-limon": "/las-terrenas/el-limon",
+  "/las-terrenas/peninsule-de-samana": {
+    es: "/las-terrenas/peninsula-de-samana",
+    en: "/las-terrenas/samana-peninsula",
+    fr: "/las-terrenas/peninsule-de-samana",
+  },
   "/aeroport-el-catey-las-terrenas": {
     es: "/aeropuerto-el-catey-las-terrenas",
     en: "/aeroport-el-catey-las-terrenas",

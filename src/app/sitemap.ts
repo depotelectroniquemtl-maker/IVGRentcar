@@ -3,6 +3,7 @@ import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/seo";
 import { getCatalogue } from "@/lib/data/catalogue";
 import { FLEET_HUBS, FLEET_PAGE_SLUGS, categoryForSlug } from "@/lib/fleet-pages";
+import { PLACE_SLUGS, placePath } from "@/lib/places";
 
 // Segment SANS préfixe de langue — chaque page publique du site, préfixée ensuite par
 // chacune des 3 locales (y compris "es", la langue par défaut, qui garde son préfixe
@@ -12,6 +13,7 @@ const STATIC_PATHS = [
   "/flotte",
   ...FLEET_HUBS.map((hub) => `/flotte/${hub}`),
   "/las-terrenas",
+  ...PLACE_SLUGS.map(placePath),
   "/aeroport-el-catey-las-terrenas",
   "/guide-location-las-terrenas",
   "/faq",

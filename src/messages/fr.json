@@ -212,7 +212,6 @@
     "title": "Las Terrenas\nest encore\nplus belle\nen toute liberté.",
     "intro": "La plage au réveil, une adresse cachée pour déjeuner, la route côtière et le plaisir de prendre son temps.",
     "places_title": "Lieux à découvrir",
-    "places": ["Playa Bonita", "Pueblo de los Pescadores", "El Limón", "Péninsule de Samaná"],
     "cta": "Voir la flotte et les tarifs",
     "link_quads": "Location de quad à Las Terrenas",
     "link_cars": "Location de voiture à Las Terrenas",
@@ -224,6 +223,80 @@
       { "caption": "La liberté de découvrir la côte" },
       { "caption": "Des plages à explorer à votre rythme" }
     ]
+  },
+  "placePages": {
+    "ui": {
+      "home": "Accueil",
+      "las_terrenas": "Las Terrenas",
+      "eyebrow": "Lieux à découvrir",
+      "rent_title": "Louer un véhicule à Las Terrenas",
+      "rent_text_quads": "IVJ Rentcar loue des voitures et des quads à Las Terrenas, remis à notre local de la Plaza Italia. Demandez la disponibilité et le tarif du jour sur WhatsApp.",
+      "rent_text_cars": "IVJ Rentcar loue des voitures à Las Terrenas, remises à notre local de la Plaza Italia. Demandez la disponibilité et le tarif du jour sur WhatsApp.",
+      "reserve": "Demander un véhicule",
+      "whatsapp": "Écrire sur WhatsApp",
+      "whatsapp_message": "Bonjour, je voudrais louer un véhicule pour aller à {place}.",
+      "link_cars": "Location de voiture à Las Terrenas",
+      "link_quads": "Location de quad à Las Terrenas",
+      "others_title": "Autres lieux à découvrir",
+      "back": "Tous les lieux autour de Las Terrenas",
+      "photo_credit": "Photo : {author}, {license}, via Wikimedia Commons"
+    },
+    "pages": {
+      "playa-bonita": {
+        "name": "Playa Bonita",
+        "seo_title": "Playa Bonita, Las Terrenas : plage, surf et accès | IVJ Rentcar",
+        "seo_description": "Playa Bonita est la grande plage à l'ouest de Las Terrenas : sable doré, cocotiers et vagues pour le surf. Conseils pratiques et location de voiture ou de quad.",
+        "h1": "Playa Bonita, la plage des surfeurs à Las Terrenas",
+        "intro": "Playa Bonita s'étire juste à l'ouest du centre de Las Terrenas, sur la côte nord de la péninsule de Samaná. C'est une longue plage de sable doré bordée de cocotiers, plus calme que la plage du centre-ville.",
+        "photo_alt": "Playa Bonita à Las Terrenas : plage de sable doré bordée de cocotiers",
+        "sections": [
+          { "h": "Une plage pour le surf et la détente", "p": ["Playa Bonita est l'un des spots de surf connus de Las Terrenas. Les vagues y sont souvent présentes, ce qui attire surfeurs débutants et confirmés selon les jours. Ceux qui ne surfent pas profitent du sable, de l'ombre des palmiers et des restaurants d'hôtels en bord de plage."] },
+          { "h": "Se baigner en sécurité", "p": ["Les vagues et les courants peuvent être forts. Renseignez-vous sur place avant d'entrer dans l'eau, restez près du bord par mer agitée et ne laissez pas vos affaires sans surveillance."] },
+          { "h": "Comment y aller", "p": ["Playa Bonita se rejoint en quelques minutes depuis le centre de Las Terrenas. Avec une voiture ou un quad, vous partez quand vous voulez : tôt le matin pour une plage presque vide, ou en fin de journée pour le coucher de soleil. En continuant vers l'ouest, vous arrivez à Playa Cosón, une autre grande plage de sable."] }
+        ]
+      },
+      "pueblo-de-los-pescadores": {
+        "name": "Pueblo de los Pescadores",
+        "seo_title": "Pueblo de los Pescadores, Las Terrenas : restaurants et balade | IVJ Rentcar",
+        "seo_description": "Le Pueblo de los Pescadores est l'ancien village de pêcheurs de Las Terrenas, devenu un lieu de restaurants et de bars au bord de l'eau. Histoire, balade et conseils.",
+        "h1": "Pueblo de los Pescadores, le village de pêcheurs de Las Terrenas",
+        "intro": "Le Pueblo de los Pescadores, « village des pêcheurs », est le quartier historique de Las Terrenas. Il se trouve au bord de l'eau, à l'extrémité est de Playa Las Ballenas, à deux pas du centre.",
+        "photo_alt": "Le Pueblo de los Pescadores à Las Terrenas, restaurants au bord de la plage",
+        "sections": [
+          { "h": "Un peu d'histoire", "p": ["Les familles de pêcheurs vivaient ici et mettaient leurs bateaux à l'eau depuis la plage. Avec le temps, les maisons ont laissé place à des restaurants et des bars. Le lieu a brûlé en 2012 puis en 2021. Il a été reconstruit à son emplacement d'origine, et la nouvelle place a été inaugurée le 20 février 2025."] },
+          { "h": "Que faire au Pueblo de los Pescadores", "p": ["Venez pour un café face à la mer, un déjeuner les pieds presque dans le sable ou un dîner suivi d'un verre. Les restaurants sont proches les uns des autres : on choisit sur place."] },
+          { "h": "Une balade le long de la mer", "p": ["Depuis le Pueblo, suivez le bord de mer vers l'est jusqu'à la plage de Las Terrenas, la plage du centre. Les barques de pêcheurs y sont tirées sur le sable, et un marché aux poissons se tient près du cimetière municipal."] },
+          { "h": "Y aller avec votre véhicule", "p": ["Le Pueblo est au cœur de Las Terrenas : c'est une bonne halte après une matinée à Playa Bonita ou à Las Ballenas."] }
+        ]
+      },
+      "el-limon": {
+        "name": "El Limón",
+        "seo_title": "El Limón et sa cascade depuis Las Terrenas : guide pratique | IVJ Rentcar",
+        "seo_description": "Le village d'El Limón est le point de départ de la cascade du Salto El Limón, à pied ou à cheval. Comment s'y rendre depuis Las Terrenas et quoi prévoir.",
+        "h1": "El Limón et la cascade du Salto El Limón",
+        "intro": "El Limón est un village de la péninsule de Samaná, sur la route entre Las Terrenas et Samaná. Il est surtout connu comme point de départ vers le Salto El Limón, l'une des cascades les plus visitées de la région.",
+        "photo_alt": "Cascade et bassin du monument naturel Salto El Limón, dans la forêt tropicale",
+        "sections": [
+          { "h": "La cascade du Salto El Limón", "p": ["La cascade tombe dans un bassin entouré de forêt tropicale, où l'on peut se baigner. On l'atteint par un sentier à travers la campagne, à pied ou à cheval avec un guide local. Comptez une demi-journée pour l'aller-retour et la baignade."] },
+          { "h": "Ce qu'il faut prévoir", "list": ["Des chaussures qui tiennent bien : le sentier peut être boueux après la pluie.", "Un maillot de bain et une serviette.", "De l'eau, et des pesos dominicains en petites coupures pour l'entrée, le guide ou le cheval.", "Partir le matin pour éviter la chaleur."] },
+          { "h": "Y aller en voiture ou en quad depuis Las Terrenas", "p": ["Avec une voiture ou un quad de location, vous rejoignez El Limón à votre rythme et vous pouvez combiner la cascade avec une plage au retour."] }
+        ]
+      },
+      "peninsule-de-samana": {
+        "name": "Péninsule de Samaná",
+        "seo_title": "Que faire dans la péninsule de Samaná depuis Las Terrenas | IVJ Rentcar",
+        "seo_description": "Baleines à bosse de mi-janvier à mars, Cayo Levantado, Los Haitises et les plages de Las Galeras : les incontournables de la péninsule de Samaná en voiture.",
+        "h1": "Explorer la péninsule de Samaná en voiture depuis Las Terrenas",
+        "intro": "Las Terrenas est sur la côte nord de la péninsule de Samaná, une région verte et vallonnée au nord-est de la République dominicaine. Avec une voiture, toute la péninsule devient accessible en excursion à la journée.",
+        "photo_alt": "Playa Rincón vue du ciel, près de Las Galeras, péninsule de Samaná",
+        "sections": [
+          { "h": "Samaná et les baleines à bosse", "p": ["La ville de Santa Bárbara de Samaná, appelée simplement Samaná, borde une grande baie, à environ 45 minutes de Las Terrenas. De mi-janvier à mars, des milliers de baleines à bosse viennent s'y reproduire. Des bateaux partent du port pour les observer ; février est le meilleur mois."] },
+          { "h": "Cayo Levantado et Los Haitises", "p": ["Juste au large de Samaná, Cayo Levantado est une petite île-plage. De l'autre côté de la baie, le parc national de Los Haitises se visite en bateau : mangroves, îlots calcaires et grottes ornées de dessins taínos."] },
+          { "h": "Las Galeras et ses plages", "p": ["À la pointe est de la péninsule, le village de Las Galeras donne accès à certaines des plus belles plages du pays : Playa Rincón, Playa Frontón et Playa Madama. Certaines se rejoignent en bateau ou à pied. Pour l'état des routes et le véhicule adapté à votre itinéraire, demandez-nous sur WhatsApp."] },
+          { "h": "À goûter", "p": ["La spécialité de Samaná est le poisson ou les crevettes à la sauce coco."] }
+        ]
+      }
+    }
   },
   "guide": {
     "breadcrumb": "Guide de location",

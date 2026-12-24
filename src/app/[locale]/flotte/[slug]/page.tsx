@@ -91,13 +91,14 @@ export default async function FleetVehiclePage({
 
   const intro = t.raw(`pages.${slug}.intro`) as string[];
   const deposit = FLEET_DEPOSIT_USD[slug];
-  // Deux lignes communes à toutes les fiches, après les caractéristiques propres au véhicule.
+  // Lignes communes aux fiches, après les caractéristiques propres au véhicule.
+  // Pas de ligne assurance sur la fiche du quad (demande du client, déc. 2026).
   const specs = [
     ...(t.raw(`pages.${slug}.specs`) as string[]),
     deposit !== null
       ? t("ui.deposit", { amount: formatDepositUsd(deposit, locale) })
       : t("ui.no_deposit"),
-    t("ui.insurance"),
+    ...(slug === "quad-300cc" ? [] : [t("ui.insurance")]),
   ];
   const alts = t.raw(`pages.${slug}.alts`) as string[];
   // Les réponses mentionnant la capacité n'existent que si la base la fournit.

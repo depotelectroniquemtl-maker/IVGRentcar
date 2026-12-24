@@ -328,7 +328,7 @@
       "inclus_title": "Qué incluye y qué hay que prever",
       "inclus": [
         "Kilometraje ilimitado.",
-        "Seguro básico incluido; seguro completo a solicitud (+US$ 15 por día).",
+        "Seguro básico incluido; seguro completo a solicitud.",
         "Depósito de garantía: US$ 1,000 para el Kia Seltos, US$ 500 para los demás carros, US$ 300 para los quads. Para la pasola, el monto se confirma antes de reservar.",
         "El vehículo se devuelve con el tanque lleno; si no, se cobra un cargo de US$ 10.",
         "Un retraso de más de 2 horas conlleva el cobro de un día de alquiler adicional.",
@@ -1658,7 +1658,7 @@
       "specs_title": "Características",
       "deposit": "Depósito: {amount}",
       "no_deposit": "Sin depósito",
-      "insurance": "Seguro básico incluido; seguro completo a solicitud (+15 US$ por día).",
+      "insurance": "Seguro básico incluido; seguro completo a solicitud.",
       "prices_title": "Tarifas en US$",
       "price_note": "Precios en dólares (US$) por día, según la duración del alquiler. Los detalles están en la página de Condiciones de alquiler.",
       "reserve": "Reservar",

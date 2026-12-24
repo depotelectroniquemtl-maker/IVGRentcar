@@ -63,7 +63,9 @@ export default async function HomePage({
           // couper le véhicule, assez haut pour garder la mer visible derrière.
           className="object-cover object-[center_68%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-black/5" />
+        {/* Photo réelle plus chargée que l'ancienne illustration : voile plus sombre sur
+            téléphone, où le texte couvre toute la largeur de l'image. */}
+        <div className="absolute inset-0 bg-black/45 bg-gradient-to-r from-black/70 via-black/30 to-black/5 sm:bg-black/10" />
         {/* Pas de <Container> ici volontairement : l'ancien site pousse le texte depuis le
             bord de l'écran (padding en vw, pas de colonne centrée), sinon le texte recule
             vers le centre sur les écrans larges au lieu de rester à gauche dans la zone

@@ -10,6 +10,13 @@ body {
   color: theme("colors.ink.DEFAULT");
 }
 
+/* Titres du site public en Outfit (refonte lot 1, déc. 2026). Limité à la classe posée par
+   le layout du site : le back-office (/admin, autre layout) n'est pas touché. */
+.site-public :is(h1, h2, h3) {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
 /* Habillage des inputs natifs (formulaires admin) : les flèches de compteur des champs
    numériques (prix, année...) sont moches et redondantes avec le clavier, on les retire.
    Les sélecteurs date/time gardent leur boîte de dialogue native (non stylable en CSS

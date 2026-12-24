@@ -8,7 +8,18 @@
       "why": "Why IVJ",
       "lasTerrenas": "Las Terrenas",
       "faq": "FAQ",
-      "contact": "Contact"
+      "contact": "Contact",
+      "agency": "Our agency",
+      "howToBook": "How to book",
+      "cars": "Cars & SUVs",
+      "quads": "Quads",
+      "scooters": "Scooters",
+      "allFleet": "Full fleet & rates",
+      "vehicles": "Vehicles",
+      "request": "Request a booking",
+      "open": "Open menu",
+      "faqShort": "FAQ",
+      "close": "Close menu"
     },
     "reservar_cta": "Book now",
     "footer": {
@@ -28,7 +39,12 @@
       "link_privacy": "Privacy",
       "link_guide": "Rental guide",
       "phone": "Phone / WhatsApp",
-      "link_scooters": "Scooter rental"
+      "link_scooters": "Scooter rental",
+      "col_practical": "Practical info",
+      "link_allFleet": "All rates",
+      "link_airport": "El Catey Airport",
+      "link_lasTerrenas": "Las Terrenas",
+      "link_faq": "FAQ"
     },
     "reviews": {
       "summary": "Rated {rating} out of 5 based on {count} Google reviews",

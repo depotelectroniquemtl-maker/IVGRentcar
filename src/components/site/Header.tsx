@@ -2,26 +2,37 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
-import { ExternalButtonLink } from "@/components/ui/Button";
+import { ButtonLink, ExternalButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { MobileMenu } from "@/components/site/MobileMenu";
 import { whatsappFloatingUrl } from "@/lib/constants";
 
-// Reproduit le header de l'ancien site (classe .topbar) : logo plus grand (le tagline est
-// déjà intégré dans public/logo.png, pas besoin d'un second texte), fine bordure rouge en
-// bas, nav réduite aux 4 rubriques réelles (Inicio est déjà accessible via le logo,
-// Contacto reste joignable depuis le footer), et bouton WhatsApp direct à la place d'un
-// bouton "Reservar" permanent — /reservar reste la première action mise en avant dans le
-// hero de l'accueil.
+// Liens de la rubrique « Flotte et tarifs », partagés avec le menu mobile. Adresses
+// internes : next-intl les traduit (ex. /flotte/quads -> /es/flota/cuatrimotos).
+const FLEET_MENU = [
+  { href: "/flotte/voitures", key: "cars" },
+  { href: "/flotte/quads", key: "quads" },
+  { href: "/flotte/scooters", key: "scooters" },
+] as const;
+
+// Rubriques principales (refonte « agence locale de confiance », lot 1, déc. 2026).
+// « Notre agence » pointe vers la section agence de l'accueil (#why) en attendant le lot 2.
+const MAIN_MENU = [
+  { href: "/#why", key: "agency" },
+  { href: "/guide-location-las-terrenas", key: "howToBook" },
+  { href: "/las-terrenas", key: "lasTerrenas" },
+  { href: "/faq", key: "faqShort" },
+  { href: "/contact", key: "contact" },
+] as const;
+
+const NAV_LINK = "py-2 transition-colors hover:text-brand";
+
 export function Header() {
   const t = useTranslations("site");
 
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-brand bg-white">
-      {/* Pas de <Container> ici (même raison que le hero) : l'ancien site pousse le
-          header depuis le bord de l'écran (padding en vw), sinon le logo recule vers le
-          centre sur les écrans larges au lieu de rester proche du bord. */}
-      <div className="flex h-20 items-center justify-between gap-2 px-4 min-[380px]:gap-4 sm:h-24 sm:px-6 lg:px-[4vw]">
+      <div className="flex h-16 items-center justify-between gap-2 px-4 min-[380px]:gap-4 sm:h-20 sm:px-6 lg:px-[3vw]">
         <Link href="/" className="shrink-0">
           <Image
             src="/logo.png"
@@ -29,39 +40,61 @@ export function Header() {
             width={220}
             height={70}
             priority
-            className="h-10 w-auto min-[380px]:h-12 sm:h-[70px]"
+            className="h-10 w-auto min-[380px]:h-11 sm:h-14"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-[15px] font-bold text-ink lg:flex">
-          <Link href="/flotte" className="hover:text-brand">
-            {t("nav.flotte")}
-          </Link>
-          <Link href="/#why" className="hover:text-brand">
-            {t("nav.why")}
-          </Link>
-          <Link href="/las-terrenas" className="hover:text-brand">
-            {t("nav.lasTerrenas")}
-          </Link>
-          <Link href="/faq" className="hover:text-brand">
-            {t("nav.faq")}
-          </Link>
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-[15px] font-semibold text-ink xl:flex 2xl:gap-7">
+          {/* Sous-menu en CSS seul (survol ou focus clavier) : aucun JavaScript, et le lien
+              principal reste cliquable vers la page Flotte. */}
+          <div className="group relative">
+            <Link href="/flotte" className={`${NAV_LINK} inline-flex items-center gap-1`}>
+              {t("nav.flotte")}
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor">
+                <path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+              </svg>
+            </Link>
+            <div className="invisible absolute -left-4 top-full z-50 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <ul className="w-60 rounded-xl border border-black/10 bg-white p-2 shadow-xl">
+                {FLEET_MENU.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="block rounded-lg px-3 py-2.5 font-medium hover:bg-black/[0.04]">
+                      {t(`nav.${item.key}`)}
+                    </Link>
+                  </li>
+                ))}
+                <li className="mt-1 border-t border-black/10 pt-1">
+                  <Link href="/flotte" className="block rounded-lg px-3 py-2.5 text-brand hover:bg-black/[0.04]">
+                    {t("nav.allFleet")}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+          {MAIN_MENU.map((item) => (
+            <Link key={item.href} href={item.href} className={NAV_LINK}>
+              {t(`nav.${item.key}`)}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2 min-[380px]:gap-4">
+        <div className="flex items-center gap-2 min-[380px]:gap-3">
           <LocaleSwitcher />
-          {/* Icône seule sous 640 px (le texte est masqué, d'où l'aria-label), icône + texte
-              à partir de sm. */}
+          {/* Même lien et même data-wa-location qu'avant (suivi GA4 inchangé) ; seule la
+              couleur passe au vert WhatsApp. Icône seule sous 1600 px. */}
           <ExternalButtonLink
             href={whatsappFloatingUrl()}
-            variant="dark"
+            variant="whatsapp"
             aria-label="WhatsApp"
             data-wa-location="header"
-            className="h-10 w-10 text-xs max-sm:px-0 sm:w-auto"
+            className="h-10 w-10 !min-h-0 px-0 min-[1600px]:h-11 min-[1600px]:w-auto min-[1600px]:px-4"
           >
-            <WhatsAppIcon className="h-4 w-4" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <WhatsAppIcon className="h-5 w-5" />
+            <span className="hidden min-[1600px]:inline">WhatsApp</span>
           </ExternalButtonLink>
+          <ButtonLink href="/reservar" className="hidden !min-h-0 h-11 whitespace-nowrap min-[1400px]:inline-flex">
+            {t("nav.request")}
+          </ButtonLink>
           <MobileMenu />
         </div>
       </div>

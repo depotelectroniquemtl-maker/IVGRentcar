@@ -12,6 +12,10 @@ export type DemandePourNotification = {
   whatsapp: string;
   email: string | null;
   categorie: string | null;
+  // Demandes par catégorie (0048) : nombre d'unités et réponse de la vérification à l'envoi.
+  // Absents pour les anciennes demandes par unité.
+  quantite?: number;
+  disponible?: boolean | null;
   dateDebut: string;
   heureDebut: string | null;
   dateFin: string;
@@ -61,7 +65,14 @@ export function construireCourriel(d: DemandePourNotification) {
     ["Nom", d.nom],
     ["WhatsApp", d.whatsapp],
     ...(d.email ? ([["E-mail", d.email]] as [string, string][]) : []),
-    ...(d.categorie ? ([["Véhicule", d.categorie]] as [string, string][]) : []),
+    ...(d.categorie
+      ? ([["Véhicule", d.quantite && d.quantite > 1 ? `${d.categorie} × ${d.quantite}` : d.categorie]] as [string, string][])
+      : []),
+    ...(d.disponible === false
+      ? ([["Disponibilité", "NON disponible à l'envoi : à traiter sous réserve (proposer d'autres dates ou une autre catégorie)"]] as [string, string][])
+      : d.disponible === true
+        ? ([["Disponibilité", "Disponible à l'envoi"]] as [string, string][])
+        : []),
     ["Du", `${d.dateDebut}${d.heureDebut ? ` (${d.heureDebut})` : ""}`],
     ["Au", `${d.dateFin}${d.heureFin ? ` (${d.heureFin})` : ""}`],
     ...(d.lieu ? ([["Lieu de prise en charge", d.lieu]] as [string, string][]) : []),

@@ -66,6 +66,11 @@ type Prefill = {
   demandeId?: string;
   demandeNom?: string;
   demandeWhatsapp?: string;
+  // Demande par catégorie (migration 0048) : l'unité est proposée parmi les unités libres de
+  // cette catégorie. quantite > 1 : une réservation par unité ; rang = numéro de celle-ci.
+  categorieId?: string;
+  quantite?: number;
+  rang?: number;
 };
 
 export function ReservationForm({
@@ -136,6 +141,13 @@ export function ReservationForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Conversion d'une demande par catégorie : unités libres de la catégorie pour ces dates et
+  // heures (même règle que la base, fonction unites_libres_categorie). null = pas encore lu,
+  // ou formulaire hors conversion par catégorie.
+  const categorieDemandee = !editing ? prefill?.categorieId : undefined;
+  const [unitesLibres, setUnitesLibres] = useState<string[] | null>(null);
+  const [uniteChoisieALaMain, setUniteChoisieALaMain] = useState(false);
+
   const fechasValidas = !dateDebut || !dateFin || dateFin >= dateDebut;
   // Location d'une journée : l'heure de retour ne peut pas précéder la prise en charge
   // (même contrôle en base : heures_valides_meme_jour).
@@ -201,8 +213,66 @@ export function ReservationForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vehiculeId, dateDebut, dateFin]);
 
+  useEffect(() => {
+    if (!categorieDemandee || !dateDebut || !dateFin || dateFin < dateDebut) {
+      setUnitesLibres(null);
+      return;
+    }
+    let cancelado = false;
+    createClient()
+      .rpc("unites_libres_categorie", {
+        p_categorie_id: categorieDemandee,
+        p_date_debut: dateDebut,
+        p_date_fin: dateFin,
+        p_heure_debut: heureDebut || null,
+        p_heure_fin: heureFin || null,
+      })
+      .then(({ data, error }) => {
+        if (cancelado) return;
+        // Lecture impossible : liste complète des véhicules, la base tranche à l'enregistrement.
+        if (error) {
+          setUnitesLibres(null);
+          return;
+        }
+        const libres = data ?? [];
+        setUnitesLibres(libres);
+        // Première unité libre présélectionnée, tant que le staff n'en a pas choisi une autre
+        // encore libre.
+        setVehiculeId((actuel) =>
+          libres.length === 0 ? actuel : uniteChoisieALaMain && libres.includes(actuel) ? actuel : libres[0],
+        );
+      });
+    return () => {
+      cancelado = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categorieDemandee, dateDebut, dateFin, heureDebut, heureFin]);
+
+  // Unités proposées dans la liste : pour une conversion par catégorie, les unités libres dans
+  // l'ordre ; si aucune n'est libre ou si la lecture a échoué, tous les véhicules (avec un
+  // avertissement) pour que le staff garde la main.
+  const vehiculesProposes =
+    categorieDemandee && unitesLibres && unitesLibres.length > 0
+      ? unitesLibres.flatMap((id) => vehicules.filter((v) => v.id === id))
+      : vehicules;
+
+  // Délai de préparation de la catégorie du véhicule (migration 0048) ; 2 h si inconnu.
+  async function margeDuVehicule(supabase: ReturnType<typeof createClient>): Promise<number> {
+    const categorieId = vehicules.find((v) => v.id === vehiculeId)?.categorie_id;
+    if (!categorieId) return MARGE_PREPARATION_MINUTES;
+    const { data, error } = await supabase
+      .from("categories_vehicules")
+      .select("marge_preparation_minutes")
+      .eq("id", categorieId)
+      .maybeSingle();
+    return !error && typeof data?.marge_preparation_minutes === "number"
+      ? data.marge_preparation_minutes
+      : MARGE_PREPARATION_MINUTES;
+  }
+
   // Message clair quand le véhicule n'est pas libre : la réservation en conflit est cherchée
-  // avec la même règle que la base (2 h de préparation entre retour et livraison). La base
+  // avec la même règle que la base (délai de préparation de la catégorie entre retour et
+  // livraison : 2 h, ou 0 pour les quads). La base
   // reste l'arbitre final (contrainte pas_de_chevauchement), y compris en cas
   // d'enregistrements simultanés ; si cette lecture échoue, l'enregistrement est tenté
   // et la base répond.
@@ -222,20 +292,22 @@ export function ReservationForm({
       .lte("date_debut", lendemain.toISOString().slice(0, 10))
       .gte("date_fin", veille.toISOString().slice(0, 10));
     if (editing) requete = requete.neq("id", reservation!.id);
-    const { data } = await requete;
-    const existante = (data ?? []).find((r) => enConflit(nouvelle, r));
+    const [{ data }, margeMinutes] = await Promise.all([requete, margeDuVehicule(supabase)]);
+    const existante = (data ?? []).find((r) => enConflit(nouvelle, r, margeMinutes));
     if (!existante) return null;
 
     const jour = (iso: string) => formatDate(iso, locale, { day: "numeric", month: "long" });
     // Français : « 8 h 00 » ; anglais et espagnol : « 08:00 ».
     const heure = (h: string) => (locale.startsWith("fr") ? h.replace(/^0(?=\d)/, "").replace(":", " h ") : h);
-    const marge = MARGE_PREPARATION_MINUTES / 60;
-    const e = expliquerConflit(nouvelle, existante);
+    const marge = margeMinutes / 60;
+    // Sans délai (quads) : les textes ne parlent pas de préparation.
+    const cle = (base: string) => (margeMinutes === 0 ? `${base}_sans_marge` : base);
+    const e = expliquerConflit(nouvelle, existante, margeMinutes);
     if (e.type === "rendu") {
       const memeJour = e.retourDate === nouvelle.date_debut && e.possibleDate === e.retourDate;
       return memeJour
-        ? t("conflit_rendu_meme_jour", { retour: heure(e.retourHeure), possible: heure(e.possibleHeure), marge })
-        : t("conflit_rendu", {
+        ? t(cle("conflit_rendu_meme_jour"), { retour: heure(e.retourHeure), possible: heure(e.possibleHeure), marge })
+        : t(cle("conflit_rendu"), {
             retourDate: jour(e.retourDate),
             retour: heure(e.retourHeure),
             possibleDate: jour(e.possibleDate),
@@ -244,7 +316,7 @@ export function ReservationForm({
           });
     }
     if (e.type === "suivante") {
-      return t("conflit_suivante", {
+      return t(cle("conflit_suivante"), {
         debutDate: jour(e.debutDate),
         debut: heure(e.debutHeure),
         limiteDate: jour(e.limiteDate),
@@ -376,8 +448,31 @@ export function ReservationForm({
       return;
     }
 
-    // Réservation créée depuis une demande : la demande passe à « Convertie ».
+    // Réservation créée depuis une demande : la demande passe à « Convertie » quand toutes les
+    // unités demandées ont leur réservation. Sinon le formulaire se rouvre pour la suivante,
+    // avec les mêmes données et les unités encore libres.
     if (demandeId) {
+      const quantite = prefill?.quantite ?? 1;
+      let creees = quantite;
+      if (quantite > 1) {
+        const { data: liees } = await supabase
+          .from("reservations")
+          .select("id")
+          .eq("demande_id", demandeId)
+          .neq("statut", "annulee");
+        creees = liees?.length ?? quantite;
+      }
+      if (creees < quantite) {
+        const params = new URLSearchParams(window.location.search);
+        const categorieDuVehicule = vehicules.find((v) => v.id === vehiculeId)?.categorie_id;
+        params.delete("vehicule_id");
+        if (!params.get("categorie_id") && categorieDuVehicule) params.set("categorie_id", categorieDuVehicule);
+        params.set("rang", String(creees + 1));
+        setLoading(false);
+        router.push(`/admin/reservations/nueva?${params.toString()}`);
+        router.refresh();
+        return;
+      }
       await supabase
         .from("demandes_reservation")
         .update({ statut: "convertie" })
@@ -413,6 +508,18 @@ export function ReservationForm({
         </p>
       )}
 
+      {prefill?.quantite && prefill.quantite > 1 && !editing && (
+        <p className="rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-ink">
+          {t("conversion_rang", { n: prefill.rang ?? 1, total: prefill.quantite })}
+        </p>
+      )}
+
+      {categorieDemandee && unitesLibres && unitesLibres.length === 0 && (
+        <p role="alert" className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+          {t("aucune_unite_libre")}
+        </p>
+      )}
+
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.55fr_1fr]">
@@ -443,19 +550,25 @@ export function ReservationForm({
                 <select
                   required
                   value={vehiculeId}
-                  onChange={(e) => setVehiculeId(e.target.value)}
+                  onChange={(e) => {
+                    setVehiculeId(e.target.value);
+                    setUniteChoisieALaMain(true);
+                  }}
                   className={inputClass}
                 >
                   <option value="" disabled>
                     {t("field_vehiculo_placeholder")}
                   </option>
-                  {vehicules.map((v) => (
+                  {vehiculesProposes.map((v) => (
                     <option key={v.id} value={v.id}>
                       {libelleVehiculeAdmin({ categorie: v.categorie_nom, plaque: v.plaque }, tCommon("dash"))}
                       {estHorsService(v.etat_operationnel) ? t("vehicule_etat_suffixe", { etat: v.etat_operationnel }) : ""}
                     </option>
                   ))}
                 </select>
+                {categorieDemandee && unitesLibres && unitesLibres.length > 0 && (
+                  <span className="mt-1 block text-xs text-ink-soft">{t("unites_libres_aide")}</span>
+                )}
               </label>
             </div>
           </Card>

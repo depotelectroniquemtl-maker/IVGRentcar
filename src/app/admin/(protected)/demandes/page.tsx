@@ -60,20 +60,46 @@ export default async function DemandesPage({
       .order("plaque"),
   ]);
 
-  // Réservation créée à partir de chaque demande (lien demande_id), pour « Voir la réservation »
-  // et « Annuler la réservation » (son statut dit si elle est encore active).
+  // Demandes par catégorie (migration 0048) : catégorie et quantité demandées sur le site, sans
+  // unité. Lues à part : si la migration n'est pas encore appliquée, cette lecture échoue seule
+  // et la page reste utilisable (toutes les demandes sont alors traitées comme avant).
+  const { data: parCategorie } = demandes?.length
+    ? await supabase
+        .from("demandes_reservation")
+        .select("id, categorie_id, quantite, disponible_a_l_envoi, categories_vehicules(nom)")
+        .in(
+          "id",
+          demandes.map((d) => d.id),
+        )
+    : { data: [] };
+  const categorieParDemande = new Map((parCategorie ?? []).map((c) => [c.id, c] as const));
+
+  // Réservations créées à partir de chaque demande (lien demande_id), pour « Voir la réservation »
+  // et « Annuler la réservation » (son statut dit si elle est encore active). Une demande de
+  // plusieurs unités peut en avoir plusieurs : on garde la plus récente active, et leur nombre.
   const { data: liens } = demandes?.length
     ? await supabase
         .from("reservations")
-        .select("id, demande_id, statut")
+        .select("id, demande_id, statut, created_at")
         .in(
           "demande_id",
           demandes.map((d) => d.id),
         )
+        .order("created_at")
     : { data: [] };
-  const reservationParDemande = new Map(
-    (liens ?? []).flatMap((r) => (r.demande_id ? [[r.demande_id, r] as const] : [])),
-  );
+  const reservationParDemande = new Map<string, { id: string; statut: string }>();
+  const nbReservationsActives = new Map<string, number>();
+  for (const r of liens ?? []) {
+    if (!r.demande_id) continue;
+    const actuelle = reservationParDemande.get(r.demande_id);
+    // Une réservation active l'emporte toujours sur une annulée ; sinon la plus récente.
+    if (!actuelle || r.statut !== "annulee" || actuelle.statut === "annulee") {
+      reservationParDemande.set(r.demande_id, r);
+    }
+    if (r.statut !== "annulee") {
+      nbReservationsActives.set(r.demande_id, (nbReservationsActives.get(r.demande_id) ?? 0) + 1);
+    }
+  }
   const fiches: ClientRef[] = (clients ?? []).flatMap((c) =>
     c.telephone ? [{ id: c.id, nom: c.nom, telephone: c.telephone }] : [],
   );
@@ -104,8 +130,13 @@ export default async function DemandesPage({
     );
     const reservation = reservationParDemande.get(d.id) ?? null;
     const reservationId = reservation?.id ?? null;
-    const categorie = d.vehicules?.categories_vehicules?.nom ?? null;
-    const vehicule = [categorie, d.vehicules?.annee].filter(Boolean).join(" ") || null;
+    const cat = categorieParDemande.get(d.id);
+    const quantite = cat?.quantite ?? 1;
+    // Unité précise (anciennes demandes, ou unité choisie par le staff), sinon la catégorie
+    // demandée sur le site ; « × 3 » quand plusieurs unités sont demandées.
+    const categorie = d.vehicules?.categories_vehicules?.nom ?? cat?.categories_vehicules?.nom ?? null;
+    const vehiculeBase = [categorie, d.vehicules?.annee].filter(Boolean).join(" ") || null;
+    const vehicule = vehiculeBase && quantite > 1 ? `${vehiculeBase} × ${quantite}` : vehiculeBase;
     const lien = lienClient(d.client_id, d.clients?.nom ?? null, d.whatsapp, fiches);
     // Messages dans la langue de la fiche client si elle est connue, sinon celle de la demande.
     const langueContact = contactLang(d.clients?.langue ?? d.langue);
@@ -151,7 +182,11 @@ export default async function DemandesPage({
         langue: d.langue,
         langueContact,
         vehiculeId: d.vehicule_id,
-        categorieId: d.vehicules?.categorie_id ?? null,
+        categorieId: d.vehicules?.categorie_id ?? cat?.categorie_id ?? null,
+        categorieDemandeeId: cat?.categorie_id ?? null,
+        quantite,
+        disponibleALEnvoi: cat?.disponible_a_l_envoi ?? null,
+        nbReservations: nbReservationsActives.get(d.id) ?? 0,
         vehicule,
         plaque: d.vehicules?.plaque ?? null,
         dateDebut: d.date_debut,

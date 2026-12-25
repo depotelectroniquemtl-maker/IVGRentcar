@@ -1,8 +1,10 @@
 // Règle de disponibilité d'un véhicule physique entre deux réservations.
 //
 // Une nouvelle réservation peut commencer le jour où une autre se termine si la livraison
-// a lieu au moins MARGE_PREPARATION_MINUTES après le retour prévu (vérification, nettoyage,
-// plein, petit retard). Comparaison en date ET heure complètes, heure locale de Las Terrenas
+// a lieu au moins « délai de préparation » après le retour prévu (vérification, nettoyage,
+// plein, petit retard). Ce délai dépend de la catégorie (migration 0048,
+// categories_vehicules.marge_preparation_minutes) : 2 h par défaut, 0 pour les quads, qui
+// peuvent repartir à l'heure exacte de leur retour. Comparaison en date ET heure complètes, heure locale de Las Terrenas
 // telle qu'elle est saisie (pas d'heure d'été en République dominicaine : aucune conversion).
 //
 // Deux réservations A et B du même véhicule sont en conflit si
@@ -10,10 +12,11 @@
 // Heure absente (aucune heure inventée, comportement sûr) : début à minuit le jour de début ;
 // fin = tout le jour de fin (minuit le lendemain), sans marge.
 //
-// La base applique exactement la même règle (contrainte pas_de_chevauchement, migration
-// 0042, fonction public.marge_preparation()) : c'est elle qui tranche en dernier, y compris
-// pour deux enregistrements simultanés. Ce module ne sert qu'à expliquer un refus.
+// La base applique exactement la même règle (contrainte pas_de_chevauchement, migrations
+// 0042 et 0048, délai copié sur chaque réservation) : c'est elle qui tranche en dernier, y
+// compris pour deux enregistrements simultanés. Ce module ne sert qu'à expliquer un refus.
 
+/** Délai par défaut (catégorie inconnue, ou migration 0048 pas encore appliquée). */
 export const MARGE_PREPARATION_MINUTES = 120;
 
 export type PeriodeReservation = {
@@ -41,13 +44,14 @@ export function debutMinutes(p: PeriodeReservation): number {
 }
 
 /** Fin de la réservation marge comprise ; sans heure de retour, minuit le lendemain. */
-export function finAvecMargeMinutes(p: PeriodeReservation): number {
+export function finAvecMargeMinutes(p: PeriodeReservation, marge = MARGE_PREPARATION_MINUTES): number {
   if (!p.heure_fin) return jourEnMinutes(p.date_fin) + MINUTES_PAR_JOUR;
-  return jourEnMinutes(p.date_fin) + heureEnMinutes(p.heure_fin) + MARGE_PREPARATION_MINUTES;
+  return jourEnMinutes(p.date_fin) + heureEnMinutes(p.heure_fin) + marge;
 }
 
-export function enConflit(a: PeriodeReservation, b: PeriodeReservation): boolean {
-  return debutMinutes(a) < finAvecMargeMinutes(b) && debutMinutes(b) < finAvecMargeMinutes(a);
+/** Deux réservations du même véhicule (donc de la même catégorie et du même délai). */
+export function enConflit(a: PeriodeReservation, b: PeriodeReservation, marge = MARGE_PREPARATION_MINUTES): boolean {
+  return debutMinutes(a) < finAvecMargeMinutes(b, marge) && debutMinutes(b) < finAvecMargeMinutes(a, marge);
 }
 
 /** Pour une location d'une journée, l'heure de retour ne peut pas précéder la prise en charge. */
@@ -77,10 +81,11 @@ export type ExplicationConflit =
 export function expliquerConflit(
   nouvelle: PeriodeReservation,
   existante: PeriodeReservation,
+  marge = MARGE_PREPARATION_MINUTES,
 ): ExplicationConflit {
   if (debutMinutes(existante) <= debutMinutes(nouvelle)) {
     if (!existante.heure_fin) return { type: "dates", debut: existante.date_debut, fin: existante.date_fin };
-    const possible = versDateHeure(finAvecMargeMinutes(existante));
+    const possible = versDateHeure(finAvecMargeMinutes(existante, marge));
     return {
       type: "rendu",
       retourDate: existante.date_fin,
@@ -90,7 +95,7 @@ export function expliquerConflit(
     };
   }
   if (!existante.heure_debut) return { type: "dates", debut: existante.date_debut, fin: existante.date_fin };
-  const limite = versDateHeure(debutMinutes(existante) - MARGE_PREPARATION_MINUTES);
+  const limite = versDateHeure(debutMinutes(existante) - marge);
   return {
     type: "suivante",
     debutDate: existante.date_debut,

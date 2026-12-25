@@ -36,6 +36,12 @@ export type DemandeVue = {
   langueContact: string;
   vehiculeId: string | null;
   categorieId: string | null;
+  // Demande du site par catégorie (0048) : catégorie demandée sans unité, nombre d'unités,
+  // réponse de la vérification à l'envoi, et réservations actives déjà créées.
+  categorieDemandeeId: string | null;
+  quantite: number;
+  disponibleALEnvoi: boolean | null;
+  nbReservations: number;
   vehicule: string | null;
   plaque: string | null;
   dateDebut: string | null;

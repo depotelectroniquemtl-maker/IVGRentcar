@@ -220,7 +220,11 @@ export function PanneauDemande({
   }).toString()}`;
 
   const sousTitre = [d.etiquette, d.dates ?? t("dates_a_preciser"), d.heures, d.prixTexte].filter(Boolean).join(" · ");
-  const conversionComplete = !!(d.vehiculeId && d.dateDebut && d.dateFin);
+  // Une demande par catégorie (sans unité) est convertible : l'unité est choisie dans le
+  // formulaire de réservation, parmi les unités libres de la catégorie.
+  const conversionComplete = !!((d.vehiculeId || d.categorieDemandeeId) && d.dateDebut && d.dateFin);
+  // Plusieurs unités demandées : une réservation par unité, créées l'une après l'autre.
+  const conversionPartielle = d.quantite > 1 && d.nbReservations > 0 && d.nbReservations < d.quantite;
   const enCoursDeSuivi = d.statut === "nouvelle" || d.statut === "contactee";
 
   const boutonWhatsApp = (libelle: string, principal: boolean) =>
@@ -324,7 +328,33 @@ export function PanneauDemande({
             <div className="flex flex-col items-start gap-2">
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5">
                 <dt className="text-ink-soft">{t("champ_vehicule")}</dt>
-                <dd className="text-ink">{d.vehicule ?? t("vehicule_a_preciser")}</dd>
+                <dd className="text-ink">
+                  {d.vehicule ?? t("vehicule_a_preciser")}
+                  {!d.vehiculeId && d.categorieDemandeeId && (
+                    <span className="block text-xs text-ink-soft">{t("unite_a_attribuer")}</span>
+                  )}
+                </dd>
+                {d.quantite > 1 && (
+                  <>
+                    <dt className="text-ink-soft">{t("champ_quantite")}</dt>
+                    <dd className="text-ink">
+                      {d.quantite}
+                      {d.nbReservations > 0 && (
+                        <span className="block text-xs text-ink-soft">
+                          {t("reservations_creees", { n: d.nbReservations, total: d.quantite })}
+                        </span>
+                      )}
+                    </dd>
+                  </>
+                )}
+                {d.disponibleALEnvoi !== null && (
+                  <>
+                    <dt className="text-ink-soft">{t("champ_disponible_envoi")}</dt>
+                    <dd className={d.disponibleALEnvoi ? "text-green-800" : "font-semibold text-amber-800"}>
+                      {t(d.disponibleALEnvoi ? "disponible_envoi_oui" : "disponible_envoi_non")}
+                    </dd>
+                  </>
+                )}
                 <dt className="text-ink-soft">{t("col_dates")}</dt>
                 <dd className="text-ink">{d.dates ?? t("a_preciser")}</dd>
                 <dt className="text-ink-soft">{t("col_prix")}</dt>
@@ -424,7 +454,13 @@ export function PanneauDemande({
               </button>
               {conversionComplete ? (
                 <ConvertirDemandeButton
-                  label={t("convert")}
+                  label={
+                    conversionPartielle
+                      ? t("convert_suivante", { n: d.nbReservations + 1, total: d.quantite })
+                      : d.quantite > 1
+                        ? t("convert_plusieurs", { n: 1, total: d.quantite })
+                        : t("convert")
+                  }
                   className={d.alerte === "relancer" ? boutonSecondaire : boutonPrincipal}
                   demande={{
                     id: d.id,
@@ -434,13 +470,18 @@ export function PanneauDemande({
                     email: d.email,
                     langue: d.langue,
                     clientId: d.clientId,
-                    vehiculeId: d.vehiculeId!,
+                    vehiculeId: d.vehiculeId ?? undefined,
+                    categorieId: d.categorieDemandeeId ?? d.categorieId ?? undefined,
+                    quantite: d.quantite,
+                    rang: d.nbReservations + 1,
                     dateDebut: d.dateDebut!,
                     dateFin: d.dateFin!,
                     heureDebut: d.heureDebut ?? undefined,
                     heureFin: d.heureFin ?? undefined,
                     lieu: d.lieu ?? undefined,
-                    prix: d.prix ? String(d.prix) : undefined,
+                    // Prix estimé de la demande = total pour toutes les unités : chaque
+                    // réservation reçoit sa part.
+                    prix: d.prix ? String(Math.round((d.prix / d.quantite) * 100) / 100) : undefined,
                   }}
                   onChoixAffiche={setChoixConversion}
                 />

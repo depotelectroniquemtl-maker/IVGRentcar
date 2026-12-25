@@ -3,8 +3,6 @@
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-type Periode = { date_debut: string; date_fin: string };
-
 function isoDate(y: number, m: number, d: number) {
   return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
@@ -14,31 +12,19 @@ function todayIso() {
   return isoDate(now.getFullYear(), now.getMonth(), now.getDate());
 }
 
-// Étale chaque période [date_debut, date_fin] en dates individuelles — les réservations
-// durent rarement plus de quelques semaines, donc pas besoin d'un index plus malin.
-function expandUnavailable(periodes: Periode[]): Set<string> {
-  const set = new Set<string>();
-  for (const p of periodes) {
-    const debut = new Date(p.date_debut + "T00:00:00");
-    const fin = new Date(p.date_fin + "T00:00:00");
-    const cursor = new Date(debut);
-    let garde = 0;
-    while (cursor <= fin && garde < 730) {
-      set.add(isoDate(cursor.getFullYear(), cursor.getMonth(), cursor.getDate()));
-      cursor.setDate(cursor.getDate() + 1);
-      garde++;
-    }
-  }
-  return set;
-}
-
+// Les jours grisés viennent de jours_complets_categorie (migration 0047) : jours où la
+// catégorie n'a pas assez d'unités libres pour un départ (joursSansDepart) ou un retour
+// (joursSansRetour) à l'heure fixe du site. Indicatif : la vérification sur la période
+// complète (categorie_disponible) tranche. Aucune unité ni réservation n'est connue ici.
 export function AvailabilityCalendar({
-  periodesIndisponibles,
+  joursSansDepart,
+  joursSansRetour,
   dateDebut,
   dateFin,
   onChange,
 }: {
-  periodesIndisponibles: Periode[];
+  joursSansDepart: string[];
+  joursSansRetour: string[];
   dateDebut: string;
   dateFin: string;
   onChange: (dateDebut: string, dateFin: string) => void;
@@ -50,10 +36,16 @@ export function AvailabilityCalendar({
   const now = new Date();
   const [moisAffiche, setMoisAffiche] = useState(() => new Date(now.getFullYear(), now.getMonth(), 1));
 
-  const indisponibles = useMemo(
-    () => expandUnavailable(periodesIndisponibles),
-    [periodesIndisponibles],
-  );
+  const sansDepart = useMemo(() => new Set(joursSansDepart), [joursSansDepart]);
+  const sansRetour = useMemo(() => new Set(joursSansRetour), [joursSansRetour]);
+
+  // Choix de la date de fin en cours : un jour après le début doit permettre un retour ;
+  // sinon (premier clic, ou clic avant le début qui recommence) il doit permettre un départ.
+  const choixFin = Boolean(dateDebut && !dateFin);
+  function indisponible(jour: string): boolean {
+    if (choixFin && jour >= dateDebut) return sansRetour.has(jour);
+    return sansDepart.has(jour);
+  }
 
   const annee = moisAffiche.getFullYear();
   const mois = moisAffiche.getMonth();
@@ -68,7 +60,7 @@ export function AvailabilityCalendar({
   const moisAuMinimum = annee === now.getFullYear() && mois === now.getMonth();
 
   function handleClickJour(jour: string) {
-    if (jour < today || indisponibles.has(jour)) return;
+    if (jour < today || indisponible(jour)) return;
 
     if (!dateDebut || (dateDebut && dateFin)) {
       onChange(jour, "");
@@ -130,7 +122,7 @@ export function AvailabilityCalendar({
           if (!jour) return <span key={`vide-${i}`} />;
 
           const passe = jour < today;
-          const indispo = indisponibles.has(jour);
+          const indispo = indisponible(jour);
           const desactive = passe || indispo;
           const estDebut = jour === dateDebut;
           const estFin = jour === dateFin;
@@ -144,10 +136,12 @@ export function AvailabilityCalendar({
               disabled={desactive}
               onClick={() => handleClickJour(jour)}
               className={`aspect-square rounded text-xs transition-colors ${
-                desactive
-                  ? "cursor-not-allowed bg-black/5 text-black/25 line-through"
-                  : estDebut || estFin
-                    ? "bg-brand font-bold text-white"
+                // Dates choisies : toujours visibles comme sélectionnées, même si un changement
+                // de quantité les rend indisponibles (le message sous le calendrier le dit).
+                estDebut || estFin
+                  ? "bg-brand font-bold text-white"
+                  : desactive
+                    ? "cursor-not-allowed bg-black/5 text-black/25 line-through"
                     : dansPlage
                       ? "bg-brand/15 text-ink"
                       : "text-ink hover:bg-brand-light"

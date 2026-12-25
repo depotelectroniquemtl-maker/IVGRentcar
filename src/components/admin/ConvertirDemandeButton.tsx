@@ -16,7 +16,13 @@ export type DemandeAConvertir = {
   email: string | null;
   langue: string | null;
   clientId: string | null;
-  vehiculeId: string;
+  // Unité précise (anciennes demandes) ou, pour une demande par catégorie (0047), la catégorie :
+  // le formulaire propose alors les unités libres. quantite > 1 : une réservation par unité,
+  // rang = numéro de la réservation à créer (1, 2, …).
+  vehiculeId?: string;
+  categorieId?: string;
+  quantite?: number;
+  rang?: number;
   dateDebut: string;
   dateFin: string;
   heureDebut?: string;
@@ -52,13 +58,21 @@ export function ConvertirDemandeButton({
   function ouvrirReservation(clientId: string) {
     const params = new URLSearchParams({
       client_id: clientId,
-      vehicule_id: demande.vehiculeId,
       date_debut: demande.dateDebut,
       date_fin: demande.dateFin,
       demande_id: demande.id,
       demande_nom: demande.nom,
       demande_whatsapp: demande.whatsapp ?? demande.email ?? "",
     });
+    // Unité imposée seulement pour la première réservation ; les suivantes se choisissent parmi
+    // les unités encore libres de la catégorie.
+    const uniteImposee = demande.vehiculeId && (demande.rang ?? 1) === 1 ? demande.vehiculeId : null;
+    if (uniteImposee) params.set("vehicule_id", uniteImposee);
+    else if (demande.categorieId) params.set("categorie_id", demande.categorieId);
+    if (demande.quantite && demande.quantite > 1) {
+      params.set("quantite", String(demande.quantite));
+      params.set("rang", String(demande.rang ?? 1));
+    }
     if (demande.heureDebut) params.set("heure_debut", demande.heureDebut);
     if (demande.heureFin) params.set("heure_fin", demande.heureFin);
     if (demande.lieu) params.set("lieu", demande.lieu);

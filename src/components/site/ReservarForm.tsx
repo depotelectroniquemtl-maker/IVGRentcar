@@ -19,14 +19,16 @@ import type { CategorieAvecTarifs } from "@/lib/types";
 type Disponibilidad = "idle" | "checking" | "available" | "unavailable" | "error";
 type EstadoEnvio = "idle" | "submitting" | "success" | "error";
 
-type VehiculoPublico = {
-  id: string;
-  categorie_id: string;
-  annee: number | null;
-  photo_url: string | null;
-};
+// Jours du calendrier sans départ ou sans retour possible (jours_complets_categorie).
+type JoursComplets = { sansDepart: string[]; sansRetour: string[] };
+const JOURS_COMPLETS_VIDES: JoursComplets = { sansDepart: [], sansRetour: [] };
 
-type Periodo = { date_debut: string; date_fin: string };
+// Fenêtre du calendrier interrogée en une fois (la fonction accepte 400 jours au plus).
+const FENETRE_CALENDRIER_JOURS = 366;
+
+function jourIso(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
 type SugerenciaLugar = { label: string };
 type PhotonFeature = {
@@ -71,11 +73,13 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
   const [champPiege, setChampPiege] = useState("");
   const debutRemplissage = useRef(Date.now());
 
-  const [vehicules, setVehicules] = useState<VehiculoPublico[]>([]);
-  const [vehiculesLoading, setVehiculesLoading] = useState(false);
-  const [vehiculeId, setVehiculeId] = useState("");
+  // Le client choisit une catégorie et une quantité, jamais une unité : le staff attribue les
+  // unités en convertissant la demande. quantiteMax = nombre d'unités actives de la catégorie
+  // (taille du parc), jamais le nombre d'unités libres.
+  const [quantite, setQuantite] = useState(1);
+  const [quantiteMax, setQuantiteMax] = useState<number | null>(null);
 
-  const [periodesIndisponibles, setPeriodesIndisponibles] = useState<Periodo[]>([]);
+  const [joursComplets, setJoursComplets] = useState<JoursComplets>(JOURS_COMPLETS_VIDES);
   const [dateDebut, setDateDebut] = useState("");
   const [dateFin, setDateFin] = useState("");
   // Horaire fixe imposé par IVJ pour toutes les prises en charge et retours (logistique
@@ -96,34 +100,24 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
 
   const categoriaActual = categories.find((c) => c.id === categorieId);
 
-  // Étape 1 -> 2 : quand la catégorie change, on recharge les véhicules précis de
-  // cette catégorie via la fonction publique vehicules_publics_par_categorie (jamais
-  // la plaque — voir supabase/migrations/0012_reservation_avancee.sql).
+  // Changement de catégorie : on repart de zéro et on lit la quantité maximale proposée.
   useEffect(() => {
-    setVehiculeId("");
-    setVehicules([]);
+    setQuantite(1);
+    setQuantiteMax(null);
     setDateDebut("");
     setDateFin("");
-    setPeriodesIndisponibles([]);
     setDisponibilidad("idle");
     setErreurService(false);
 
     if (!categorieId) return;
 
     let cancelado = false;
-    setVehiculesLoading(true);
-
-    const supabase = createClient();
-    supabase
-      .rpc("vehicules_publics_par_categorie", { p_categorie_id: categorieId })
+    createClient()
+      .rpc("quantite_max_categorie", { p_categorie_id: categorieId })
       .then(({ data, error }) => {
         if (cancelado) return;
         if (error) setErreurService(true);
-        setVehicules(data ?? []);
-        // Un seul véhicule dans la catégorie : on le sélectionne directement plutôt que
-        // de forcer un clic superflu sur son unique carte (source de confusion signalée).
-        if (data?.length === 1) setVehiculeId(data[0].id);
-        setVehiculesLoading(false);
+        setQuantiteMax(typeof data === "number" ? data : 0);
       });
 
     return () => {
@@ -131,37 +125,45 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
     };
   }, [categorieId]);
 
-  // Étape 2 -> 3 : quand le véhicule précis change, on recharge son calendrier
-  // d'indisponibilité (réservations + blocages manuels confondus).
+  // Calendrier : jours où la catégorie n'a pas assez d'unités pour partir ou rentrer à
+  // l'heure fixe, pour la quantité choisie. Oui / non par jour, rien d'autre.
   useEffect(() => {
-    setDateDebut("");
-    setDateFin("");
-    setDisponibilidad("idle");
+    setJoursComplets(JOURS_COMPLETS_VIDES);
+    if (!categorieId) return;
 
-    if (!vehiculeId) {
-      setPeriodesIndisponibles([]);
-      return;
-    }
+    const du = new Date();
+    const au = new Date();
+    au.setDate(au.getDate() + FENETRE_CALENDRIER_JOURS);
 
     let cancelado = false;
-    const supabase = createClient();
-    supabase
-      .rpc("periodes_indisponibles_vehicule", { p_vehicule_id: vehiculeId })
+    createClient()
+      .rpc("jours_complets_categorie", {
+        p_categorie_id: categorieId,
+        p_quantite: quantite,
+        p_du: jourIso(du),
+        p_au: jourIso(au),
+        p_heure: horaInicio,
+      })
       .then(({ data, error }) => {
         if (cancelado) return;
-        if (error) setErreurService(true);
-        setPeriodesIndisponibles(data ?? []);
+        // Calendrier indicatif : en cas d'échec, rien n'est grisé et la vérification de la
+        // période (ci-dessous) reste la référence.
+        if (error || !data) return;
+        setJoursComplets({
+          sansDepart: data.filter((j) => !j.depart).map((j) => j.jour),
+          sansRetour: data.filter((j) => !j.retour).map((j) => j.jour),
+        });
       });
 
     return () => {
       cancelado = true;
     };
-  }, [vehiculeId]);
+  }, [categorieId, quantite]);
 
-  // Vérification de disponibilité en direct sur le véhicule précis (remplace l'ancienne
-  // vérification par catégorie) dès que les deux dates sont choisies.
+  // Vérification en direct : au moins `quantite` unités actives de la catégorie libres sur
+  // toute la période (réservations, blocages, état). Réponse oui / non uniquement.
   useEffect(() => {
-    if (!vehiculeId || !dateDebut || !dateFin) {
+    if (!categorieId || !dateDebut || !dateFin) {
       setDisponibilidad("idle");
       return;
     }
@@ -169,12 +171,14 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
     let cancelado = false;
     setDisponibilidad("checking");
 
-    const supabase = createClient();
-    supabase
-      .rpc("disponibilite_vehicule", {
-        p_vehicule_id: vehiculeId,
+    createClient()
+      .rpc("categorie_disponible", {
+        p_categorie_id: categorieId,
         p_date_debut: dateDebut,
         p_date_fin: dateFin,
+        p_heure_debut: horaInicio,
+        p_heure_fin: horaFin,
+        p_quantite: quantite,
       })
       .then(({ data, error }) => {
         if (cancelado) return;
@@ -184,11 +188,10 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
     return () => {
       cancelado = true;
     };
-  }, [vehiculeId, dateDebut, dateFin]);
+  }, [categorieId, dateDebut, dateFin, quantite]);
 
   // Prix estimé en direct dès que la catégorie et les deux dates sont connues — n'a pas
-  // besoin d'attendre la vérification de disponibilité (tarif indépendant du véhicule
-  // précis, uniquement de la catégorie et de la durée).
+  // besoin d'attendre la vérification de disponibilité (tarif de la catégorie et de la durée).
   useEffect(() => {
     if (!categorieId || !dateDebut || !dateFin) {
       setPrecioEstimado(null);
@@ -206,13 +209,15 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
       .then(({ data, error }) => {
         if (cancelado) return;
         if (error) setErreurService(true);
-        setPrecioEstimado(typeof data === "number" ? data : null);
+        // Grille de la catégorie pour la durée, multipliée par la quantité (même calcul que
+        // le serveur à l'enregistrement).
+        setPrecioEstimado(typeof data === "number" ? data * quantite : null);
       });
 
     return () => {
       cancelado = true;
     };
-  }, [categorieId, dateDebut, dateFin]);
+  }, [categorieId, dateDebut, dateFin, quantite]);
 
   // Autocomplétion du lieu de prise en charge via Photon (Komoot) — service gratuit sans
   // clé API, avec un biais géographique vers Las Terrenas pour rester pertinent pour de
@@ -265,16 +270,21 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
     };
   }, [lieu]);
 
+  // Une catégorie non disponible n'empêche pas l'envoi : la demande est traitée sous réserve
+  // (le staff peut proposer des dates proches ou une autre catégorie). Seule une vérification
+  // encore en cours bloque, pour que le client voie la réponse avant d'envoyer.
   const puedeEnviar =
     nom &&
     whatsapp &&
     categorieId &&
-    vehiculeId &&
+    quantiteMax !== null &&
+    quantiteMax > 0 &&
     dateDebut &&
     dateFin &&
     horaInicio &&
     horaFin &&
-    disponibilidad === "available";
+    disponibilidad !== "idle" &&
+    disponibilidad !== "checking";
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -302,7 +312,8 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
           whatsapp,
           whatsapp_country: paysTel,
           email: email || null,
-          vehicule_id: vehiculeId,
+          categorie_id: categorieId,
+          quantite,
           date_debut: dateDebut,
           date_fin: dateFin,
           heure_debut: horaInicio || null,
@@ -316,8 +327,6 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
       });
       if (!res.ok) {
         error = true;
-        // Véhicule pris entre-temps : on réaffiche le message de disponibilité existant.
-        if (res.status === 409) setDisponibilidad("unavailable");
         if (res.status === 422) {
           const data = (await res.json().catch(() => null)) as { error?: string } | null;
           const code = data?.error?.replace("phone_", "");
@@ -453,84 +462,56 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
         </select>
       </label>
 
-      {categorieId && (
+      {categorieId && categoriaActual && (
         <div>
           <span className={labelClass}>{t("field_vehiculo")}</span>
-          <p className="mb-2 text-xs text-ink-soft">{t("field_vehiculo_hint")}</p>
-
-          {vehiculesLoading && (
-            <p className="text-sm text-ink-soft">{t("loading_vehiculos")}</p>
-          )}
-
-          {!vehiculesLoading && vehicules.length === 0 && !erreurService && (
-            <p className="text-sm text-ink-soft">{t("no_vehiculos")}</p>
-          )}
-
-          {!vehiculesLoading && vehicules.length > 0 && (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {vehicules.map((v, i) => {
-                const foto = v.photo_url ?? FLEET_IMAGES[categoriaActual?.nom ?? ""]?.[0];
-                const seleccionado = v.id === vehiculeId;
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => setVehiculeId(v.id)}
-                    className={`overflow-hidden rounded-lg border-2 text-left transition-colors ${
-                      seleccionado ? "border-brand" : "border-black/10 hover:border-black/30"
-                    }`}
-                  >
-                    <div className="relative aspect-[4/3] w-full bg-black/5">
-                      {foto ? (
-                        <Image src={foto} alt="" fill sizes="150px" className="object-cover" />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-ink-soft">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1.5}
-                            className="h-8 w-8"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M5 17h14M6 17l1.5-5h9L18 17M8 9h8l1 3H7l1-3ZM7 20a1 1 0 100-2 1 1 0 000 2ZM17 20a1 1 0 100-2 1 1 0 000 2Z"
-                            />
-                          </svg>
-                        </div>
-                      )}
-                      {seleccionado && (
-                        <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand shadow-sm">
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="white"
-                            strokeWidth={2.5}
-                            className="h-3 w-3"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </span>
-                      )}
-                    </div>
-                    <p className="px-2 py-1.5 text-xs font-medium text-ink">
-                      {t("vehiculo_unidad", { n: i + 1 })}
-                      {v.annee ? ` · ${v.annee}` : ""}
-                    </p>
-                  </button>
-                );
-              })}
+          <div className="flex items-center gap-4 rounded-lg border border-black/10 p-3">
+            <div className="relative aspect-[4/3] w-28 flex-shrink-0 overflow-hidden rounded bg-black/5 sm:w-36">
+              {FLEET_IMAGES[categoriaActual.nom]?.[0] ? (
+                <Image
+                  src={FLEET_IMAGES[categoriaActual.nom][0]}
+                  alt={vehicleNames[categoriaActual.nom] ?? categoriaActual.nom}
+                  fill
+                  sizes="144px"
+                  className="object-cover"
+                />
+              ) : null}
             </div>
+            <div className="min-w-0">
+              <p className="font-semibold text-ink">{vehicleNames[categoriaActual.nom] ?? categoriaActual.nom}</p>
+              <p className="mt-1 text-xs text-ink-soft">{t("categoria_hint")}</p>
+            </div>
+          </div>
+
+          {quantiteMax === 0 && !erreurService && (
+            <p className="mt-2 text-sm text-ink-soft">{t("no_vehiculos")}</p>
+          )}
+
+          {quantiteMax !== null && quantiteMax > 1 && (
+            <label className="mt-4 block text-sm sm:w-1/2">
+              <span className={labelClass}>{t("field_cantidad")}</span>
+              <select
+                value={quantite}
+                onChange={(e) => setQuantite(Number(e.target.value))}
+                className={`${inputClass} bg-white`}
+              >
+                {Array.from({ length: quantiteMax }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
           )}
         </div>
       )}
 
-      {vehiculeId && (
+      {categorieId && quantiteMax !== null && quantiteMax > 0 && (
         <div>
           <span className={labelClass}>{t("field_fechas")}</span>
           <AvailabilityCalendar
-            periodesIndisponibles={periodesIndisponibles}
+            joursSansDepart={joursComplets.sansDepart}
+            joursSansRetour={joursComplets.sansRetour}
             dateDebut={dateDebut}
             dateFin={dateFin}
             onChange={(debut, fin) => {
@@ -541,7 +522,7 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
         </div>
       )}
 
-      {vehiculeId && (
+      {categorieId && quantiteMax !== null && quantiteMax > 0 && (
         <div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
@@ -568,27 +549,48 @@ export function ReservarForm({ categories: categoriesProp }: { categories: Categ
         </div>
       )}
 
-      {dateDebut && dateFin && disponibilidad !== "idle" && (
-        <p
-          className={`text-sm font-medium ${
-            disponibilidad === "available"
-              ? "text-green-700"
-              : disponibilidad === "unavailable"
-                ? "text-red-600"
-                : "text-ink-soft"
-          }`}
-        >
-          {disponibilidad === "checking" && t("checking_availability")}
-          {disponibilidad === "available" && `✓ ${t("available")}`}
-          {disponibilidad === "unavailable" && t("unavailable")}
-          {disponibilidad === "error" && t("checking_error")}
+      {dateDebut && dateFin && disponibilidad === "checking" && (
+        <p className="text-sm font-medium text-ink-soft">{t("checking_availability")}</p>
+      )}
+
+      {dateDebut && dateFin && disponibilidad === "error" && (
+        <p className="text-sm font-medium text-ink-soft">{t("checking_error")}</p>
+      )}
+
+      {dateDebut && dateFin && disponibilidad === "available" && (
+        <p role="status" className="rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-800">
+          {t("available")}
         </p>
       )}
 
+      {dateDebut && dateFin && disponibilidad === "unavailable" && (
+        <div role="status" className="flex flex-col gap-3 rounded-md border border-amber-300 bg-amber-50 p-4 text-sm text-ink">
+          <p className="font-semibold">{t("unavailable")}</p>
+          <p>{t("unavailable_text")}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setDateDebut("");
+                setDateFin("");
+              }}
+              className="rounded-md border border-black/20 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-black/5"
+            >
+              {t("unavailable_change_dates")}
+            </button>
+            <ExternalButtonLink href={whatsappContactUrl()} variant="whatsapp" data-wa-location="reservation">
+              <WhatsAppIcon className="h-5 w-5" />
+              {t("unavailable_whatsapp")}
+            </ExternalButtonLink>
+          </div>
+          <p className="text-xs text-ink-soft">{t("unavailable_still_send")}</p>
+        </div>
+      )}
       {precioEstimado !== null && (
         <div className="rounded-lg bg-brand-light px-4 py-3">
           <p className="text-sm text-ink-soft">{t("price_estimate")}</p>
           <p className="text-2xl font-bold text-brand">US$ {precioEstimado}</p>
+          {quantite > 1 && <p className="text-xs text-ink-soft">{t("price_quantity", { n: quantite })}</p>}
           <p className="mt-1 text-xs text-ink-soft">{t("price_note")}</p>
         </div>
       )}

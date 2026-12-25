@@ -17,9 +17,17 @@ export default async function NuevaReservaPage({
     demande_id?: string;
     demande_nom?: string;
     demande_whatsapp?: string;
+    categorie_id?: string;
+    quantite?: string;
+    rang?: string;
   }>;
 }) {
   const params = await searchParams;
+  // Entiers de 1 à 20 seulement (paramètres d'adresse : jamais dignes de confiance).
+  const entier = (v: string | undefined) => {
+    const n = v ? Number(v) : NaN;
+    return Number.isInteger(n) && n >= 1 && n <= 20 ? n : undefined;
+  };
   const supabase = createClient();
   const t = await getAdminTranslator("admin.reservations");
   const tCommon = await getAdminTranslator("admin.common");
@@ -43,6 +51,9 @@ export default async function NuevaReservaPage({
 
   return (
     <ReservationForm
+      // Demande de plusieurs unités : formulaire remonté à neuf pour chaque réservation (unités
+      // libres relues, unité suivante présélectionnée).
+      key={`${params.demande_id ?? ""}-${params.rang ?? "1"}`}
       title={t("new")}
       clients={clients ?? []}
       vehicules={vehiculesFormatted}
@@ -58,6 +69,9 @@ export default async function NuevaReservaPage({
         demandeId: params.demande_id,
         demandeNom: params.demande_nom,
         demandeWhatsapp: params.demande_whatsapp,
+        categorieId: params.categorie_id,
+        quantite: entier(params.quantite),
+        rang: entier(params.rang),
       }}
     />
   );

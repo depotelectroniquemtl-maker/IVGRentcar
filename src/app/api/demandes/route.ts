@@ -9,10 +9,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HEURE = /^\d{2}:\d{2}$/;
 
-// Un humain ne remplit pas nom, WhatsApp, catégorie, véhicule et dates en moins de 3 s.
+// Un humain ne remplit pas nom, WhatsApp, catégorie et dates en moins de 3 s.
 const DELAI_MIN_REMPLISSAGE_MS = 3000;
 
-// Codes levés par creer_demande_publique (supabase/migrations/0034_creer_demande_publique.sql).
+// Codes levés par creer_demande_publique (0034) et creer_demande_publique_categorie (0047).
 const ERREURS_BASE: Record<string, { status: number; error: string }> = {
   demande_vehicule_indisponible: { status: 409, error: "unavailable" },
   demande_trop_de_demandes: { status: 429, error: "rate_limited" },
@@ -32,11 +32,18 @@ const texteFacultatif = (v: unknown, max: number): string | null | undefined => 
 };
 
 // Enregistre une demande de réservation du site public. Le navigateur n'est pas digne de
-// confiance : le numéro est revalidé ici, puis la fonction creer_demande_publique (clé serveur
-// uniquement) revalide tout, force le statut « nouvelle », revérifie la disponibilité, recalcule
-// le prix et applique le seuil de 5 demandes par heure et par numéro. Le prix, le statut ou tout
-// autre champ envoyé en plus par le navigateur est ignoré. La notification par courriel part
-// d'ici, après l'enregistrement, à partir des données enregistrées.
+// confiance : le numéro est revalidé ici, puis la fonction de la base (clé serveur uniquement)
+// revalide tout, force le statut « nouvelle », revérifie la disponibilité, recalcule le prix et
+// applique le seuil de 5 demandes par heure et par numéro.
+//
+// Deux formats :
+//   - par catégorie (formulaire actuel) : categorie_id + quantite, sans unité ;
+//     creer_demande_publique_categorie enregistre la demande même si la catégorie n'est pas
+//     disponible (traitée sous réserve) et note la réponse dans disponible_a_l_envoi ;
+//   - par unité (vehicule_id, ancien formulaire encore ouvert dans un navigateur) :
+//     creer_demande_publique, inchangé (refus 409 si l'unité est prise).
+// Le prix, le statut ou tout autre champ envoyé en plus par le navigateur est ignoré. La
+// notification par courriel part d'ici, après l'enregistrement, à partir des données enregistrées.
 export async function POST(request: Request) {
   if (!origineAutorisee(request)) {
     return NextResponse.json({ ok: false, error: "forbidden_origin" }, { status: 403 });
@@ -72,6 +79,9 @@ export async function POST(request: Request) {
   const lieu = texteFacultatif(body.lieu_prise_en_charge, 500);
   const notes = texteFacultatif(body.notes, 2000);
   const vehiculeId = typeof body.vehicule_id === "string" ? body.vehicule_id : "";
+  const categorieId = typeof body.categorie_id === "string" ? body.categorie_id : "";
+  const parCategorie = categorieId !== "";
+  const quantite = body.quantite === undefined ? 1 : body.quantite;
   const dateDebut = typeof body.date_debut === "string" ? body.date_debut : "";
   const dateFin = typeof body.date_fin === "string" ? body.date_fin : "";
   const langue = LANGUES.find((l) => l === body.langue) ?? null;
@@ -83,7 +93,9 @@ export async function POST(request: Request) {
     email === undefined ||
     lieu === undefined ||
     notes === undefined ||
-    !UUID.test(vehiculeId) ||
+    (parCategorie
+      ? !UUID.test(categorieId) || typeof quantite !== "number" || !Number.isInteger(quantite) || quantite < 1 || quantite > 20
+      : !UUID.test(vehiculeId)) ||
     !DATE.test(dateDebut) ||
     !DATE.test(dateFin) ||
     dateFin < dateDebut ||
@@ -98,11 +110,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "save_failed" }, { status: 500 });
   }
 
-  const { data, error } = await createAdminClient().rpc("creer_demande_publique", {
+  const commun = {
     p_nom: nom,
     p_whatsapp: phone.e164,
     p_email: email,
-    p_vehicule_id: vehiculeId,
     p_date_debut: dateDebut,
     p_date_fin: dateFin,
     p_heure_debut: heureDebut,
@@ -110,7 +121,15 @@ export async function POST(request: Request) {
     p_lieu_prise_en_charge: lieu,
     p_notes: notes,
     p_langue: langue,
-  });
+  };
+  const admin = createAdminClient();
+  const { data, error } = parCategorie
+    ? await admin.rpc("creer_demande_publique_categorie", {
+        ...commun,
+        p_categorie_id: categorieId,
+        p_quantite: quantite as number,
+      })
+    : await admin.rpc("creer_demande_publique", { ...commun, p_vehicule_id: vehiculeId });
 
   const demande = data?.[0];
   if (error || !demande) {
@@ -134,6 +153,12 @@ export async function POST(request: Request) {
     lieu,
     notes,
     prixUsd: demande.prix_estime_usd,
+    ...(parCategorie
+      ? {
+          quantite: quantite as number,
+          disponible: "disponible" in demande && typeof demande.disponible === "boolean" ? demande.disponible : null,
+        }
+      : {}),
   });
 
   return NextResponse.json({ ok: true, whatsapp: phone.e164 });

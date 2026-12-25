@@ -21,6 +21,7 @@ export type Database = {
         Row: {
           actif: boolean
           capacite_personnes: number | null
+          marge_preparation_minutes: number
           created_at: string
           id: string
           nom: string
@@ -32,6 +33,7 @@ export type Database = {
         Insert: {
           actif?: boolean
           capacite_personnes?: number | null
+          marge_preparation_minutes?: number
           created_at?: string
           id?: string
           nom: string
@@ -43,6 +45,7 @@ export type Database = {
         Update: {
           actif?: boolean
           capacite_personnes?: number | null
+          marge_preparation_minutes?: number
           created_at?: string
           id?: string
           nom?: string
@@ -266,6 +269,9 @@ export type Database = {
       demandes_reservation: {
         Row: {
           client_id: string | null
+          categorie_id: string | null
+          quantite: number
+          disponible_a_l_envoi: boolean | null
           contacte_le: string | null
           created_by: string | null
           derniere_relance_le: string | null
@@ -294,6 +300,9 @@ export type Database = {
         }
         Insert: {
           client_id?: string | null
+          categorie_id?: string | null
+          quantite?: number
+          disponible_a_l_envoi?: boolean | null
           contacte_le?: string | null
           created_by?: string | null
           derniere_relance_le?: string | null
@@ -322,6 +331,9 @@ export type Database = {
         }
         Update: {
           client_id?: string | null
+          categorie_id?: string | null
+          quantite?: number
+          disponible_a_l_envoi?: boolean | null
           contacte_le?: string | null
           created_by?: string | null
           derniere_relance_le?: string | null
@@ -349,6 +361,13 @@ export type Database = {
           whatsapp_original?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "demandes_reservation_categorie_id_fkey"
+            columns: ["categorie_id"]
+            isOneToOne: false
+            referencedRelation: "categories_vehicules"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "demandes_reservation_client_id_fkey"
             columns: ["client_id"]
@@ -665,6 +684,7 @@ export type Database = {
       reservations: {
         Row: {
           assurance: string | null
+          marge_preparation_minutes: number
           masquer_prix_jour: boolean
           motif_annulation: string | null
           annulee_le: string | null
@@ -689,6 +709,7 @@ export type Database = {
         }
         Insert: {
           assurance?: string | null
+          marge_preparation_minutes?: number
           masquer_prix_jour?: boolean
           motif_annulation?: string | null
           annulee_le?: string | null
@@ -713,6 +734,7 @@ export type Database = {
         }
         Update: {
           assurance?: string | null
+          marge_preparation_minutes?: number
           masquer_prix_jour?: boolean
           motif_annulation?: string | null
           annulee_le?: string | null
@@ -979,6 +1001,67 @@ export type Database = {
         Returns: {
           categorie_id: string
         }[]
+      }
+      categorie_disponible: {
+        Args: {
+          p_categorie_id: string
+          p_date_debut: string
+          p_date_fin: string
+          p_heure_debut: string | null
+          p_heure_fin: string | null
+          p_quantite?: number
+        }
+        Returns: boolean
+      }
+      creer_demande_publique_categorie: {
+        Args: {
+          p_categorie_id: string
+          p_date_debut: string
+          p_date_fin: string
+          p_email: string | null
+          p_heure_debut: string | null
+          p_heure_fin: string | null
+          p_langue: string | null
+          p_lieu_prise_en_charge: string | null
+          p_nom: string
+          p_notes: string | null
+          p_quantite: number
+          p_whatsapp: string
+        }
+        Returns: {
+          categorie_nom: string
+          demande_id: string
+          disponible: boolean
+          prix_estime_usd: number | null
+        }[]
+      }
+      jours_complets_categorie: {
+        Args: {
+          p_categorie_id: string
+          p_quantite: number
+          p_du: string
+          p_au: string
+          p_heure?: string
+        }
+        Returns: {
+          jour: string
+          depart: boolean
+          retour: boolean
+        }[]
+      }
+      quantite_max_categorie: {
+        Args: { p_categorie_id: string }
+        Returns: number
+      }
+      unites_libres_categorie: {
+        Args: {
+          p_categorie_id: string
+          p_date_debut: string
+          p_date_fin: string
+          p_heure_debut: string | null
+          p_heure_fin: string | null
+        }
+        Returns: string[]
       }
       creer_demande_publique: {
         Args: {

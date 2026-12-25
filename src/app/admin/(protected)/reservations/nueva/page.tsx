@@ -28,7 +28,7 @@ export default async function NuevaReservaPage({
     supabase.from("clients").select("id, nom").order("nom"),
     supabase
       .from("vehicules")
-      .select("id, plaque, categorie_id, categories_vehicules(nom)")
+      .select("id, plaque, categorie_id, etat_operationnel, categories_vehicules(nom)")
       .eq("actif", true)
       .order("plaque"),
   ]);
@@ -38,6 +38,7 @@ export default async function NuevaReservaPage({
     plaque: v.plaque,
     categorie_id: v.categorie_id,
     categorie_nom: v.categories_vehicules?.nom ?? tCommon("dash"),
+    etat_operationnel: v.etat_operationnel,
   }));
 
   return (

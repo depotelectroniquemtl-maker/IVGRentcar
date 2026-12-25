@@ -2,9 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
-import { getCurrentProfile } from "@/lib/supabase/queries/profile";
 import { ReservationForm } from "@/components/admin/ReservationForm";
-import { DeleteReservationButton } from "@/components/admin/DeleteReservationButton";
+import { AnnulerReservationButton } from "@/components/admin/AnnulerReservationButton";
 import { MarcarDevueltoButton } from "@/components/admin/MarcarDevueltoButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
 
@@ -18,7 +17,6 @@ export default async function EditarReservaPage({
   const t = await getAdminTranslator("admin.reservations");
   const tContrats = await getAdminTranslator("admin.contrats");
   const tCommon = await getAdminTranslator("admin.common");
-  const profile = await getCurrentProfile();
 
   const { data: reservation } = await supabase
     .from("reservations")
@@ -38,18 +36,26 @@ export default async function EditarReservaPage({
     .eq("id", id)
     .maybeSingle();
 
+  // Même principe pour l'annulation (migration 0045) : motif et date absents tant qu'elle
+  // n'est pas appliquée.
+  const { data: annulation } = await supabase
+    .from("reservations")
+    .select("motif_annulation, annulee_le")
+    .eq("id", id)
+    .maybeSingle();
+
   // Le véhicule assigné doit rester sélectionnable même s'il a été désactivé depuis —
   // sinon le formulaire d'édition perdrait silencieusement la valeur actuelle.
   const [{ data: clients }, { data: vehicules }, { data: vehiculeActuel }] = await Promise.all([
     supabase.from("clients").select("id, nom").order("nom"),
     supabase
       .from("vehicules")
-      .select("id, plaque, categorie_id, categories_vehicules(nom)")
+      .select("id, plaque, categorie_id, etat_operationnel, categories_vehicules(nom)")
       .eq("actif", true)
       .order("plaque"),
     supabase
       .from("vehicules")
-      .select("id, plaque, categorie_id, categories_vehicules(nom)")
+      .select("id, plaque, categorie_id, etat_operationnel, categories_vehicules(nom)")
       .eq("id", reservation.vehicule_id)
       .single(),
   ]);
@@ -62,6 +68,7 @@ export default async function EditarReservaPage({
         plaque: v.plaque,
         categorie_id: v.categorie_id,
         categorie_nom: v.categories_vehicules?.nom ?? tCommon("dash"),
+        etat_operationnel: v.etat_operationnel,
       },
     ]),
   );
@@ -71,6 +78,7 @@ export default async function EditarReservaPage({
       plaque: vehiculeActuel.plaque,
       categorie_id: vehiculeActuel.categorie_id,
       categorie_nom: vehiculeActuel.categories_vehicules?.nom ?? tCommon("dash"),
+      etat_operationnel: vehiculeActuel.etat_operationnel,
     });
   }
 
@@ -86,10 +94,11 @@ export default async function EditarReservaPage({
         {tContrats("action_ver")}
       </Link>
       <MarcarDevueltoButton id={reservation.id} dateRetourReelle={reservation.date_retour_reelle} />
-      {profile?.role === "admin" && (
+      {/* Annuler (motif obligatoire) remplace la suppression : la réservation est conservée. */}
+      {reservation.statut !== "annulee" && (
         <div className="ml-auto flex items-center gap-3">
           <span className="hidden h-5 w-px bg-black/10 sm:block" aria-hidden />
-          <DeleteReservationButton id={reservation.id} />
+          <AnnulerReservationButton id={reservation.id} />
         </div>
       )}
     </div>
@@ -104,6 +113,8 @@ export default async function EditarReservaPage({
       reservation={{
         ...reservation,
         masquer_prix_jour: optionContrat?.masquer_prix_jour ?? false,
+        motif_annulation: annulation?.motif_annulation ?? null,
+        annulee_le: annulation?.annulee_le ?? null,
         statut: reservation.statut as "en_attente" | "confirmee" | "annulee",
       }}
     />

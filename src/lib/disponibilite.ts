@@ -99,3 +99,55 @@ export function expliquerConflit(
     limiteHeure: limite.heure,
   };
 }
+
+// ---------------------------------------------------------------------------------------
+// Blocages et état du véhicule (migration 0045)
+// ---------------------------------------------------------------------------------------
+// Une réservation active ne peut pas chevaucher un blocage du même véhicule, ni porter sur
+// un véhicule en maintenance ou hors service. Un blocage occupe des jours entiers, bornes
+// incluses : la comparaison se fait sur les jours seulement (daterange '[]' en base, comme
+// disponibilite_vehicule), les heures ne comptent pas. La base applique la même règle
+// (déclencheurs verifier_reservation_disponible et verifier_blocage_libre) et tranche en
+// dernier ; ce module sert à expliquer le refus avant l'enregistrement.
+
+export const ETATS_HORS_SERVICE = ["maintenance", "hors_service"] as const;
+export type EtatHorsService = (typeof ETATS_HORS_SERVICE)[number];
+
+export type PeriodeJours = { date_debut: string; date_fin: string }; // AAAA-MM-JJ, bornes incluses
+
+/** Vrai si les deux périodes ont au moins un jour en commun. */
+export function joursSeChevauchent(a: PeriodeJours, b: PeriodeJours): boolean {
+  return a.date_debut <= b.date_fin && b.date_debut <= a.date_fin;
+}
+
+export function estHorsService(etat: string | null | undefined): etat is EtatHorsService {
+  return (ETATS_HORS_SERVICE as readonly string[]).includes(etat ?? "");
+}
+
+// Codes d'erreur renvoyés par les déclencheurs de la migration 0045.
+export const ERREUR_BLOCAGE = "IVJ01"; // réservation sur un blocage ; détail « début|fin »
+export const ERREUR_HORS_SERVICE = "IVJ02"; // véhicule en maintenance / hors service ; détail = état
+export const ERREUR_RESERVATION_SOUS_BLOCAGE = "IVJ03"; // blocage sur une réservation ; détail « n°|début|fin »
+
+/**
+ * Faut-il vérifier blocages et état ? Seulement à la création, au changement de véhicule ou
+ * de dates, ou à la réactivation d'une réservation annulée (même règle que la base).
+ */
+export function controleDisponibiliteRequis(
+  avant: (PeriodeJours & { vehicule_id: string; statut: string }) | null,
+  apres: PeriodeJours & { vehicule_id: string; statut: string },
+): boolean {
+  if (apres.statut === "annulee") return false;
+  if (!avant || avant.statut === "annulee") return true;
+  return (
+    avant.vehicule_id !== apres.vehicule_id ||
+    avant.date_debut !== apres.date_debut ||
+    avant.date_fin !== apres.date_fin
+  );
+}
+
+export const MOTIFS_ANNULATION = ["client_annule", "non_presente", "vehicule_indisponible", "doublon", "autre"] as const;
+export type MotifAnnulation = (typeof MOTIFS_ANNULATION)[number];
+export function estMotifAnnulation(v: string | null | undefined): v is MotifAnnulation {
+  return (MOTIFS_ANNULATION as readonly string[]).includes(v ?? "");
+}

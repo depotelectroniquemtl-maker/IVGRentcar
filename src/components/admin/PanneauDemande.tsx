@@ -189,7 +189,7 @@ export function PanneauDemande({
     if (!d.reservationAnnulee) {
       const { error } = await supabase
         .from("reservations")
-        .update({ statut: "annulee" })
+        .update({ statut: "annulee", motif_annulation: "client_annule" })
         .eq("id", d.reservationId);
       if (error) {
         setEnCours(false);

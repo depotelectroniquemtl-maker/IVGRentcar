@@ -344,7 +344,7 @@
       "inclus": [
         "Kilométrage illimité.",
         "Assurance de base incluse ; assurance complète sur demande.",
-        "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour les quads. Pour le scooter, le montant est confirmé avant la réservation.",
+        "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour les quads et 200 US$ pour le scooter Pasola.",
         "Le véhicule est rendu avec le réservoir plein ; sinon, un supplément de 10 US$ est facturé.",
         "Un retard de plus de 2 heures entraîne la facturation d'un jour de location supplémentaire.",
         "Paiement par carte accepté. Devises acceptées : dollars américains, euros, dollars canadiens et pesos dominicains."
@@ -451,7 +451,7 @@
       },
       {
         "question": "Quel est le dépôt de garantie (caution) ?",
-        "answer": "Les montants de la caution sont en dollars américains (US$) : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres modèles de voiture et 300 US$ pour les quads. Pour le scooter, le montant est confirmé avant la réservation."
+        "answer": "Les montants de la caution sont en dollars américains (US$) : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres modèles de voiture, 300 US$ pour les quads et 200 US$ pour le scooter Pasola."
       },
       {
         "question": "Peut-on payer par carte ?",
@@ -619,10 +619,8 @@
           "list": [
             "Kia Seltos : 1 000 US$",
             "Autres modèles de voiture : 500 US$",
-            "Quads : 300 US$"
-          ],
-          "after": [
-            "Pasola 175cc (scooter) : aucune caution."
+            "Quads : 300 US$",
+            "Pasola 175cc (scooter) : 200 US$"
           ]
         },
         {
@@ -2222,11 +2220,11 @@
           }
         ],
         "seo_title": "Location de scooter à Las Terrenas | IVJ Rentcar",
-        "seo_description": "Location de scooter à Las Terrenas : Pasola 175cc pour 2 personnes, sans permis, dès 16 ans et sans caution. Réservation en ligne ou par WhatsApp.",
+        "seo_description": "Location de scooter à Las Terrenas : Pasola 175cc pour 2 personnes, sans permis, dès 16 ans, caution de 200 US$. Réservation en ligne ou par WhatsApp.",
         "h1": "Location de scooter à Las Terrenas",
         "intro": [
           "Le scooter est le moyen le plus agile de circuler dans le village et d'aller aux plages de Las Terrenas. Notre Pasola 175cc est un modèle récent pour 2 personnes.",
-          "Le permis de conduire n'est pas exigé et aucune caution n'est demandée ; le conducteur doit avoir au moins 16 ans. Le scooter se récupère et se rend à notre local de Plaza Italia #22, à Las Terrenas.",
+          "Le permis de conduire n'est pas exigé et une caution de 200 US$ est demandée ; le conducteur doit avoir au moins 16 ans. Le scooter se récupère et se rend à notre local de Plaza Italia #22, à Las Terrenas.",
           "Le tarif est calculé par jour et baisse avec la durée de la location. Réservez en ligne ou par WhatsApp : nous confirmons la disponibilité avant tout engagement."
         ],
         "quads_link": "Plutôt un quad ? Voir la location de quad à Las Terrenas"
@@ -2305,7 +2303,7 @@
         "title": "Conditions",
         "items": [
           "Voitures : conducteur de 25 ans minimum, permis de conduire valide et pièce d'identité. Quad et scooter : 16 ans minimum.",
-          "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour le quad. Le montant est confirmé dans le devis.",
+          "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour le quad, 200 US$ pour le scooter. Le montant est confirmé dans le devis.",
           "Modalités de paiement pour un mois : à convenir sur WhatsApp, avec le devis.",
           "Paiement par carte accepté. Devises : dollars américains, euros, dollars canadiens et pesos dominicains.",
           "Remise à notre local, Plaza Italia #22, Las Terrenas, ou à votre hôtel ou logement sur demande."

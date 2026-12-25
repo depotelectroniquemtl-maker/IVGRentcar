@@ -344,7 +344,7 @@
       "inclus": [
         "Kilometraje ilimitado.",
         "Seguro básico incluido; seguro completo a solicitud.",
-        "Depósito de garantía: US$ 1,000 para el Kia Seltos, US$ 500 para los demás carros, US$ 300 para los quads. Para la pasola, el monto se confirma antes de reservar.",
+        "Depósito de garantía: US$ 1,000 para el Kia Seltos, US$ 500 para los demás carros, US$ 300 para los quads y US$ 200 para la pasola.",
         "El vehículo se devuelve con el tanque lleno; si no, se cobra un cargo de US$ 10.",
         "Un retraso de más de 2 horas conlleva el cobro de un día de alquiler adicional.",
         "Se acepta el pago con tarjeta. Monedas aceptadas: dólares estadounidenses, euros, dólares canadienses y pesos dominicanos."
@@ -451,7 +451,7 @@
       },
       {
         "question": "¿Cuánto es el depósito de garantía?",
-        "answer": "Los montos del depósito son en dólares estadounidenses (US$): US$ 1,000 para el Kia Seltos, US$ 500 para los demás modelos de carro y US$ 300 para los cuadriciclos. Para la scooter, el monto se confirma antes de reservar."
+        "answer": "Los montos del depósito son en dólares estadounidenses (US$): US$ 1,000 para el Kia Seltos, US$ 500 para los demás modelos de carro, US$ 300 para los cuadriciclos y US$ 200 para la pasola."
       },
       {
         "question": "¿Se puede pagar con tarjeta?",
@@ -619,10 +619,8 @@
           "list": [
             "Kia Seltos: US$ 1,000",
             "Otros modelos de carro: US$ 500",
-            "Cuadriciclos: US$ 300"
-          ],
-          "after": [
-            "Pasola 175cc: sin depósito."
+            "Cuadriciclos: US$ 300",
+            "Pasola 175cc: US$ 200"
           ]
         },
         {
@@ -2222,11 +2220,11 @@
           }
         ],
         "seo_title": "Alquiler de pasolas y motores en Las Terrenas | IVJ Rentcar",
-        "seo_description": "Renta de pasolas (scooters) en Las Terrenas: Pasola 175cc para 2 personas, sin licencia de conducir, desde 16 años y sin depósito. Reserva en línea o WhatsApp.",
+        "seo_description": "Renta de pasolas (scooters) en Las Terrenas: Pasola 175cc para 2 personas, sin licencia de conducir, desde 16 años, depósito de US$ 200. Reserva en línea o WhatsApp.",
         "h1": "Alquiler de pasolas y motores en Las Terrenas",
         "intro": [
           "Alquilar una pasola en Las Terrenas es la forma más ágil de moverte por el pueblo y llegar a las playas. Nuestra Pasola 175cc es un motor de modelo reciente para 2 personas.",
-          "No se requiere licencia de conducir y no se pide depósito; el conductor debe tener al menos 16 años. La pasola se recoge y se devuelve en nuestro local de Plaza Italia #22, en Las Terrenas.",
+          "No se requiere licencia de conducir y se pide un depósito de US$ 200; el conductor debe tener al menos 16 años. La pasola se recoge y se devuelve en nuestro local de Plaza Italia #22, en Las Terrenas.",
           "La tarifa es por día y baja según la duración del alquiler. Reserva en línea o por WhatsApp; confirmamos la disponibilidad antes de cualquier compromiso."
         ],
         "quads_link": "¿Prefieres un quad? Ver alquiler de cuatrimotos en Las Terrenas"
@@ -2305,7 +2303,7 @@
         "title": "Condiciones",
         "items": [
           "Carros: conductor de 25 años o más, licencia de conducir vigente y documento de identidad. Cuatrimoto y pasola: 16 años mínimo.",
-          "Depósito: 1 000 US$ para el Kia Seltos, 500 US$ para los demás carros, 300 US$ para la cuatrimoto. El monto se confirma en la cotización.",
+          "Depósito: 1 000 US$ para el Kia Seltos, 500 US$ para los demás carros, 300 US$ para la cuatrimoto, 200 US$ para la pasola. El monto se confirma en la cotización.",
           "Forma de pago por un mes: se acuerda por WhatsApp con la cotización.",
           "Aceptamos pago con tarjeta. Monedas: dólares estadounidenses, euros, dólares canadienses y pesos dominicanos.",
           "Entrega en nuestra oficina, Plaza Italia #22, Las Terrenas, o en su hotel o alojamiento a solicitud."

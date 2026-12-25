@@ -344,7 +344,7 @@
       "inclus": [
         "Unlimited mileage.",
         "Basic insurance included; full insurance on request.",
-        "Deposit: US$ 1,000 for the Kia Seltos, US$ 500 for other cars, US$ 300 for ATVs. For the scooter, the amount is confirmed before booking.",
+        "Deposit: US$ 1,000 for the Kia Seltos, US$ 500 for other cars, US$ 300 for ATVs and US$ 200 for the Pasola scooter.",
         "The vehicle must be returned with a full tank; otherwise a US$ 10 fee is charged.",
         "Returning more than 2 hours late means one extra rental day is charged.",
         "Card payments accepted. Currencies accepted: US dollars, euros, Canadian dollars and Dominican pesos."
@@ -451,7 +451,7 @@
       },
       {
         "question": "What is the security deposit?",
-        "answer": "Deposit amounts are in US dollars (US$): US$1,000 for the Kia Seltos, US$500 for the other car models and US$300 for quads. For the scooter, the amount is confirmed before booking."
+        "answer": "Deposit amounts are in US dollars (US$): US$1,000 for the Kia Seltos, US$500 for the other car models, US$300 for quads and US$200 for the Pasola scooter."
       },
       {
         "question": "Can I pay by card?",
@@ -619,10 +619,8 @@
           "list": [
             "Kia Seltos: US$1,000",
             "Other car models: US$500",
-            "Quads: US$300"
-          ],
-          "after": [
-            "Pasola 175cc (scooter): no deposit."
+            "Quads: US$300",
+            "Pasola 175cc (scooter): US$200"
           ]
         },
         {
@@ -2222,11 +2220,11 @@
           }
         ],
         "seo_title": "Scooter Rental in Las Terrenas | IVJ Rentcar",
-        "seo_description": "Scooter rental in Las Terrenas: the Pasola 175cc seats 2, no driver's license needed, minimum age 16, no deposit. Book online or on WhatsApp.",
+        "seo_description": "Scooter rental in Las Terrenas: the Pasola 175cc seats 2, no driver's license needed, minimum age 16, US$200 deposit. Book online or on WhatsApp.",
         "h1": "Scooter rental in Las Terrenas",
         "intro": [
           "A scooter is the quickest way to get around Las Terrenas and reach the beaches. Our Pasola 175cc is a recent-model scooter for 2 people.",
-          "No driver's license is required and no deposit is asked; the driver must be at least 16. The scooter is picked up and returned at our office on Plaza Italia #22, Las Terrenas.",
+          "No driver's license is required and a US$200 deposit applies; the driver must be at least 16. The scooter is picked up and returned at our office on Plaza Italia #22, Las Terrenas.",
           "The rate is per day and goes down with the length of the rental. Book online or on WhatsApp, and we will confirm availability before you commit."
         ],
         "quads_link": "Prefer a quad? See ATV and quad rental in Las Terrenas"
@@ -2305,7 +2303,7 @@
         "title": "Conditions",
         "items": [
           "Cars: driver aged 25 or over, valid driving licence and ID. ATV and scooter: minimum age 16.",
-          "Deposit: US$1,000 for the Kia Seltos, US$500 for the other cars, US$300 for the ATV. The amount is confirmed in your quote.",
+          "Deposit: US$1,000 for the Kia Seltos, US$500 for the other cars, US$300 for the ATV, US$200 for the scooter. The amount is confirmed in your quote.",
           "Payment terms for a month: agreed on WhatsApp with your quote.",
           "Card payment accepted. Currencies: US dollars, euros, Canadian dollars and Dominican pesos.",
           "Pick-up at our office, Plaza Italia #22, Las Terrenas, or delivery to your hotel or rental on request."

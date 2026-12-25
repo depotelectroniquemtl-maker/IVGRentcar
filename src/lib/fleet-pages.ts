@@ -122,7 +122,7 @@ export const FLEET_DEPOSIT_USD: Record<FleetPageSlug, number | null> = {
   "hyundai-tucson-4x4": 500,
   changan: 500,
   "quad-300cc": 300,
-  "pasola-175cc": null,
+  "pasola-175cc": 200,
 };
 
 // Montant en US$ écrit comme sur la page Conditions : « 1 000 US$ », « US$1,000 », « US$ 1,000 ».

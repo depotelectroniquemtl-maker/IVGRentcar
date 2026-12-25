@@ -60,7 +60,7 @@ export default async function DemandesPage({
       .order("plaque"),
   ]);
 
-  // Demandes par catégorie (migration 0047) : catégorie et quantité demandées sur le site, sans
+  // Demandes par catégorie (migration 0048) : catégorie et quantité demandées sur le site, sans
   // unité. Lues à part : si la migration n'est pas encore appliquée, cette lecture échoue seule
   // et la page reste utilisable (toutes les demandes sont alors traitées comme avant).
   const { data: parCategorie } = demandes?.length

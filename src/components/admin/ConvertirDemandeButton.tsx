@@ -16,7 +16,7 @@ export type DemandeAConvertir = {
   email: string | null;
   langue: string | null;
   clientId: string | null;
-  // Unité précise (anciennes demandes) ou, pour une demande par catégorie (0047), la catégorie :
+  // Unité précise (anciennes demandes) ou, pour une demande par catégorie (0048), la catégorie :
   // le formulaire propose alors les unités libres. quantite > 1 : une réservation par unité,
   // rang = numéro de la réservation à créer (1, 2, …).
   vehiculeId?: string;

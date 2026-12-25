@@ -1,6 +1,6 @@
--- Tests de la migration 0047 (réservation par catégorie, quads sans délai).
--- À lancer sur une base de TEST où toutes les migrations sont appliquées, 0048 comprise (jamais en prod) :
---   psql "$DATABASE_URL_TEST" -v ON_ERROR_STOP=1 -f supabase/tests/0047_reservation_par_categorie.sql
+-- Tests de la migration 0048 (réservation par catégorie, quads sans délai).
+-- À lancer sur une base de TEST où toutes les migrations sont appliquées, 0049 comprise (jamais en prod) :
+--   psql "$DATABASE_URL_TEST" -v ON_ERROR_STOP=1 -f supabase/tests/0048_reservation_par_categorie.sql
 -- Tout se passe dans une transaction annulée à la fin : aucune donnée ne reste.
 -- Chaque cas lève une erreur (« ÉCHEC … ») si le résultat n'est pas celui attendu.
 
@@ -220,15 +220,15 @@ begin
   exception when insufficient_privilege then ok := true; end;
   assert ok, 'ÉCHEC cas 12h : anon insère directement une demande';
 
-  -- Anciennes fonctions par unité (après 0048) : refusées.
+  -- Anciennes fonctions par unité (après 0049) : refusées.
   ok := false;
   begin perform public.periodes_indisponibles_vehicule((select id from t_ids where cle = 'q1'));
   exception when insufficient_privilege then ok := true; end;
-  assert ok, 'ÉCHEC cas 12j : anon lit les périodes d''une unité (0048 appliquée ?)';
+  assert ok, 'ÉCHEC cas 12j : anon lit les périodes d''une unité (0049 appliquée ?)';
   ok := false;
   begin perform public.vehicules_publics_par_categorie(v_quad);
   exception when insufficient_privilege then ok := true; end;
-  assert ok, 'ÉCHEC cas 12k : anon liste les unités (0048 appliquée ?)';
+  assert ok, 'ÉCHEC cas 12k : anon liste les unités (0049 appliquée ?)';
 
   -- Seule réponse possible : vrai / faux.
   assert public.categorie_disponible(v_quad, j + 6, j + 7, '10:00', '10:00', 1) is true, 'ÉCHEC cas 12i : anon doit obtenir oui / non';

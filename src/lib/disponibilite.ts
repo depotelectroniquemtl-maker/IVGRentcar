@@ -2,7 +2,7 @@
 //
 // Une nouvelle réservation peut commencer le jour où une autre se termine si la livraison
 // a lieu au moins « délai de préparation » après le retour prévu (vérification, nettoyage,
-// plein, petit retard). Ce délai dépend de la catégorie (migration 0047,
+// plein, petit retard). Ce délai dépend de la catégorie (migration 0048,
 // categories_vehicules.marge_preparation_minutes) : 2 h par défaut, 0 pour les quads, qui
 // peuvent repartir à l'heure exacte de leur retour. Comparaison en date ET heure complètes, heure locale de Las Terrenas
 // telle qu'elle est saisie (pas d'heure d'été en République dominicaine : aucune conversion).
@@ -13,10 +13,10 @@
 // fin = tout le jour de fin (minuit le lendemain), sans marge.
 //
 // La base applique exactement la même règle (contrainte pas_de_chevauchement, migrations
-// 0042 et 0047, délai copié sur chaque réservation) : c'est elle qui tranche en dernier, y
+// 0042 et 0048, délai copié sur chaque réservation) : c'est elle qui tranche en dernier, y
 // compris pour deux enregistrements simultanés. Ce module ne sert qu'à expliquer un refus.
 
-/** Délai par défaut (catégorie inconnue, ou migration 0047 pas encore appliquée). */
+/** Délai par défaut (catégorie inconnue, ou migration 0048 pas encore appliquée). */
 export const MARGE_PREPARATION_MINUTES = 120;
 
 export type PeriodeReservation = {

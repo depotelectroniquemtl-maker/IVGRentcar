@@ -1,6 +1,6 @@
 -- Réservation par catégorie — ÉTAPE RESTRICTIVE.
 --
--- À appliquer UNIQUEMENT après le déploiement du formulaire /reservar par catégorie (0047),
+-- À appliquer UNIQUEMENT après le déploiement du formulaire /reservar par catégorie (0048),
 -- quand plus aucune page ouverte n'utilise les anciennes fonctions.
 --
 -- Avant : n'importe quel visiteur pouvait appeler des fonctions qui donnaient, unité par

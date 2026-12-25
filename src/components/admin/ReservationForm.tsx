@@ -66,7 +66,7 @@ type Prefill = {
   demandeId?: string;
   demandeNom?: string;
   demandeWhatsapp?: string;
-  // Demande par catégorie (migration 0047) : l'unité est proposée parmi les unités libres de
+  // Demande par catégorie (migration 0048) : l'unité est proposée parmi les unités libres de
   // cette catégorie. quantite > 1 : une réservation par unité ; rang = numéro de celle-ci.
   categorieId?: string;
   quantite?: number;
@@ -256,7 +256,7 @@ export function ReservationForm({
       ? unitesLibres.flatMap((id) => vehicules.filter((v) => v.id === id))
       : vehicules;
 
-  // Délai de préparation de la catégorie du véhicule (migration 0047) ; 2 h si inconnu.
+  // Délai de préparation de la catégorie du véhicule (migration 0048) ; 2 h si inconnu.
   async function margeDuVehicule(supabase: ReturnType<typeof createClient>): Promise<number> {
     const categorieId = vehicules.find((v) => v.id === vehiculeId)?.categorie_id;
     if (!categorieId) return MARGE_PREPARATION_MINUTES;

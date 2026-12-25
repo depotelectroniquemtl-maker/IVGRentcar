@@ -48,7 +48,7 @@
 -- Rien n'est supprimé : les anciennes fonctions publiques (disponibilite_vehicule,
 -- periodes_indisponibles_vehicule, vehicules_publics_par_categorie, disponibilite_categorie,
 -- creer_demande_publique) restent en place pour les pages déjà ouvertes ; leur retrait aux
--- visiteurs est fait à part (0048), après le déploiement.
+-- visiteurs est fait à part (0049), après le déploiement.
 -- Données modifiées : uniquement la nouvelle colonne marge_preparation_minutes des
 -- réservations de quads (0 au lieu de 120). Le journal d'activité et updated_at ne sont pas
 -- touchés par ce remplissage technique (déclencheurs suspendus le temps de l'UPDATE, dans la
@@ -162,7 +162,7 @@ alter table public.reservations
   where (statut <> 'annulee');
 
 comment on function public.marge_preparation() is
-  'Ancien délai fixe (2 h). Remplacé depuis 0047 par categories_vehicules.marge_preparation_minutes ; conservé pour compatibilité.';
+  'Ancien délai fixe (2 h). Remplacé depuis 0048 par categories_vehicules.marge_preparation_minutes ; conservé pour compatibilité.';
 
 -- ---------------------------------------------------------------------------------------
 -- 2. Demandes par catégorie

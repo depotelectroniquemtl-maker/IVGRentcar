@@ -1,5 +1,5 @@
-// Délai de préparation par catégorie (migration 0047) : 2 h par défaut, 0 pour les quads.
-// Mêmes cas que les tests SQL de supabase/tests/0047_reservation_par_categorie.sql.
+// Délai de préparation par catégorie (migration 0048) : 2 h par défaut, 0 pour les quads.
+// Mêmes cas que les tests SQL de supabase/tests/0048_reservation_par_categorie.sql.
 // Lancer : node scripts/test-marge-categorie.mjs   (Node 22.18+ : lecture directe du TypeScript)
 import assert from "node:assert/strict";
 import { test } from "node:test";

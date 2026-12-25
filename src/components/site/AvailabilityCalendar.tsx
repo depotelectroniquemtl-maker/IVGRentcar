@@ -12,7 +12,7 @@ function todayIso() {
   return isoDate(now.getFullYear(), now.getMonth(), now.getDate());
 }
 
-// Les jours grisés viennent de jours_complets_categorie (migration 0047) : jours où la
+// Les jours grisés viennent de jours_complets_categorie (migration 0048) : jours où la
 // catégorie n'a pas assez d'unités libres pour un départ (joursSansDepart) ou un retour
 // (joursSansRetour) à l'heure fixe du site. Indicatif : la vérification sur la période
 // complète (categorie_disponible) tranche. Aucune unité ni réservation n'est connue ici.

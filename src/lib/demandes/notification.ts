@@ -12,7 +12,7 @@ export type DemandePourNotification = {
   whatsapp: string;
   email: string | null;
   categorie: string | null;
-  // Demandes par catégorie (0047) : nombre d'unités et réponse de la vérification à l'envoi.
+  // Demandes par catégorie (0048) : nombre d'unités et réponse de la vérification à l'envoi.
   // Absents pour les anciennes demandes par unité.
   quantite?: number;
   disponible?: boolean | null;

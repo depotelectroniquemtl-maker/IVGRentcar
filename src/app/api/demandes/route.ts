@@ -12,7 +12,7 @@ const HEURE = /^\d{2}:\d{2}$/;
 // Un humain ne remplit pas nom, WhatsApp, catégorie et dates en moins de 3 s.
 const DELAI_MIN_REMPLISSAGE_MS = 3000;
 
-// Codes levés par creer_demande_publique (0034) et creer_demande_publique_categorie (0047).
+// Codes levés par creer_demande_publique (0034) et creer_demande_publique_categorie (0048).
 const ERREURS_BASE: Record<string, { status: number; error: string }> = {
   demande_vehicule_indisponible: { status: 409, error: "unavailable" },
   demande_trop_de_demandes: { status: 429, error: "rate_limited" },

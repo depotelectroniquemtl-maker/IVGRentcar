@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -10,6 +10,8 @@ import { createClient } from "@/lib/supabase/client";
 import { PhoneField } from "@/components/site/PhoneField";
 import { defaultCountryForLocale, isE164, normalizePhone } from "@/lib/phone";
 import { LANGUES, estLangue } from "@/lib/demandes/libelles";
+import { trouverCandidats, type FicheClient } from "@/lib/demandes/correspondance";
+import { ETIQUETTES, SOURCES_CLIENT, estEtiquette, estSourceClient } from "@/lib/clients";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 
 type Cliente = {
@@ -28,6 +30,8 @@ type Cliente = {
   residencia: string | null;
   notes: string | null;
   langue?: string | null;
+  etiquettes?: string[];
+  source?: string | null;
 };
 
 export function ClienteForm({
@@ -43,7 +47,7 @@ export function ClienteForm({
   cliente?: Cliente;
   // Nouvelle fiche créée depuis une demande (/admin/demandes) : champs préremplis, puis retour
   // sur la demande après l'enregistrement plutôt que sur la liste des clients.
-  prefill?: { nom?: string; telephone?: string; email?: string; langue?: string };
+  prefill?: { nom?: string; telephone?: string; email?: string; langue?: string; source?: string };
   retour?: string;
   // Fiche créée depuis une demande : la demande est liée à la fiche créée (client_id).
   demandeId?: string;
@@ -80,6 +84,34 @@ export function ClienteForm({
   const [residencia, setResidencia] = useState(cliente?.residencia ?? "");
   const [notes, setNotes] = useState(cliente?.notes ?? "");
   const [langue, setLangue] = useState(cliente?.langue ?? (estLangue(prefill?.langue) ? prefill.langue : ""));
+  const [etiquettes, setEtiquettes] = useState<string[]>((cliente?.etiquettes ?? []).filter(estEtiquette));
+  const [source, setSource] = useState(cliente?.source ?? (estSourceClient(prefill?.source) ? prefill.source : ""));
+
+  // Doublon probable (migration 0047) : même téléphone normalisé ou même courriel qu'une autre
+  // fiche, avec la logique unique de correspondance.ts. Les fiches sont lues une fois.
+  const [fiches, setFiches] = useState<FicheClient[] | null>(null);
+  useEffect(() => {
+    let actif = true;
+    createClient()
+      .from("clients")
+      .select("id, nom, telephone, email, langue")
+      .then(({ data }) => {
+        if (actif) setFiches(data ?? []);
+      });
+    return () => {
+      actif = false;
+    };
+  }, []);
+  const doublons = useMemo(() => {
+    if (!fiches) return [];
+    // Numéro saisi : normalisé avec le pays choisi. Numéro non modifié : celui de la fiche.
+    const tel = telephone.trim() ? normalizePhone(telephone, paysTel) : null;
+    const telephoneCompare = telTouched || !editing ? (tel?.ok ? tel.e164 : null) : (cliente?.telephone ?? null);
+    return trouverCandidats(
+      { telephone: telephoneCompare, email: email || null },
+      fiches.filter((f) => f.id !== cliente?.id),
+    );
+  }, [fiches, telephone, paysTel, email, telTouched, editing, cliente?.id, cliente?.telephone]);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -123,6 +155,8 @@ export function ClienteForm({
       residencia: residencia || null,
       notes: notes || null,
       langue: estLangue(langue) ? langue : null,
+      etiquettes,
+      source: estSourceClient(source) ? source : null,
     };
 
     const { data: enregistre, error } = editing
@@ -168,6 +202,27 @@ export function ClienteForm({
       {secondaryActions}
 
       {error && <p className="text-sm text-red-600">{error}</p>}
+
+      {doublons.length > 0 && (
+        <div role="status" className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p className="font-semibold">{t("doublon_titre")}</p>
+          <ul className="mt-1 flex flex-col gap-0.5">
+            {doublons.map((d) => (
+              <li key={d.id}>
+                <Link href={`/admin/clients/${d.id}`} target="_blank" className="font-medium underline underline-offset-2">
+                  {d.nom}
+                </Link>{" "}
+                <span className="text-amber-800">
+                  ({[d.parTelephone && t("doublon_meme_telephone"), d.parCourriel && t("doublon_meme_courriel")]
+                    .filter(Boolean)
+                    .join(", ")})
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-amber-800">{editing ? t("doublon_aide_fusion") : t("doublon_aide_creation")}</p>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.55fr_1fr]">
         <div className="flex flex-col gap-5">
@@ -235,6 +290,46 @@ export function ClienteForm({
                 ))}
               </select>
             </label>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block text-sm">
+                <span className={labelClass}>{t("field_source")}</span>
+                <select value={source} onChange={(e) => setSource(e.target.value)} className={inputClass}>
+                  <option value="">{tCommon("dash")}</option>
+                  {SOURCES_CLIENT.map((x) => (
+                    <option key={x} value={x}>
+                      {t(`source_${x}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <fieldset className="text-sm">
+                <legend className={labelClass}>{t("field_etiquettes")}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {ETIQUETTES.map((x) => {
+                    const coche = etiquettes.includes(x);
+                    return (
+                      <label
+                        key={x}
+                        className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          coche ? "border-ink bg-ink text-white" : "border-black/20 bg-white text-ink hover:bg-black/5"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          className="sr-only"
+                          checked={coche}
+                          onChange={() =>
+                            setEtiquettes((v) => (coche ? v.filter((e) => e !== x) : ETIQUETTES.filter((e) => e === x || v.includes(e))))
+                          }
+                        />
+                        {t(`etiquette_${x}`)}
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </div>
           </Card>
 
           <Card title={t("section_documentos")}>

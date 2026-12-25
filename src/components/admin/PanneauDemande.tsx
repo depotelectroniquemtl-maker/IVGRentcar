@@ -216,6 +216,7 @@ export function PanneauDemande({
     ...(d.whatsapp ? { telephone: d.whatsapp } : {}),
     ...(d.email ? { email: d.email } : {}),
     ...(d.langue ? { langue: d.langue } : {}),
+    source: d.source,
     demande: d.id,
   }).toString()}`;
 

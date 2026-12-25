@@ -39,7 +39,7 @@ const CONFIG: Record<
 > = {
   automovil: { deuxRoues: false, zoneUsage: false, cautionNonApplicable: false },
   quad: { deuxRoues: true, zoneUsage: true, cautionNonApplicable: false },
-  pasola: { deuxRoues: true, zoneUsage: false, cautionNonApplicable: true },
+  pasola: { deuxRoues: true, zoneUsage: false, cautionNonApplicable: false },
 };
 
 export type ContratPrintableData = {
@@ -314,7 +314,7 @@ export function ContratPrintable({ data, t }: { data: ContratPrintableData; t: C
           <div className="mt-[4pt] border border-black px-[6pt] py-[3pt]">
             <p className="text-[7pt] font-bold">{L.garantias}</p>
             {/* Caution : jamais pré-remplie avec reservations.caution_usd (souvent l'avance) ;
-                jamais additionnée au solde. Pasola : sans caution. */}
+                jamais additionnée au solde. Pasola : caution de 200 US$ (client, 25 déc. 2026), écrite à la main comme pour les autres modèles. */}
             <LigneMontant
               label={L.deposito_garantia}
               value={config.cautionNonApplicable ? L.no_aplica : null}

@@ -97,6 +97,37 @@ export function PlaceJsonLd({
   return <JsonLd data={data} />;
 }
 
+// BlogPosting (articles du blogue Las Terrenas), publié par l'entreprise (LocalBusiness par @id).
+export function BlogPostingJsonLd({
+  locale,
+  path,
+  headline,
+  description,
+  image,
+  datePublished,
+}: {
+  locale: string;
+  path: string;
+  headline: string;
+  description: string;
+  image: string;
+  datePublished: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline,
+    description,
+    image: `${SITE_URL}${image}`,
+    datePublished,
+    inLanguage: locale,
+    mainEntityOfPage: absoluteUrl(locale, path),
+    author: { "@id": BUSINESS_ID },
+    publisher: { "@id": BUSINESS_ID },
+  };
+  return <JsonLd data={data} />;
+}
+
 function JsonLd({ data }: { data: object }) {
   return (
     <script

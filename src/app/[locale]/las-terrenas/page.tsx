@@ -7,6 +7,7 @@ import { LasTerrenasBanner } from "@/components/site/LasTerrenasBanner";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { PLACE_SLUGS, placePath } from "@/lib/places";
+import { blogPath, blogUi, getBlogPosts } from "@/lib/blog";
 
 export async function generateMetadata({
   params,
@@ -36,6 +37,9 @@ export default async function LasTerrenasPage({
     getTranslations("placePages"),
   ]);
 
+  const blogText = blogUi(locale);
+  const posts = getBlogPosts(locale);
+
   return (
     <>
       <LasTerrenasBanner headingLevel="h1" />
@@ -61,6 +65,28 @@ export default async function LasTerrenasPage({
               </li>
             ))}
           </ul>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            {blogText.lasTerrenasTitle}
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={blogPath(post.slug)}
+                  className="flex h-full items-center gap-3 rounded-lg bg-white p-4 shadow-sm hover:text-brand"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden />
+                  <span className="font-medium text-ink">{post.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/blog" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
+            {blogText.back} →
+          </Link>
         </div>
 
         <div>

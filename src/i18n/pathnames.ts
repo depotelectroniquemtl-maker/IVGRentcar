@@ -20,6 +20,24 @@ export const PATHNAMES = {
     en: "/las-terrenas/samana-peninsula",
     fr: "/las-terrenas/peninsule-de-samana",
   },
+  // Blogue Las Terrenas (déc. 2026) : chaque article a son adresse dans chaque langue ; la clé
+  // interne est le slug français (dossier blog/[slug]), voir src/lib/blog.ts.
+  "/blog": "/blog",
+  "/blog/vivre-a-las-terrenas": {
+    es: "/blog/vivir-en-las-terrenas",
+    en: "/blog/living-in-las-terrenas",
+    fr: "/blog/vivre-a-las-terrenas",
+  },
+  "/blog/plages-excursions-las-terrenas": {
+    es: "/blog/playas-excursiones-las-terrenas",
+    en: "/blog/beaches-excursions-las-terrenas",
+    fr: "/blog/plages-excursions-las-terrenas",
+  },
+  "/blog/restaurants-vie-nocturne-las-terrenas": {
+    es: "/blog/restaurantes-vida-nocturna-las-terrenas",
+    en: "/blog/restaurants-nightlife-las-terrenas",
+    fr: "/blog/restaurants-vie-nocturne-las-terrenas",
+  },
   "/aeroport-el-catey-las-terrenas": {
     es: "/aeropuerto-el-catey-las-terrenas",
     en: "/aeroport-el-catey-las-terrenas",

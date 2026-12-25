@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -7,6 +8,7 @@ import { LasTerrenasBanner } from "@/components/site/LasTerrenasBanner";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { PLACE_SLUGS, placePath } from "@/lib/places";
+import { blogPath, blogUi, getBlogPosts } from "@/lib/blog";
 
 export async function generateMetadata({
   params,
@@ -36,6 +38,9 @@ export default async function LasTerrenasPage({
     getTranslations("placePages"),
   ]);
 
+  const blogText = blogUi(locale);
+  const posts = getBlogPosts(locale);
+
   return (
     <>
       <LasTerrenasBanner headingLevel="h1" />
@@ -57,6 +62,32 @@ export default async function LasTerrenasPage({
                   <span className="ml-auto text-brand" aria-hidden>
                     →
                   </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+            {blogText.lasTerrenasTitle}
+          </h2>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  href={blogPath(post.slug)}
+                  className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm hover:shadow-md"
+                >
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <span className="p-4 font-semibold text-ink group-hover:text-brand">{post.title}</span>
                 </Link>
               </li>
             ))}

@@ -4,6 +4,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { getCatalogue } from "@/lib/data/catalogue";
 import { FLEET_HUBS, FLEET_PAGE_SLUGS, categoryForSlug } from "@/lib/fleet-pages";
 import { PLACE_SLUGS, placePath } from "@/lib/places";
+import { BLOG_SLUGS, blogPath } from "@/lib/blog-config";
 
 // Segment SANS préfixe de langue — chaque page publique du site, préfixée ensuite par
 // chacune des 3 locales (y compris "es", la langue par défaut, qui garde son préfixe
@@ -19,6 +20,7 @@ const STATIC_PATHS = [
   "/location-voiture-automatique-las-terrenas",
   "/location-voiture-au-mois-las-terrenas",
   "/guide-quad-las-terrenas",
+  ...BLOG_SLUGS.map(blogPath),
   "/faq",
   "/contact",
   "/reservar",

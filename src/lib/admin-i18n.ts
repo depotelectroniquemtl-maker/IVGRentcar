@@ -44,3 +44,9 @@ export async function getAdminTranslator<NestedKey extends string = never>(
 export function getContratTranslator() {
   return createTranslator({ locale: "es", messages: esMessages, namespace: "admin.contratoImprimible" });
 }
+
+// Reçu de paiement : imprimé dans la langue du client (fr, es ou en), choisie sur la page,
+// indépendamment de la langue du panneau.
+export function getRecuTranslator(langue: AdminLocale) {
+  return createTranslator({ locale: langue, messages: MESSAGES[langue], namespace: "admin.recu" });
+}

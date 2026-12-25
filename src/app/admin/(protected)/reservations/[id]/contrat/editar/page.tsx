@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator } from "@/lib/admin-i18n";
 import { getCurrentProfile } from "@/lib/supabase/queries/profile";
@@ -26,7 +26,7 @@ export default async function EditarContratoPage({
     supabase
       .from("contrats_location")
       .select(
-        "id, heure_remise, couleur_vehicule, deducible_usd, abono_usd, solde_usd, niveau_essence, accessoires, moyen_paiement, devise_recue, garant_id, garant_nom, garant_adresse, garant_cedula, garant_telephone, notes",
+        "id, heure_remise, couleur_vehicule, deducible_usd, abono_usd, solde_usd, niveau_essence, accessoires, moyen_paiement, devise_recue, garant_id, garant_nom, garant_adresse, garant_cedula, garant_telephone, notes, signe_a",
       )
       .eq("reservation_id", id)
       .maybeSingle(),
@@ -34,6 +34,8 @@ export default async function EditarContratoPage({
   ]);
 
   if (!reservation) notFound();
+  // Contrat signé : figé (migration 0046), il ne se modifie plus.
+  if (contrat?.signe_a) redirect(`/admin/reservations/${id}/contrat`);
 
   const vehiculeLabel = `${reservation.vehicules?.categories_vehicules?.nom ?? tCommon("dash")} (${reservation.vehicules?.plaque ?? tCommon("dash")})`;
 

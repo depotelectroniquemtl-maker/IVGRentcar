@@ -5,6 +5,7 @@ import { getAdminTranslator } from "@/lib/admin-i18n";
 import { ReservationForm } from "@/components/admin/ReservationForm";
 import { AnnulerReservationButton } from "@/components/admin/AnnulerReservationButton";
 import { MarcarDevueltoButton } from "@/components/admin/MarcarDevueltoButton";
+import { PaiementsReservation } from "@/components/admin/PaiementsReservation";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
 
 export default async function EditarReservaPage({
@@ -21,7 +22,7 @@ export default async function EditarReservaPage({
   const { data: reservation } = await supabase
     .from("reservations")
     .select(
-      "id, numero, client_id, vehicule_id, date_debut, date_fin, date_retour_reelle, heure_debut, heure_fin, lieu_prise_en_charge, statut, prix_total_usd, caution_usd, assurance, notes, clients(nom)",
+      "id, numero, client_id, vehicule_id, date_debut, date_fin, date_retour_reelle, heure_debut, heure_fin, lieu_prise_en_charge, statut, prix_total_usd, caution_usd, assurance, notes, clients(nom, langue)",
     )
     .eq("id", id)
     .single();
@@ -105,18 +106,26 @@ export default async function EditarReservaPage({
   );
 
   return (
-    <ReservationForm
-      title={t("edit_title", { numero: reservation.numero, cliente: reservation.clients?.nom ?? tCommon("dash") })}
-      secondaryActions={secondaryActions}
-      clients={clients ?? []}
-      vehicules={Array.from(vehiculesById.values())}
-      reservation={{
-        ...reservation,
-        masquer_prix_jour: optionContrat?.masquer_prix_jour ?? false,
-        motif_annulation: annulation?.motif_annulation ?? null,
-        annulee_le: annulation?.annulee_le ?? null,
-        statut: reservation.statut as "en_attente" | "confirmee" | "annulee",
-      }}
-    />
+    <div className="flex flex-col gap-5">
+      <ReservationForm
+        title={t("edit_title", { numero: reservation.numero, cliente: reservation.clients?.nom ?? tCommon("dash") })}
+        secondaryActions={secondaryActions}
+        clients={clients ?? []}
+        vehicules={Array.from(vehiculesById.values())}
+        reservation={{
+          ...reservation,
+          masquer_prix_jour: optionContrat?.masquer_prix_jour ?? false,
+          motif_annulation: annulation?.motif_annulation ?? null,
+          annulee_le: annulation?.annulee_le ?? null,
+          statut: reservation.statut as "en_attente" | "confirmee" | "annulee",
+        }}
+      />
+      {/* Registre des paiements (hors du formulaire : il a son propre enregistrement). */}
+      <PaiementsReservation
+        reservationId={reservation.id}
+        prixTotal={reservation.prix_total_usd}
+        langueClient={reservation.clients?.langue ?? null}
+      />
+    </div>
   );
 }

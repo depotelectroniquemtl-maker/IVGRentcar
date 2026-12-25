@@ -279,11 +279,14 @@
         "seo_description": "Playa Bonita is the long beach just west of Las Terrenas: golden sand, palm trees and surfable waves. Practical tips, plus car and ATV rental in Las Terrenas.",
         "h1": "Playa Bonita, the surfers' beach in Las Terrenas",
         "intro": "Playa Bonita stretches just west of central Las Terrenas, on the north coast of the Samaná Peninsula. It is a long, palm-lined beach of golden sand, and quieter than the town beach.",
-        "photo_alt": "Playa Bonita in Las Terrenas: golden sand beach lined with palm trees",
+        "photo_alt": "Playa Bonita in Las Terrenas: rocks, sand and palm trees from above",
         "sections": [
-          { "h": "Surf or just relax", "p": ["Playa Bonita is one of the best-known surf spots in Las Terrenas. There are often waves here, suiting beginners or experienced surfers depending on the day. If you don't surf, enjoy the sand, the shade of the palms and the beachfront hotel restaurants."] },
-          { "h": "Swim safely", "p": ["Waves and currents can be strong. Ask locally before going in, stay close to shore when the sea is rough, and don't leave your things unattended."] },
-          { "h": "Getting there", "p": ["Playa Bonita is a few minutes from central Las Terrenas. With a car or an ATV, you leave when you like: early for an almost empty beach, or late afternoon for the sunset. Keep heading west and you reach Playa Cosón, another long sandy beach."] }
+          { "h": "Surf or just relax",
+            "photo": { "src": "/places/playa-bonita-vagues.webp", "width": 1600, "height": 900, "alt": "Waves and palm trees at Playa Bonita" }, "p": ["Playa Bonita is one of the best-known surf spots in Las Terrenas. There are often waves here, suiting beginners or experienced surfers depending on the day. If you don't surf, enjoy the sand, the shade of the palms and the beachfront hotel restaurants."] },
+          { "h": "Swim safely",
+            "photo": { "src": "/places/playa-bonita-baignade.webp", "width": 1600, "height": 900, "alt": "Swimmers and boats along Playa Bonita" }, "p": ["Waves and currents can be strong. Ask locally before going in, stay close to shore when the sea is rough, and don't leave your things unattended."] },
+          { "h": "Getting there",
+            "photo": { "src": "/places/playa-bonita-vue-aerienne.webp", "width": 1600, "height": 900, "alt": "Aerial view of the coast at Playa Bonita" }, "p": ["Playa Bonita is a few minutes from central Las Terrenas. With a car or an ATV, you leave when you like: early for an almost empty beach, or late afternoon for the sunset. Keep heading west and you reach Playa Cosón, another long sandy beach."] }
         ]
       },
       "pueblo-de-los-pescadores": {
@@ -292,11 +295,13 @@
         "seo_description": "Pueblo de los Pescadores is the old fishing village of Las Terrenas, now a waterfront spot for restaurants and bars. Its history, a seaside walk and tips.",
         "h1": "Pueblo de los Pescadores, the fishing village of Las Terrenas",
         "intro": "Pueblo de los Pescadores, the “fishermen's village”, is the historic quarter of Las Terrenas. It sits on the waterfront at the eastern end of Playa Las Ballenas, a short walk from the town centre.",
-        "photo_alt": "Pueblo de los Pescadores in Las Terrenas, restaurants by the beach",
+        "photo_alt": "Fishing boats in the bay, with Pueblo de los Pescadores in the background",
         "sections": [
-          { "h": "A little history", "p": ["Fishing families lived here and launched their boats from the beach. Over time, the houses gave way to restaurants and bars. The village burned in 2012 and again in 2021. It was rebuilt on its original site, and the new plaza opened on 20 February 2025."] },
+          { "h": "A little history",
+            "photo": { "src": "/blog/pueblo-de-los-pescadores-promenade.webp", "width": 1600, "height": 893, "alt": "The new plaza of Pueblo de los Pescadores by the sea" }, "p": ["Fishing families lived here and launched their boats from the beach. Over time, the houses gave way to restaurants and bars. The village burned in 2012 and again in 2021. It was rebuilt on its original site, and the new plaza opened on 20 February 2025."] },
           { "h": "What to do there", "p": ["Come for a coffee facing the sea, lunch almost on the sand, or dinner followed by a drink. The restaurants sit close together, so you can choose on the spot."] },
-          { "h": "A walk along the sea", "p": ["From the Pueblo, follow the waterfront east to Playa Las Terrenas, the town beach. Fishing boats are pulled up on the sand, and a fish market is held near the municipal cemetery."] },
+          { "h": "A walk along the sea",
+            "photo": { "src": "/places/restaurants-plage-las-terrenas.webp", "width": 1600, "height": 812, "alt": "Beach restaurants and fishing boats in Las Terrenas" }, "p": ["From the Pueblo, follow the waterfront east to Playa Las Terrenas, the town beach. Fishing boats are pulled up on the sand, and a fish market is held near the municipal cemetery."] },
           { "h": "Getting there", "p": ["The Pueblo is in the heart of Las Terrenas, a good stop after a morning at Playa Bonita or Las Ballenas."] }
         ]
       },

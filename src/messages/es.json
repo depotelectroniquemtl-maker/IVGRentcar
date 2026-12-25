@@ -279,11 +279,14 @@
         "seo_description": "Playa Bonita es la gran playa al oeste de Las Terrenas: arena dorada, cocoteros y olas para surfear. Consejos prácticos y alquiler de carros y cuatrimotos.",
         "h1": "Playa Bonita, la playa de los surfistas en Las Terrenas",
         "intro": "Playa Bonita se extiende justo al oeste del centro de Las Terrenas, en la costa norte de la península de Samaná. Es una playa larga de arena dorada bordeada de cocoteros, más tranquila que la playa del pueblo.",
-        "photo_alt": "Playa Bonita en Las Terrenas: playa de arena dorada bordeada de cocoteros",
+        "photo_alt": "Playa Bonita en Las Terrenas: rocas, arena y cocoteros vistos desde el aire",
         "sections": [
-          { "h": "Surf o descanso", "p": ["Playa Bonita es uno de los spots de surf más conocidos de Las Terrenas. Suele haber olas, para principiantes o surfistas con experiencia según el día. Si no surfeas, disfruta de la arena, la sombra de las palmas y los restaurantes de los hoteles frente al mar."] },
-          { "h": "Bañarse con seguridad", "p": ["Las olas y las corrientes pueden ser fuertes. Pregunta en el lugar antes de entrar al agua, quédate cerca de la orilla cuando el mar esté agitado y no dejes tus cosas solas."] },
-          { "h": "Cómo llegar", "p": ["Playa Bonita está a pocos minutos del centro de Las Terrenas. Con un carro o una cuatrimoto sales cuando quieras: temprano para una playa casi vacía o al final de la tarde para el atardecer. Siguiendo hacia el oeste llegas a Playa Cosón, otra gran playa de arena."] }
+          { "h": "Surf o descanso",
+            "photo": { "src": "/places/playa-bonita-vagues.webp", "width": 1600, "height": 900, "alt": "Olas y cocoteros en Playa Bonita" }, "p": ["Playa Bonita es uno de los spots de surf más conocidos de Las Terrenas. Suele haber olas, para principiantes o surfistas con experiencia según el día. Si no surfeas, disfruta de la arena, la sombra de las palmas y los restaurantes de los hoteles frente al mar."] },
+          { "h": "Bañarse con seguridad",
+            "photo": { "src": "/places/playa-bonita-baignade.webp", "width": 1600, "height": 900, "alt": "Bañistas y barcos en la orilla de Playa Bonita" }, "p": ["Las olas y las corrientes pueden ser fuertes. Pregunta en el lugar antes de entrar al agua, quédate cerca de la orilla cuando el mar esté agitado y no dejes tus cosas solas."] },
+          { "h": "Cómo llegar",
+            "photo": { "src": "/places/playa-bonita-vue-aerienne.webp", "width": 1600, "height": 900, "alt": "Vista aérea de la costa en Playa Bonita" }, "p": ["Playa Bonita está a pocos minutos del centro de Las Terrenas. Con un carro o una cuatrimoto sales cuando quieras: temprano para una playa casi vacía o al final de la tarde para el atardecer. Siguiendo hacia el oeste llegas a Playa Cosón, otra gran playa de arena."] }
         ]
       },
       "pueblo-de-los-pescadores": {
@@ -292,11 +295,13 @@
         "seo_description": "El Pueblo de los Pescadores es la antigua aldea de pescadores de Las Terrenas, hoy un lugar de restaurantes y bares frente al mar. Historia, paseo y consejos.",
         "h1": "Pueblo de los Pescadores, el barrio de pescadores de Las Terrenas",
         "intro": "El Pueblo de los Pescadores es el barrio histórico de Las Terrenas. Está frente al mar, en el extremo este de Playa Las Ballenas, a pocos pasos del centro.",
-        "photo_alt": "El Pueblo de los Pescadores en Las Terrenas, restaurantes junto a la playa",
+        "photo_alt": "Botes de pescadores en la bahía, con el Pueblo de los Pescadores al fondo",
         "sections": [
-          { "h": "Un poco de historia", "p": ["Aquí vivían las familias de pescadores, que sacaban sus botes desde la playa. Con el tiempo, las casas dieron paso a restaurantes y bares. El lugar se quemó en 2012 y de nuevo en 2021. Se reconstruyó en su ubicación original y la nueva plaza se inauguró el 20 de febrero de 2025."] },
+          { "h": "Un poco de historia",
+            "photo": { "src": "/blog/pueblo-de-los-pescadores-promenade.webp", "width": 1600, "height": 893, "alt": "La nueva plaza del Pueblo de los Pescadores frente al mar" }, "p": ["Aquí vivían las familias de pescadores, que sacaban sus botes desde la playa. Con el tiempo, las casas dieron paso a restaurantes y bares. El lugar se quemó en 2012 y de nuevo en 2021. Se reconstruyó en su ubicación original y la nueva plaza se inauguró el 20 de febrero de 2025."] },
           { "h": "Qué hacer", "p": ["Ven por un café frente al mar, un almuerzo casi en la arena o una cena seguida de un trago. Los restaurantes están uno al lado del otro: eliges allí mismo."] },
-          { "h": "Un paseo junto al mar", "p": ["Desde el Pueblo, sigue la orilla hacia el este hasta la playa de Las Terrenas, la playa del pueblo. Los botes de los pescadores descansan en la arena y hay un mercado de pescado cerca del cementerio municipal."] },
+          { "h": "Un paseo junto al mar",
+            "photo": { "src": "/places/restaurants-plage-las-terrenas.webp", "width": 1600, "height": 812, "alt": "Restaurantes de playa y botes de pescadores en Las Terrenas" }, "p": ["Desde el Pueblo, sigue la orilla hacia el este hasta la playa de Las Terrenas, la playa del pueblo. Los botes de los pescadores descansan en la arena y hay un mercado de pescado cerca del cementerio municipal."] },
           { "h": "Cómo llegar", "p": ["El Pueblo está en el corazón de Las Terrenas: una buena parada después de una mañana en Playa Bonita o Las Ballenas."] }
         ]
       },

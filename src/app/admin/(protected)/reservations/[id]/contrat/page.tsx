@@ -9,6 +9,7 @@ import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
 import { joursLocation } from "@/lib/calendrier-dates";
 import { prixJourDepuisTotal } from "@/lib/prix-reservation";
+import { lireContenuFige } from "@/lib/contrat-fige";
 
 // Titre de document dédié pour cette page : sert de fallback si l'utilisateur imprime
 // avec les en-têtes/pieds de page du navigateur activés, et surtout Chrome s'en sert
@@ -56,7 +57,7 @@ export default async function ContratImprimablePage({
 
   if (!reservation || !reservation.clients || !reservation.vehicules) notFound();
 
-  const { data: contrat } = await supabase
+  const { data: contratActuel } = await supabase
     .from("contrats_location")
     .select(
       "heure_remise, couleur_vehicule, deducible_usd, abono_usd, solde_usd, niveau_essence, accessoires, garant_nom, garant_adresse, garant_cedula, garant_telephone, signature_client, signe_a",
@@ -64,7 +65,17 @@ export default async function ContratImprimablePage({
     .eq("reservation_id", id)
     .maybeSingle();
 
-  const documentTitle = `Contrato IVJ #${reservation.numero} - ${reservation.clients.nom}`;
+  // Contrat signé : la copie figée à la signature (migration 0046) remplace les données
+  // actuelles de la réservation, du client, du véhicule et du contrat. Lue à part : si la
+  // colonne n'existe pas encore, la requête échoue seule et la page affiche les données actuelles.
+  const { data: ligneFigee } = contratActuel?.signe_a
+    ? await supabase.from("contrats_location").select("contenu_fige").eq("reservation_id", id).maybeSingle()
+    : { data: null };
+  const fige = lireContenuFige(ligneFigee?.contenu_fige);
+  const source = fige ? fige.reservation : reservation;
+  const contrat = contratActuel && fige ? { ...contratActuel, ...fige.contrat } : contratActuel;
+
+  const documentTitle = `Contrato IVJ #${source.numero} - ${source.clients.nom}`;
   const fechaFirma = contrat?.signe_a
     ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(contrat.signe_a))
     : null;
@@ -76,48 +87,50 @@ export default async function ContratImprimablePage({
     .select("masquer_prix_jour")
     .eq("id", id)
     .maybeSingle();
-  const masquerPrixJour = optionContrat?.masquer_prix_jour === true;
+  const masquerPrixJour = fige
+    ? fige.reservation.masquer_prix_jour === true
+    : optionContrat?.masquer_prix_jour === true;
 
   // Mêmes fonctions que le formulaire de réservation : jours loués et prix par jour = total ÷ jours.
-  const dias = joursLocation(reservation.date_debut, reservation.date_fin);
+  const dias = joursLocation(source.date_debut, source.date_fin);
   const precioPorDia =
-    reservation.prix_total_usd != null ? prixJourDepuisTotal(reservation.prix_total_usd, dias) : null;
+    source.prix_total_usd != null ? prixJourDepuisTotal(source.prix_total_usd, dias) : null;
 
   // Modèle imprimé selon le type de la catégorie du véhicule (voiture / quad / scooter) ;
   // repli sur le modèle automobile si le type manque.
-  const modele = modeleContratDeType(reservation.vehicules.categories_vehicules?.type);
+  const modele = modeleContratDeType(source.vehicules.categories_vehicules?.type);
 
   const donnees = {
     modele,
-    numero: String(reservation.numero),
+    numero: String(source.numero),
     signatureClient: contrat?.signature_client ?? null,
     cliente: {
-      nom: reservation.clients.nom,
-      adresse: reservation.clients.adresse,
-      telephone: reservation.clients.telephone,
-      nationalite: reservation.clients.nationalite,
-      cedula: reservation.clients.cedula,
-      residencia: reservation.clients.residencia,
-      passeport: reservation.clients.passeport,
-      passeportExpiration: reservation.clients.passeport_expiration,
-      numeroPermis: reservation.clients.numero_permis,
-      permisExpiration: reservation.clients.permis_expiration,
+      nom: source.clients.nom,
+      adresse: source.clients.adresse,
+      telephone: source.clients.telephone,
+      nationalite: source.clients.nationalite,
+      cedula: source.clients.cedula,
+      residencia: source.clients.residencia,
+      passeport: source.clients.passeport,
+      passeportExpiration: source.clients.passeport_expiration,
+      numeroPermis: source.clients.numero_permis,
+      permisExpiration: source.clients.permis_expiration,
     },
     vehicule: {
-      categorieNom: reservation.vehicules.categories_vehicules?.nom ?? "",
-      plaque: reservation.vehicules.plaque,
-      couleur: reservation.vehicules.couleur,
+      categorieNom: source.vehicules.categories_vehicules?.nom ?? "",
+      plaque: source.vehicules.plaque,
+      couleur: source.vehicules.couleur,
     },
     reservation: {
-      dateDebut: reservation.date_debut,
-      heureDebut: reservation.heure_debut,
-      dateFin: reservation.date_fin,
-      heureFin: reservation.heure_fin,
+      dateDebut: source.date_debut,
+      heureDebut: source.heure_debut,
+      dateFin: source.date_fin,
+      heureFin: source.heure_fin,
       diasRentado: dias,
       precioPorDia,
       masquerPrixJour,
-      precioTotal: reservation.prix_total_usd,
-      assurance: reservation.assurance,
+      precioTotal: source.prix_total_usd,
+      assurance: source.assurance,
     },
     contrat: contrat
       ? {
@@ -147,6 +160,7 @@ export default async function ContratImprimablePage({
               {t("firma_signed_badge", { fecha: fechaFirma })}
             </span>
           )}
+          {fechaFirma && <span className="text-xs text-ink-soft">{t("fige_note")}</span>}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -154,12 +168,17 @@ export default async function ContratImprimablePage({
             {t("back_to_reservation")}
           </Link>
           <div className="flex gap-3">
-            <Link href={`/admin/reservations/${id}/contrat/editar`} className={secondaryLinkClass}>
-              {t("edit_link")}
-            </Link>
-            <Link href={`/admin/reservations/${id}/contrat/firmar`} className={secondaryLinkClass}>
-              {t("action_firmar")}
-            </Link>
+            {/* Contrat signé : figé, plus de modification ni de nouvelle signature. */}
+            {!contrat?.signe_a && (
+              <>
+                <Link href={`/admin/reservations/${id}/contrat/editar`} className={secondaryLinkClass}>
+                  {t("edit_link")}
+                </Link>
+                <Link href={`/admin/reservations/${id}/contrat/firmar`} className={secondaryLinkClass}>
+                  {t("action_firmar")}
+                </Link>
+              </>
+            )}
             <PrintButton>{t("print_button")}</PrintButton>
           </div>
         </div>

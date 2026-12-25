@@ -131,6 +131,7 @@ export type Database = {
         Row: {
           abono_usd: number | null
           accessoires: Json
+          contenu_fige: Json | null
           couleur_vehicule: string | null
           created_at: string
           created_by: string | null
@@ -155,6 +156,7 @@ export type Database = {
         Insert: {
           abono_usd?: number | null
           accessoires?: Json
+          contenu_fige?: Json | null
           couleur_vehicule?: string | null
           created_at?: string
           created_by?: string | null
@@ -179,6 +181,7 @@ export type Database = {
         Update: {
           abono_usd?: number | null
           accessoires?: Json
+          contenu_fige?: Json | null
           couleur_vehicule?: string | null
           created_at?: string
           created_by?: string | null
@@ -564,6 +567,76 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      paiements: {
+        Row: {
+          annule_le: string | null
+          annule_motif: string | null
+          annule_par: string | null
+          created_at: string
+          date_paiement: string
+          devise: string
+          id: string
+          montant: number
+          montant_usd: number
+          moyen: string
+          note: string | null
+          numero: number
+          recu_par: string | null
+          recu_par_nom: string | null
+          reservation_id: string
+          type: string
+        }
+        Insert: {
+          annule_le?: string | null
+          annule_motif?: string | null
+          annule_par?: string | null
+          created_at?: string
+          date_paiement?: string
+          devise?: string
+          id?: string
+          montant: number
+          montant_usd: number
+          moyen: string
+          note?: string | null
+          recu_par?: string | null
+          recu_par_nom?: string | null
+          reservation_id: string
+          type: string
+        }
+        Update: {
+          annule_le?: string | null
+          annule_motif?: string | null
+          annule_par?: string | null
+          created_at?: string
+          date_paiement?: string
+          devise?: string
+          id?: string
+          montant?: number
+          montant_usd?: number
+          moyen?: string
+          note?: string | null
+          recu_par?: string | null
+          recu_par_nom?: string | null
+          reservation_id?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paiements_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "paiements_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations_avec_phase"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

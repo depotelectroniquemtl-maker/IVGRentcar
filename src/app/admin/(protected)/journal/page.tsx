@@ -22,6 +22,7 @@ const TABLES = [
   "contrats_location",
   "garants",
   "demandes_reservation",
+  "paiements",
 ] as const;
 
 const OPERATIONS = ["INSERT", "UPDATE", "DELETE"] as const;
@@ -113,6 +114,7 @@ export default async function JournalPage({
     contrats_location: t("table_contrats_location"),
     garants: t("table_garants"),
     demandes_reservation: t("table_demandes_reservation"),
+    paiements: t("table_paiements"),
   };
   const OPERATION_LABELS: Record<string, string> = {
     INSERT: t("operation_insert"),

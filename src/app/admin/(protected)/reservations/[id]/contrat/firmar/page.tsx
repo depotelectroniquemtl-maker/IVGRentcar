@@ -31,11 +31,13 @@ export default async function FirmarContratPage({
   // finalisation plutôt que de laisser l'utilisateur signer dans le vide.
   const { data: contrat } = await supabase
     .from("contrats_location")
-    .select("id")
+    .select("id, signe_a")
     .eq("reservation_id", id)
     .maybeSingle();
 
   if (!contrat) redirect(`/admin/reservations/${id}/contrat/editar`);
+  // Déjà signé : le contrat est figé (migration 0046), pas de nouvelle signature.
+  if (contrat.signe_a) redirect(`/admin/reservations/${id}/contrat`);
 
   return (
     <div className="flex max-w-2xl flex-col gap-5">

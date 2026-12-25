@@ -1,7 +1,4 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink, ExternalButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -9,45 +6,12 @@ import { Link } from "@/i18n/navigation";
 import { Breadcrumb } from "@/components/site/Breadcrumb";
 import { BlogContent } from "@/components/site/BlogContent";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/site/FleetPageJsonLd";
-import { SITE_URL, whatsappContactUrl } from "@/lib/constants";
-import { BLOG_SLUGS, blogPath, blogUi, getBlogPost, isBlogSlug } from "@/lib/blog";
-import { routing, type AppLocale } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/seo";
+import { whatsappContactUrl } from "@/lib/constants";
+import { BLOG_SLUGS, blogPath, blogUi, getBlogPost, type BlogSlug } from "@/lib/blog";
 
-// Articles du blogue Las Terrenas (déc. 2026). Seuls les articles connus existent ; tout autre
-// chemin répond 404. Textes validés par le client (content/blog), photos de son drone.
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => BLOG_SLUGS.map((slug) => ({ locale, slug })));
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}): Promise<Metadata> {
-  const { locale, slug } = await params;
-  if (!isBlogSlug(slug)) return {};
-  const post = getBlogPost(locale, slug);
-  return pageMetadata({
-    locale: locale as AppLocale,
-    path: blogPath(slug),
-    title: post.seoTitle,
-    description: post.description,
-    image: { url: `${SITE_URL}${post.image}`, width: 1600, height: 900 },
-  });
-}
-
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}) {
-  const { locale, slug } = await params;
-  setRequestLocale(locale);
-  if (!isBlogSlug(slug)) notFound();
-
+// Article de la section Las Terrenas (déc. 2026), affiché par las-terrenas/[lieu]/page.tsx.
+// Textes dans content/blog, photos du drone du client dans public/blog.
+export function BlogArticle({ locale, slug }: { locale: string; slug: BlogSlug }) {
   const ui = blogUi(locale);
   const post = getBlogPost(locale, slug);
   const path = blogPath(slug);
@@ -59,7 +23,7 @@ export default async function BlogPostPage({
         locale={locale}
         crumbs={[
           { name: ui.home, path: "" },
-          { name: ui.nav, path: "/blog" },
+          { name: "Las Terrenas", path: "/las-terrenas" },
           { name: post.title, path },
         ]}
       />
@@ -72,7 +36,7 @@ export default async function BlogPostPage({
         datePublished={post.date}
       />
 
-      <Breadcrumb crumbs={[{ name: ui.home, href: "/" }, { name: ui.nav, href: "/blog" }, { name: post.title }]} />
+      <Breadcrumb crumbs={[{ name: ui.home, href: "/" }, { name: "Las Terrenas", href: "/las-terrenas" }, { name: post.title }]} />
 
       <div>
         <p className="text-xs font-black uppercase tracking-[0.2em] text-brand">{ui.eyebrow}</p>
@@ -132,7 +96,7 @@ export default async function BlogPostPage({
             </li>
           ))}
         </ul>
-        <Link href="/blog" className="text-sm font-semibold text-brand hover:underline">
+        <Link href="/las-terrenas" className="text-sm font-semibold text-brand hover:underline">
           {ui.back} →
         </Link>
       </nav>

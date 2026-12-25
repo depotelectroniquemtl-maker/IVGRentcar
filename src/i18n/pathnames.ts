@@ -20,23 +20,22 @@ export const PATHNAMES = {
     en: "/las-terrenas/samana-peninsula",
     fr: "/las-terrenas/peninsule-de-samana",
   },
-  // Blogue Las Terrenas (déc. 2026) : chaque article a son adresse dans chaque langue ; la clé
-  // interne est le slug français (dossier blog/[slug]), voir src/lib/blog.ts.
-  "/blog": "/blog",
-  "/blog/vivre-a-las-terrenas": {
-    es: "/blog/vivir-en-las-terrenas",
-    en: "/blog/living-in-las-terrenas",
-    fr: "/blog/vivre-a-las-terrenas",
+  // Articles Las Terrenas (déc. 2026) : chaque article a son adresse dans chaque langue ; la clé
+  // interne est le slug français (dossier las-terrenas/[lieu]), voir src/lib/blog.ts.
+  "/las-terrenas/vivre-a-las-terrenas": {
+    es: "/las-terrenas/vivir-en-las-terrenas",
+    en: "/las-terrenas/living-in-las-terrenas",
+    fr: "/las-terrenas/vivre-a-las-terrenas",
   },
-  "/blog/plages-excursions-las-terrenas": {
-    es: "/blog/playas-excursiones-las-terrenas",
-    en: "/blog/beaches-excursions-las-terrenas",
-    fr: "/blog/plages-excursions-las-terrenas",
+  "/las-terrenas/plages-excursions-las-terrenas": {
+    es: "/las-terrenas/playas-excursiones-las-terrenas",
+    en: "/las-terrenas/beaches-excursions-las-terrenas",
+    fr: "/las-terrenas/plages-excursions-las-terrenas",
   },
-  "/blog/restaurants-vie-nocturne-las-terrenas": {
-    es: "/blog/restaurantes-vida-nocturna-las-terrenas",
-    en: "/blog/restaurants-nightlife-las-terrenas",
-    fr: "/blog/restaurants-vie-nocturne-las-terrenas",
+  "/las-terrenas/restaurants-vie-nocturne-las-terrenas": {
+    es: "/las-terrenas/restaurantes-vida-nocturna-las-terrenas",
+    en: "/las-terrenas/restaurants-nightlife-las-terrenas",
+    fr: "/las-terrenas/restaurants-vie-nocturne-las-terrenas",
   },
   "/aeroport-el-catey-las-terrenas": {
     es: "/aeropuerto-el-catey-las-terrenas",

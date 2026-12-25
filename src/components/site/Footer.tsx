@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Link as LocaleLink } from "@/i18n/navigation";
-import { useLocale, useTranslations } from "next-intl";
-import { blogUi } from "@/lib/blog-config";
+import { useTranslations } from "next-intl";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_EMAIL,
@@ -38,7 +37,6 @@ const HEADING_CLASS = "text-xs font-bold uppercase tracking-wider text-white";
 export function Footer({ showCookieSettings = false }: { showCookieSettings?: boolean }) {
   const t = useTranslations("site");
   const tContact = useTranslations("contact");
-  const blogLabel = blogUi(useLocale()).nav;
 
   return (
     <footer className="mt-16 bg-ink pb-20 text-white md:pb-0">
@@ -155,11 +153,6 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
               <li>
                 <LocaleLink href="/las-terrenas" className={LINK_CLASS}>
                   {t("footer.link_lasTerrenas")}
-                </LocaleLink>
-              </li>
-              <li>
-                <LocaleLink href="/blog" className={LINK_CLASS}>
-                  {blogLabel}
                 </LocaleLink>
               </li>
               <li>

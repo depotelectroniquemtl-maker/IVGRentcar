@@ -12,6 +12,8 @@ import { SITE_URL, whatsappContactUrl } from "@/lib/constants";
 import { PLACES, PLACE_SLUGS, isPlaceSlug, placePath } from "@/lib/places";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
+import { BlogArticle } from "@/components/site/BlogArticle";
+import { BLOG_SLUGS, blogPath, getBlogPost, isBlogSlug } from "@/lib/blog";
 
 // Articles « Lieux à découvrir » (déc. 2026). Seuls les lieux connus existent ; tout autre
 // chemin répond 404. Textes validés par le client ; aucune date, aucun prix, aucun conseil
@@ -19,7 +21,7 @@ import { pageMetadata } from "@/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => PLACE_SLUGS.map((lieu) => ({ locale, lieu })));
+  return routing.locales.flatMap((locale) => [...PLACE_SLUGS, ...BLOG_SLUGS].map((lieu) => ({ locale, lieu })));
 }
 
 type Section = { h: string; p?: string[]; list?: string[] };
@@ -30,6 +32,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string; lieu: string }>;
 }): Promise<Metadata> {
   const { locale, lieu } = await params;
+  if (isBlogSlug(lieu)) {
+    const post = getBlogPost(locale, lieu);
+    return pageMetadata({
+      locale: locale as AppLocale,
+      path: blogPath(lieu),
+      title: post.seoTitle,
+      description: post.description,
+      image: { url: `${SITE_URL}${post.image}`, width: 1600, height: 900 },
+    });
+  }
   if (!isPlaceSlug(lieu)) return {};
   const t = await getTranslations({ locale, namespace: "placePages" });
   const photo = PLACES[lieu].photo;
@@ -49,6 +61,7 @@ export default async function PlacePage({
 }) {
   const { locale, lieu } = await params;
   setRequestLocale(locale);
+  if (isBlogSlug(lieu)) return <BlogArticle locale={locale} slug={lieu} />;
   if (!isPlaceSlug(lieu)) notFound();
 
   const t = await getTranslations("placePages");

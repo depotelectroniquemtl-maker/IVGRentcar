@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -71,22 +72,26 @@ export default async function LasTerrenasPage({
           <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
             {blogText.lasTerrenasTitle}
           </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-6 grid gap-6 sm:grid-cols-3">
             {posts.map((post) => (
               <li key={post.slug}>
                 <Link
                   href={blogPath(post.slug)}
-                  className="flex h-full items-center gap-3 rounded-lg bg-white p-4 shadow-sm hover:text-brand"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm hover:shadow-md"
                 >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-brand" aria-hidden />
-                  <span className="font-medium text-ink">{post.title}</span>
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <span className="p-4 font-semibold text-ink group-hover:text-brand">{post.title}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/blog" className="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
-            {blogText.back} →
-          </Link>
         </div>
 
         <div>

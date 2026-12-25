@@ -20,7 +20,6 @@ const STATIC_PATHS = [
   "/location-voiture-automatique-las-terrenas",
   "/location-voiture-au-mois-las-terrenas",
   "/guide-quad-las-terrenas",
-  "/blog",
   ...BLOG_SLUGS.map(blogPath),
   "/faq",
   "/contact",

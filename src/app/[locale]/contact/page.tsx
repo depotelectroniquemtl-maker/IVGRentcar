@@ -49,7 +49,7 @@ export default async function ContactPage({
       </div>
 
       <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Téléphone général (partagé avec Isa Estética) et WhatsApp des réservations : le
+        {/* Téléphone général et WhatsApp des réservations : le
             numéro affiché est toujours celui du lien. */}
         <div className="flex flex-col gap-3">
           <div>

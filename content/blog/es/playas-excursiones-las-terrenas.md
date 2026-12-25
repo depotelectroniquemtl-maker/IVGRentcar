@@ -26,7 +26,7 @@ Las Terrenas está rodeada de algunas de las playas más bonitas de la penínsul
 
 **Playa El Limón: la playa salvaje.** Más al este, varios kilómetros de arena casi desierta para quienes buscan calma absoluta.
 
-![Playa con palmeras y rocas cerca de Las Terrenas](/blog/plage-rochers-palmiers-las-terrenas.webp)
+![Playa Bonita en Las Terrenas: rocas, arena y cocoteros vistos desde el aire](/blog/plage-rochers-palmiers-las-terrenas.webp)
 
 ## Las excursiones
 

@@ -26,7 +26,7 @@ Las Terrenas est entourée de quelques-unes des plus belles plages de la pénins
 
 **Playa El Limón : la plage sauvage.** Plus à l'est, plusieurs kilomètres de sable presque déserts, pour ceux qui cherchent le calme absolu.
 
-![Plage bordée de palmiers et rochers près de Las Terrenas](/blog/plage-rochers-palmiers-las-terrenas.webp)
+![Playa Bonita à Las Terrenas : rochers, sable et cocotiers vus du ciel](/blog/plage-rochers-palmiers-las-terrenas.webp)
 
 ## Les excursions
 

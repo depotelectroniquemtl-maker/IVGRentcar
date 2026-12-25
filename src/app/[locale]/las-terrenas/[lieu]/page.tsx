@@ -24,7 +24,12 @@ export function generateStaticParams() {
   return routing.locales.flatMap((locale) => [...PLACE_SLUGS, ...BLOG_SLUGS].map((lieu) => ({ locale, lieu })));
 }
 
-type Section = { h: string; p?: string[]; list?: string[] };
+type Section = {
+  h: string;
+  p?: string[];
+  list?: string[];
+  photo?: { src: string; width: number; height: number; alt: string };
+};
 
 export async function generateMetadata({
   params,
@@ -122,11 +127,13 @@ export default async function PlacePage({
               className="object-cover"
             />
           </div>
-          <figcaption className="text-xs text-ink-soft">
-            <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
-              {t("ui.photo_credit", { author: photo.author, license: photo.license })}
-            </a>
-          </figcaption>
+          {photo.credit && (
+            <figcaption className="text-xs text-ink-soft">
+              <a href={photo.credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                {t("ui.photo_credit", { author: photo.credit.author, license: photo.credit.license })}
+              </a>
+            </figcaption>
+          )}
         </figure>
       )}
 
@@ -138,6 +145,16 @@ export default async function PlacePage({
               {paragraph}
             </p>
           ))}
+          {section.photo && (
+            <Image
+              src={section.photo.src}
+              alt={section.photo.alt}
+              width={section.photo.width}
+              height={section.photo.height}
+              sizes="(min-width: 800px) 768px, 100vw"
+              className="mt-2 h-auto w-full rounded-lg"
+            />
+          )}
           {section.list && (
             <ul className="flex flex-col gap-1.5 text-lg text-ink-soft">
               {section.list.map((item) => (

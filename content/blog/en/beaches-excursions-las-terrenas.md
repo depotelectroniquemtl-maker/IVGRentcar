@@ -26,7 +26,7 @@ Las Terrenas is surrounded by some of the most beautiful beaches on the Samaná 
 
 **Playa El Limón: the wild beach.** Further east, several kilometers of almost empty sand for those looking for total calm.
 
-![Palm-lined beach with rocks near Las Terrenas](/blog/plage-rochers-palmiers-las-terrenas.webp)
+![Playa Bonita in Las Terrenas: rocks, sand and palm trees from above](/blog/plage-rochers-palmiers-las-terrenas.webp)
 
 ## Day trips
 

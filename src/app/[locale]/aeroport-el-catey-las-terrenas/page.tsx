@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Container } from "@/components/ui/Container";
-import { ButtonLink, ExternalButtonLink } from "@/components/ui/Button";
+import { AnswerPage, ANSWER_PAGES, type AnswerSection } from "@/components/site/AnswerPage";
 import type { AppLocale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
-import { whatsappContactUrl } from "@/lib/constants";
+
+const PATH = ANSWER_PAGES.aeroport;
 
 export async function generateMetadata({
   params,
@@ -15,15 +15,16 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "seo.aeroport" });
   return pageMetadata({
     locale: locale as AppLocale,
-    path: "/aeroport-el-catey-las-terrenas",
+    path: PATH,
     title: t("title"),
     description: t("description"),
   });
 }
 
-// Page strictement informative : situation de Las Terrenas, durée du trajet depuis l'aéroport de
-// Samaná El Catey et rappel qu'il n'y a pas de comptoir à l'aéroport. Aucun prix, aucune
-// distance, aucun nom d'entreprise, et aucun service de transport ou d'accueil n'y est promis.
+// Arrivée par l'aéroport de Samaná El Catey. Toujours pas de comptoir à l'aéroport, mais depuis le
+// 25 déc. 2026 (réponse du client) : remise du véhicule à l'aéroport et transfert possibles, y
+// compris en dehors des horaires, MOYENNANT DES FRAIS dont le montant n'est pas publié
+// (« confirmés à la réservation »). Ne pas afficher de prix sans accord du client.
 export default async function AeroportPage({
   params,
 }: {
@@ -35,36 +36,18 @@ export default async function AeroportPage({
   const t = await getTranslations("aeroport");
 
   return (
-    <Container className="flex max-w-3xl flex-col gap-8 py-16">
-      <div>
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-brand">{t("eyebrow")}</p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-          {t("title")}
-        </h1>
-      </div>
-
-      <div className="flex flex-col gap-4 text-lg text-ink-soft">
-        <p>{t("p1")}</p>
-        <p>{t("p2")}</p>
-        <p>{t("p3")}</p>
-      </div>
-
-      <aside
-        aria-labelledby="aeroport-notice"
-        className="rounded-lg border-l-4 border-brand bg-white p-6 shadow-sm"
-      >
-        <h2 id="aeroport-notice" className="text-sm font-bold uppercase tracking-wider text-brand-dark">
-          {t("notice_title")}
-        </h2>
-        <p className="mt-2 text-lg font-semibold text-ink">{t("notice")}</p>
-      </aside>
-
-      <div className="flex flex-wrap gap-3">
-        <ButtonLink href="/reservar">{t("cta_reserver")}</ButtonLink>
-        <ExternalButtonLink variant="whatsapp" href={whatsappContactUrl()} data-wa-location="aeroport">
-          {t("cta_whatsapp")}
-        </ExternalButtonLink>
-      </div>
-    </Container>
+    <AnswerPage
+      locale={locale}
+      pageKey="aeroport"
+      breadcrumb={t("breadcrumb")}
+      eyebrow={t("eyebrow")}
+      h1={t("h1")}
+      lead={t("lead")}
+      sections={t.raw("sections") as AnswerSection[]}
+      faqTitle={t("faq_title")}
+      faq={t.raw("faq") as { question: string; answer: string }[]}
+      primaryCta={{ label: t("cta_primary"), href: "/reservar" }}
+      whatsappLabel={t("cta_whatsapp")}
+    />
   );
 }

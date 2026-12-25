@@ -25,6 +25,23 @@ export const PATHNAMES = {
     en: "/aeroport-el-catey-las-terrenas",
     fr: "/aeroport-el-catey-las-terrenas",
   },
+  // Pages « réponse » pour les moteurs et assistants IA (déc. 2026). Nouvelles pages : chaque
+  // langue a sa propre adresse, l'anglais compris (aucun classement historique à préserver).
+  "/location-voiture-automatique-las-terrenas": {
+    es: "/alquiler-carro-automatico-las-terrenas",
+    en: "/automatic-car-rental-las-terrenas",
+    fr: "/location-voiture-automatique-las-terrenas",
+  },
+  "/location-voiture-au-mois-las-terrenas": {
+    es: "/alquiler-carro-por-mes-las-terrenas",
+    en: "/monthly-car-rental-las-terrenas",
+    fr: "/location-voiture-au-mois-las-terrenas",
+  },
+  "/guide-quad-las-terrenas": {
+    es: "/guia-cuatrimotos-las-terrenas",
+    en: "/atv-rental-guide-las-terrenas",
+    fr: "/guide-quad-las-terrenas",
+  },
   "/guide-location-las-terrenas": {
     es: "/guia-alquiler-las-terrenas",
     en: "/guide-location-las-terrenas",

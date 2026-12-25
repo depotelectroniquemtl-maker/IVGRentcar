@@ -44,7 +44,10 @@
       "link_allFleet": "All rates",
       "link_airport": "El Catey Airport",
       "link_lasTerrenas": "Las Terrenas",
-      "link_faq": "FAQ"
+      "link_faq": "FAQ",
+      "link_automatic": "Automatic cars",
+      "link_monthly": "Monthly rental",
+      "link_quadGuide": "ATV guide"
     },
     "reviews": {
       "summary": "Rated {rating} out of 5 based on {count} Google reviews",
@@ -82,8 +85,20 @@
       "description": "Our favorite spots in Las Terrenas: beaches, the fishermen's village, El Limón, the Samaná peninsula. Explore freely with your own set of wheels."
     },
     "aeroport": {
-      "title": "El Catey Airport to Las Terrenas: how to get there | IVJ Rentcar",
-      "description": "Las Terrenas is about 35 minutes by car from Samaná El Catey Airport. We have no desk at the airport: vehicles are handed over at our office in Las Terrenas."
+      "title": "El Catey Airport to Las Terrenas: Picking Up Your Rental Car | IVJ Rentcar",
+      "description": "Las Terrenas is about 35 minutes from El Catey airport. Your vehicle can be handed over at the airport on request, at our office or at your hotel."
+    },
+    "auto": {
+      "title": "Automatic Car Rental in Las Terrenas | IVJ Rentcar",
+      "description": "All our cars are automatic, petrol and air-conditioned. Car rental in Las Terrenas from US${min} to US${max} per day. Book online or on WhatsApp."
+    },
+    "mois": {
+      "title": "Monthly Car Rental in Las Terrenas | IVJ Rentcar",
+      "description": "Rent a car, ATV or scooter for a month in Las Terrenas: long-term rate from 15 days, unlimited mileage. Get a quote on WhatsApp."
+    },
+    "quad": {
+      "title": "ATV Rental in Las Terrenas: Age, Deposit, Where to Ride | IVJ Rentcar",
+      "description": "300cc ATV in Las Terrenas: minimum age 16, no licence needed, helmet included, US$300 deposit. Daily rates, where to ride and how to book."
     },
     "guide": {
       "title": "Renting a Car in Las Terrenas: Prices, 4x4, License | IVJ Rentcar",
@@ -366,14 +381,58 @@
     "faq_link": "Frequently asked questions"
   },
   "aeroport": {
+    "breadcrumb": "El Catey airport",
     "eyebrow": "Practical info",
-    "title": "How to get from El Catey Airport to Las Terrenas",
-    "p1": "Las Terrenas is on the north coast of the Samaná peninsula.",
-    "p2": "From Samaná El Catey Airport, the drive to Las Terrenas takes about 35 minutes.",
-    "p3": "Plan your transport before you arrive.",
-    "notice_title": "Good to know",
-    "notice": "We do not have a desk at the airport. Vehicles are handed over at our office, Plaza Italia #22, Las Terrenas.",
-    "cta_reserver": "Request a vehicle",
+    "h1": "Arriving at El Catey airport and picking up your vehicle in Las Terrenas",
+    "lead": "Samaná El Catey airport is about a 35-minute drive from Las Terrenas. IVJ Rentcar has no counter at the airport, but we can hand over your vehicle there or arrange your transfer, for a fee. You can also pick it up at our office in Las Terrenas or at your hotel.",
+    "sections": [
+      {
+        "title": "Step by step",
+        "ordered": true,
+        "items": [
+          "Book before you arrive, online or on WhatsApp, with your date, arrival time and flight number.",
+          "Choose where to collect the vehicle: at El Catey airport (for a fee), at our office, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, or at your hotel.",
+          "If you would rather not drive on arrival, we arrange your transfer to Las Terrenas, for a fee. The fee is confirmed when you book.",
+          "Show your driving licence and ID. Car drivers must be at least 25."
+        ]
+      },
+      {
+        "title": "Office hours",
+        "paragraphs": [
+          "Our office is open Monday to Saturday, 9 am to 7 pm, and closed on Sundays. Arriving in the evening or on a Sunday? We can hand over the vehicle outside these hours at El Catey airport, for a fee."
+        ]
+      },
+      {
+        "title": "When you leave",
+        "paragraphs": [
+          "Return the vehicle with a full tank. Allow about 35 minutes between Las Terrenas and El Catey airport."
+        ]
+      }
+    ],
+    "faq_title": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "Do you have a counter at El Catey airport?",
+        "answer": "No, but we can hand over your vehicle at the airport on request, for a fee."
+      },
+      {
+        "question": "Can you arrange a transfer from the airport?",
+        "answer": "Yes, for a fee confirmed when you book."
+      },
+      {
+        "question": "I arrive outside opening hours. What can I do?",
+        "answer": "We can hand over the vehicle at El Catey airport, for a fee."
+      },
+      {
+        "question": "How long does it take from El Catey airport to Las Terrenas?",
+        "answer": "About 35 minutes by car."
+      },
+      {
+        "question": "Where is Las Terrenas?",
+        "answer": "On the north coast of the Samaná peninsula, in the Dominican Republic."
+      }
+    ],
+    "cta_primary": "Request a vehicle",
     "cta_whatsapp": "Message us on WhatsApp"
   },
   "faq": {
@@ -2173,5 +2232,187 @@
         "quads_link": "Prefer a quad? See ATV and quad rental in Las Terrenas"
       }
     }
+  },
+  "autoPage": {
+    "breadcrumb": "Automatic cars",
+    "eyebrow": "Car rental",
+    "h1": "Rent an automatic car in Las Terrenas",
+    "lead": "Yes, you can rent an automatic car in Las Terrenas: at IVJ Rentcar, every car we rent is automatic, petrol and air-conditioned. We offer {count} models, from a compact car to a 7-seater, from US${min} to US${max} per day depending on the model and rental length.",
+    "prices_title": "Our automatic cars",
+    "prices_note": "Daily rates in US dollars. The rate drops from 4 days, then from 15 days.",
+    "sections": [
+      {
+        "title": "What's included",
+        "items": [
+          "Unlimited mileage.",
+          "Basic insurance included; full insurance on request.",
+          "You can drive anywhere in the Dominican Republic."
+        ]
+      },
+      {
+        "title": "To rent",
+        "items": [
+          "Driver aged 25 or over, with a valid driving licence and ID.",
+          "Deposit: US$1,000 for the Kia Seltos, US$500 for the other cars.",
+          "Card payment accepted. Currencies: US dollars, euros, Canadian dollars and Dominican pesos.",
+          "Pick up the car at our office, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas. Hotel delivery on request."
+        ]
+      }
+    ],
+    "faq_title": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "Are all your cars automatic?",
+        "answer": "Yes, all our cars are automatic and run on petrol."
+      },
+      {
+        "question": "Which automatic car is best for a family?",
+        "answer": "The Suzuki XL7 seats 7; with all 7 seats up, there is room for one bag only. For 5 people with suitcases, the Kia Seltos or Hyundai Tucson 4x4 take 2 to 3 bags."
+      },
+      {
+        "question": "Do I need a 4x4 in Las Terrenas?",
+        "answer": "It depends on your route. Tell us about it on WhatsApp and we will advise you."
+      }
+    ],
+    "cta_primary": "Book",
+    "cta_whatsapp": "Message us on WhatsApp"
+  },
+  "moisPage": {
+    "breadcrumb": "Monthly rental",
+    "eyebrow": "Long-term rental",
+    "h1": "Monthly rental in Las Terrenas: car, ATV or scooter",
+    "lead": "For a stay of a month or longer in Las Terrenas, IVJ Rentcar applies its long-term rate from 15 days of rental. For 30 days, an automatic car costs from US${car} and a scooter from US${scooter}.",
+    "lead_no_scooter": "For a stay of a month or longer in Las Terrenas, IVJ Rentcar applies its long-term rate from 15 days of rental. For 30 days, an automatic car costs from US${car}.",
+    "prices_title": "Price for 30 days",
+    "prices_note": "The monthly price is the long-term rate above: there is no separate monthly package.",
+    "table": {
+      "vehicle": "Vehicle",
+      "daily": "Daily rate from 15 days",
+      "total": "Total for 30 days"
+    },
+    "sections": [
+      {
+        "title": "What's included",
+        "items": [
+          "Unlimited mileage.",
+          "Basic insurance included for cars; full insurance on request.",
+          "Cars can be driven anywhere in the Dominican Republic; ATVs stay around Las Terrenas.",
+          "In case of a breakdown, contact us on WhatsApp: we send a tow truck.",
+          "For maintenance during the month, message us on WhatsApp."
+        ]
+      },
+      {
+        "title": "Conditions",
+        "items": [
+          "Cars: driver aged 25 or over, valid driving licence and ID. ATV and scooter: minimum age 16.",
+          "Deposit: US$1,000 for the Kia Seltos, US$500 for the other cars, US$300 for the ATV. The amount is confirmed in your quote.",
+          "Payment terms for a month: agreed on WhatsApp with your quote.",
+          "Card payment accepted. Currencies: US dollars, euros, Canadian dollars and Dominican pesos.",
+          "Pick-up at our office, Plaza Italia #22, Las Terrenas, or delivery to your hotel or rental on request."
+        ]
+      }
+    ],
+    "faq_title": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "How much is a car for a month in Las Terrenas?",
+        "answer": "From US${min} to US${max} for 30 days depending on the model, at the long-term rate (daily rate from 15 days × 30 days)."
+      },
+      {
+        "question": "Can I extend my rental?",
+        "answer": "Yes, message us on WhatsApp before your return date to check availability."
+      },
+      {
+        "question": "Is mileage limited?",
+        "answer": "No, mileage is unlimited."
+      }
+    ],
+    "cta_primary": "Get a quote",
+    "cta_whatsapp": "Message us on WhatsApp"
+  },
+  "quadPage": {
+    "breadcrumb": "ATV guide",
+    "eyebrow": "300cc ATV",
+    "h1": "Renting an ATV in Las Terrenas: age, deposit and where to ride",
+    "lead": "To rent an ATV (quad) in Las Terrenas at IVJ Rentcar, you only need to be 16 or older: no driving licence is required. A US$300 deposit applies, a helmet is included, and prices range from US${max} to US${min} per day depending on rental length.",
+    "facts_title": "Key facts",
+    "facts": [
+      {
+        "label": "Minimum age",
+        "value": "16"
+      },
+      {
+        "label": "Driving licence",
+        "value": "Not required"
+      },
+      {
+        "label": "Deposit",
+        "value": "US$300"
+      },
+      {
+        "label": "Helmet",
+        "value": "Included"
+      },
+      {
+        "label": "Riders",
+        "value": "2 per ATV"
+      },
+      {
+        "label": "Minimum rental",
+        "value": "One day"
+      }
+    ],
+    "price_label": "Daily rate",
+    "price_value": "US${t1} (1–3 days), US${t2} (4+ days), US${t3} (15+ days)",
+    "sections": [
+      {
+        "title": "Where to ride",
+        "paragraphs": [
+          "ATVs are for use around Las Terrenas. You can ride as far as El Limón and its waterfall, and stop at a beach on the way back.",
+          "To go further on the Samaná peninsula, take a car: cars can be driven anywhere in the Dominican Republic. Not sure about a route? Tell us about it on WhatsApp."
+        ]
+      },
+      {
+        "title": "How it works",
+        "ordered": true,
+        "items": [
+          "Book online or on WhatsApp. We confirm availability before you commit.",
+          "Pick up the ATV at our office, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, with ID.",
+          "Return it to the same place with a full tank. Otherwise, a US$10 fee applies."
+        ],
+        "after": [
+          "Returning more than 2 hours late is charged as an extra day. For long rentals, prices are negotiable."
+        ]
+      }
+    ],
+    "faq_title": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "How old do you need to be to ride an ATV in Las Terrenas?",
+        "answer": "At least 16. No driving licence is required."
+      },
+      {
+        "question": "Can I ride an ATV to El Limón?",
+        "answer": "Yes, El Limón is within the Las Terrenas area where ATVs can be ridden."
+      },
+      {
+        "question": "What happens if the ATV breaks down?",
+        "answer": "Contact us on WhatsApp: we send a tow truck."
+      },
+      {
+        "question": "What happens if the ATV is damaged?",
+        "answer": "Part of the deposit is kept."
+      }
+    ],
+    "cta_primary": "See the 300cc ATV",
+    "cta_whatsapp": "Message us on WhatsApp"
+  },
+  "related": {
+    "title": "Related guides",
+    "auto": "Rent an automatic car in Las Terrenas",
+    "mois": "Monthly rental in Las Terrenas",
+    "quad": "Renting an ATV in Las Terrenas",
+    "aeroport": "Arriving at El Catey airport",
+    "guide": "Las Terrenas rental guide"
   }
 }

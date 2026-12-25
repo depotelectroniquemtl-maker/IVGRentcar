@@ -44,7 +44,10 @@
       "link_allFleet": "Tous les tarifs",
       "link_airport": "Aéroport El Catey",
       "link_lasTerrenas": "Las Terrenas",
-      "link_faq": "FAQ"
+      "link_faq": "FAQ",
+      "link_automatic": "Voiture automatique",
+      "link_monthly": "Location au mois",
+      "link_quadGuide": "Guide du quad"
     },
     "reviews": {
       "summary": "Note de {rating} sur 5 selon {count} avis Google",
@@ -82,8 +85,20 @@
       "description": "Nos adresses préférées à Las Terrenas : plages, village des pêcheurs, El Limón, péninsule de Samaná. Explorez en toute liberté avec votre propre véhicule."
     },
     "aeroport": {
-      "title": "Aéroport El Catey – Las Terrenas : comment s'y rendre | IVJ Rentcar",
-      "description": "Las Terrenas est à environ 35 minutes en voiture de l'aéroport de Samaná El Catey. Nous n'avons pas de comptoir à l'aéroport : les véhicules sont remis à notre local de Las Terrenas."
+      "title": "Aéroport El Catey – Las Terrenas : récupérer sa voiture de location | IVJ Rentcar",
+      "description": "Las Terrenas est à environ 35 minutes de l'aéroport El Catey. Votre véhicule vous est remis à l'aéroport sur demande, à notre local ou à votre hôtel."
+    },
+    "auto": {
+      "title": "Location de voiture automatique à Las Terrenas | IVJ Rentcar",
+      "description": "Toutes nos voitures sont automatiques, à essence et climatisées. Location à Las Terrenas de {min} à {max} US$ par jour. Réservation en ligne ou WhatsApp."
+    },
+    "mois": {
+      "title": "Location de voiture au mois à Las Terrenas | IVJ Rentcar",
+      "description": "Louez une voiture, un quad ou un scooter pour un mois à Las Terrenas : tarif longue durée dès 15 jours, kilométrage illimité. Devis sur WhatsApp."
+    },
+    "quad": {
+      "title": "Louer un quad à Las Terrenas : âge, caution, où rouler | IVJ Rentcar",
+      "description": "Quad 300cc à Las Terrenas : 16 ans minimum, sans permis, casque fourni, caution de 300 US$. Prix par jour, où rouler et comment réserver."
     },
     "guide": {
       "title": "Louer une voiture à Las Terrenas : prix, 4x4, permis | IVJ Rentcar",
@@ -366,14 +381,58 @@
     "faq_link": "Questions fréquentes"
   },
   "aeroport": {
+    "breadcrumb": "Aéroport El Catey",
     "eyebrow": "Infos pratiques",
-    "title": "Comment se rendre de l'aéroport El Catey à Las Terrenas",
-    "p1": "Las Terrenas se trouve sur la côte nord de la péninsule de Samaná.",
-    "p2": "Depuis l'aéroport de Samaná El Catey, le trajet jusqu'à Las Terrenas dure environ 35 minutes en voiture.",
-    "p3": "Prévoyez votre transport avant votre arrivée.",
-    "notice_title": "À savoir",
-    "notice": "Nous n'avons pas de comptoir à l'aéroport. Les véhicules sont remis à notre local, Plaza Italia #22, Las Terrenas.",
-    "cta_reserver": "Demander un véhicule",
+    "h1": "Arriver par l'aéroport El Catey et récupérer votre véhicule à Las Terrenas",
+    "lead": "L'aéroport de Samaná El Catey est à environ 35 minutes en voiture de Las Terrenas. IVJ Rentcar n'a pas de comptoir à l'aéroport, mais peut vous y remettre votre véhicule ou organiser votre transfert, moyennant des frais. Vous pouvez aussi le récupérer à notre local de Las Terrenas ou à votre hôtel.",
+    "sections": [
+      {
+        "title": "Les étapes",
+        "ordered": true,
+        "items": [
+          "Réservez avant votre arrivée, en ligne ou sur WhatsApp, avec votre date, votre heure d'arrivée et votre numéro de vol.",
+          "Choisissez où récupérer le véhicule : à l'aéroport El Catey (avec frais), à notre local, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, ou à votre hôtel.",
+          "Si vous préférez ne pas conduire dès l'arrivée, nous organisons votre transfert jusqu'à Las Terrenas, avec frais. Le montant des frais est confirmé à la réservation.",
+          "Présentez votre permis de conduire et une pièce d'identité. Le conducteur d'une voiture doit avoir au moins 25 ans."
+        ]
+      },
+      {
+        "title": "Horaires du local",
+        "paragraphs": [
+          "Le local est ouvert du lundi au samedi, de 9 h à 19 h, et fermé le dimanche. Vous arrivez le soir ou un dimanche ? La remise du véhicule en dehors de ces horaires est possible à l'aéroport El Catey, moyennant des frais."
+        ]
+      },
+      {
+        "title": "Au retour",
+        "paragraphs": [
+          "Rendez le véhicule avec le réservoir plein. Comptez environ 35 minutes de trajet entre Las Terrenas et l'aéroport El Catey."
+        ]
+      }
+    ],
+    "faq_title": "Questions fréquentes",
+    "faq": [
+      {
+        "question": "Avez-vous un comptoir à l'aéroport El Catey ?",
+        "answer": "Non, mais nous pouvons vous remettre le véhicule à l'aéroport sur demande, moyennant des frais."
+      },
+      {
+        "question": "Pouvez-vous organiser le transfert depuis l'aéroport ?",
+        "answer": "Oui, moyennant des frais, confirmés à la réservation."
+      },
+      {
+        "question": "J'arrive en dehors des horaires d'ouverture, comment faire ?",
+        "answer": "La remise du véhicule est possible à l'aéroport El Catey, moyennant des frais."
+      },
+      {
+        "question": "Combien de temps faut-il entre l'aéroport El Catey et Las Terrenas ?",
+        "answer": "Environ 35 minutes en voiture."
+      },
+      {
+        "question": "Où se trouve Las Terrenas ?",
+        "answer": "Sur la côte nord de la péninsule de Samaná, en République dominicaine."
+      }
+    ],
+    "cta_primary": "Demander un véhicule",
     "cta_whatsapp": "Écrire sur WhatsApp"
   },
   "faq": {
@@ -2173,5 +2232,187 @@
         "quads_link": "Plutôt un quad ? Voir la location de quad à Las Terrenas"
       }
     }
+  },
+  "autoPage": {
+    "breadcrumb": "Voiture automatique",
+    "eyebrow": "Location de voiture",
+    "h1": "Louer une voiture automatique à Las Terrenas",
+    "lead": "Oui, vous pouvez louer une voiture automatique à Las Terrenas : chez IVJ Rentcar, toutes nos voitures sont automatiques, à essence et climatisées. Nous proposons {count} modèles, de la citadine au 7 places, de {min} à {max} US$ par jour selon le modèle et la durée.",
+    "prices_title": "Nos voitures automatiques",
+    "prices_note": "Prix par jour en dollars US. Le prix baisse à partir de 4 jours, puis à partir de 15 jours.",
+    "sections": [
+      {
+        "title": "Ce qui est inclus",
+        "items": [
+          "Kilométrage illimité.",
+          "Assurance de base incluse ; assurance complète sur demande.",
+          "Vous pouvez rouler partout en République dominicaine."
+        ]
+      },
+      {
+        "title": "Pour louer",
+        "items": [
+          "Conducteur de 25 ans minimum, avec un permis de conduire valide et une pièce d'identité.",
+          "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures.",
+          "Paiement par carte accepté. Devises : dollars américains, euros, dollars canadiens et pesos dominicains.",
+          "La voiture se récupère à notre local, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas. Livraison à votre hôtel sur demande."
+        ]
+      }
+    ],
+    "faq_title": "Questions fréquentes",
+    "faq": [
+      {
+        "question": "Toutes vos voitures sont-elles automatiques ?",
+        "answer": "Oui, toutes nos voitures sont automatiques et fonctionnent à l'essence."
+      },
+      {
+        "question": "Quelle voiture automatique choisir pour une famille ?",
+        "answer": "Le Suzuki XL7 a 7 places ; avec les 7 places déployées, il reste de la place pour un seul bagage. Pour 5 personnes avec des valises, le Kia Seltos ou le Hyundai Tucson 4x4 prennent 2 à 3 bagages."
+      },
+      {
+        "question": "Faut-il un 4x4 à Las Terrenas ?",
+        "answer": "Cela dépend de votre itinéraire. Décrivez-le-nous sur WhatsApp et nous vous conseillerons."
+      }
+    ],
+    "cta_primary": "Réserver",
+    "cta_whatsapp": "Écrire sur WhatsApp"
+  },
+  "moisPage": {
+    "breadcrumb": "Location au mois",
+    "eyebrow": "Longue durée",
+    "h1": "Location au mois à Las Terrenas : voiture, quad ou scooter",
+    "lead": "Pour un séjour d'un mois ou plus à Las Terrenas, IVJ Rentcar applique son tarif longue durée dès 15 jours de location. Pour 30 jours, une voiture automatique revient à partir de {car} US$ et un scooter à partir de {scooter} US$.",
+    "lead_no_scooter": "Pour un séjour d'un mois ou plus à Las Terrenas, IVJ Rentcar applique son tarif longue durée dès 15 jours de location. Pour 30 jours, une voiture automatique revient à partir de {car} US$.",
+    "prices_title": "Prix pour 30 jours",
+    "prices_note": "Le prix au mois est le tarif longue durée ci-dessus : il n'y a pas de forfait mensuel séparé.",
+    "table": {
+      "vehicle": "Véhicule",
+      "daily": "Prix par jour dès 15 jours",
+      "total": "Total pour 30 jours"
+    },
+    "sections": [
+      {
+        "title": "Ce qui est inclus",
+        "items": [
+          "Kilométrage illimité.",
+          "Assurance de base incluse pour les voitures ; assurance complète sur demande.",
+          "Les voitures peuvent rouler partout en République dominicaine ; les quads restent aux alentours de Las Terrenas.",
+          "En cas de panne, contactez-nous sur WhatsApp : nous envoyons une dépanneuse.",
+          "Pour l'entretien pendant le mois, écrivez-nous sur WhatsApp."
+        ]
+      },
+      {
+        "title": "Conditions",
+        "items": [
+          "Voitures : conducteur de 25 ans minimum, permis de conduire valide et pièce d'identité. Quad et scooter : 16 ans minimum.",
+          "Caution : 1 000 US$ pour la Kia Seltos, 500 US$ pour les autres voitures, 300 US$ pour le quad. Le montant est confirmé dans le devis.",
+          "Modalités de paiement pour un mois : à convenir sur WhatsApp, avec le devis.",
+          "Paiement par carte accepté. Devises : dollars américains, euros, dollars canadiens et pesos dominicains.",
+          "Remise à notre local, Plaza Italia #22, Las Terrenas, ou à votre hôtel ou logement sur demande."
+        ]
+      }
+    ],
+    "faq_title": "Questions fréquentes",
+    "faq": [
+      {
+        "question": "Combien coûte une voiture pour un mois à Las Terrenas ?",
+        "answer": "De {min} à {max} US$ pour 30 jours selon le modèle, au tarif longue durée (prix par jour dès 15 jours × 30 jours)."
+      },
+      {
+        "question": "Peut-on prolonger la location ?",
+        "answer": "Oui, écrivez-nous sur WhatsApp avant la date de retour pour vérifier la disponibilité."
+      },
+      {
+        "question": "Le kilométrage est-il limité ?",
+        "answer": "Non, le kilométrage est illimité."
+      }
+    ],
+    "cta_primary": "Demander un devis",
+    "cta_whatsapp": "Écrire sur WhatsApp"
+  },
+  "quadPage": {
+    "breadcrumb": "Guide du quad",
+    "eyebrow": "Quad 300cc",
+    "h1": "Louer un quad à Las Terrenas : âge, caution et où rouler",
+    "lead": "Pour louer un quad à Las Terrenas chez IVJ Rentcar, il suffit d'avoir 16 ans ou plus : le permis n'est pas exigé. Une caution de 300 US$ est demandée, le casque est fourni et le prix va de {max} à {min} US$ par jour selon la durée.",
+    "facts_title": "L'essentiel",
+    "facts": [
+      {
+        "label": "Âge minimum",
+        "value": "16 ans"
+      },
+      {
+        "label": "Permis de conduire",
+        "value": "Non exigé"
+      },
+      {
+        "label": "Caution",
+        "value": "300 US$"
+      },
+      {
+        "label": "Casque",
+        "value": "Fourni"
+      },
+      {
+        "label": "Personnes",
+        "value": "2 par quad"
+      },
+      {
+        "label": "Durée minimale",
+        "value": "Une journée"
+      }
+    ],
+    "price_label": "Prix par jour",
+    "price_value": "{t1} US$ (1 à 3 jours), {t2} US$ (4 jours et +), {t3} US$ (15 jours et +)",
+    "sections": [
+      {
+        "title": "Où rouler en quad",
+        "paragraphs": [
+          "Les quads sont réservés aux alentours de Las Terrenas. Vous pouvez aller jusqu'à El Limón et sa cascade, et combiner la sortie avec une plage au retour.",
+          "Pour aller plus loin dans la péninsule de Samaná, prenez une voiture : elles peuvent rouler partout en République dominicaine. Vous hésitez sur un itinéraire ? Décrivez-le-nous sur WhatsApp."
+        ]
+      },
+      {
+        "title": "Comment ça se passe",
+        "ordered": true,
+        "items": [
+          "Réservez en ligne ou sur WhatsApp. Nous confirmons la disponibilité avant tout engagement.",
+          "Récupérez le quad à notre local, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, avec une pièce d'identité.",
+          "Rendez-le au même endroit, avec le réservoir plein. Sinon, un supplément de 10 US$ est facturé."
+        ],
+        "after": [
+          "Un retard de plus de 2 heures entraîne la facturation d'un jour supplémentaire. Pour une location longue, les prix sont négociables."
+        ]
+      }
+    ],
+    "faq_title": "Questions fréquentes",
+    "faq": [
+      {
+        "question": "Quel âge faut-il pour conduire un quad à Las Terrenas ?",
+        "answer": "16 ans minimum. Le permis de conduire n'est pas exigé."
+      },
+      {
+        "question": "Peut-on aller à El Limón en quad ?",
+        "answer": "Oui, El Limón fait partie des alentours de Las Terrenas où les quads peuvent rouler."
+      },
+      {
+        "question": "Que se passe-t-il en cas de panne ?",
+        "answer": "Contactez-nous sur WhatsApp : nous envoyons une dépanneuse."
+      },
+      {
+        "question": "Que se passe-t-il en cas de dommages ?",
+        "answer": "Une partie de la caution est retenue."
+      }
+    ],
+    "cta_primary": "Voir le quad 300cc",
+    "cta_whatsapp": "Écrire sur WhatsApp"
+  },
+  "related": {
+    "title": "À lire aussi",
+    "auto": "Louer une voiture automatique à Las Terrenas",
+    "mois": "Location au mois à Las Terrenas",
+    "quad": "Louer un quad à Las Terrenas",
+    "aeroport": "Arriver par l'aéroport El Catey",
+    "guide": "Guide de location à Las Terrenas"
   }
 }

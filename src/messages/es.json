@@ -44,7 +44,10 @@
       "link_allFleet": "Todas las tarifas",
       "link_airport": "Aeropuerto El Catey",
       "link_lasTerrenas": "Las Terrenas",
-      "link_faq": "Preguntas frecuentes"
+      "link_faq": "Preguntas frecuentes",
+      "link_automatic": "Carros automáticos",
+      "link_monthly": "Alquiler por mes",
+      "link_quadGuide": "Guía de cuatrimotos"
     },
     "reviews": {
       "summary": "Calificación de {rating} sobre 5 según {count} reseñas de Google",
@@ -82,8 +85,20 @@
       "description": "Nuestros lugares favoritos en Las Terrenas: playas, el pueblo de los pescadores, El Limón, la península de Samaná. Explora con libertad con tu propio vehículo."
     },
     "aeroport": {
-      "title": "Aeropuerto El Catey – Las Terrenas: cómo llegar | IVJ Rentcar",
-      "description": "Las Terrenas está a unos 35 minutos en carro del aeropuerto de Samaná El Catey. No tenemos mostrador en el aeropuerto: los vehículos se entregan en nuestro local de Las Terrenas."
+      "title": "Aeropuerto El Catey – Las Terrenas: recoger su carro de alquiler | IVJ Rentcar",
+      "description": "Las Terrenas está a unos 35 minutos del aeropuerto El Catey. Le entregamos su vehículo en el aeropuerto a solicitud, en nuestra oficina o en su hotel."
+    },
+    "auto": {
+      "title": "Alquiler de carro automático en Las Terrenas | IVJ Rentcar",
+      "description": "Todos nuestros carros son automáticos, de gasolina y con aire acondicionado. Alquiler en Las Terrenas de {min} a {max} US$ por día. Reserva en línea o por WhatsApp."
+    },
+    "mois": {
+      "title": "Alquiler de carro por mes en Las Terrenas | IVJ Rentcar",
+      "description": "Alquile un carro, una cuatrimoto o una pasola por un mes en Las Terrenas: tarifa de larga duración desde 15 días, kilometraje ilimitado. Cotice por WhatsApp."
+    },
+    "quad": {
+      "title": "Alquiler de cuatrimotos en Las Terrenas: edad, depósito, dónde ir | IVJ Rentcar",
+      "description": "Cuatrimoto 300cc en Las Terrenas: 16 años mínimo, sin licencia, casco incluido, depósito de 300 US$. Precios por día, dónde ir y cómo reservar."
     },
     "guide": {
       "title": "Guía para alquilar un carro en Las Terrenas | IVJ Rentcar",
@@ -366,15 +381,59 @@
     "faq_link": "Preguntas frecuentes"
   },
   "aeroport": {
+    "breadcrumb": "Aeropuerto El Catey",
     "eyebrow": "Información práctica",
-    "title": "Cómo llegar del aeropuerto El Catey a Las Terrenas",
-    "p1": "Las Terrenas está en la costa norte de la península de Samaná.",
-    "p2": "Desde el aeropuerto de Samaná El Catey, el trayecto hasta Las Terrenas dura unos 35 minutos en carro.",
-    "p3": "Organiza tu transporte antes de llegar.",
-    "notice_title": "Importante",
-    "notice": "No tenemos mostrador en el aeropuerto. Los vehículos se entregan en nuestro local, Plaza Italia #22, Las Terrenas.",
-    "cta_reserver": "Solicitar un vehículo",
-    "cta_whatsapp": "Escríbenos por WhatsApp"
+    "h1": "Llegar por el aeropuerto El Catey y recoger su vehículo en Las Terrenas",
+    "lead": "El aeropuerto de Samaná El Catey está a unos 35 minutos en carro de Las Terrenas. IVJ Rentcar no tiene mostrador en el aeropuerto, pero puede entregarle allí su vehículo u organizar su traslado, con un cargo adicional. También puede recogerlo en nuestra oficina de Las Terrenas o en su hotel.",
+    "sections": [
+      {
+        "title": "Paso a paso",
+        "ordered": true,
+        "items": [
+          "Reserve antes de llegar, en línea o por WhatsApp, con la fecha, la hora de llegada y su número de vuelo.",
+          "Elija dónde recoger el vehículo: en el aeropuerto El Catey (con cargo), en nuestra oficina, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, o en su hotel.",
+          "Si prefiere no manejar al llegar, organizamos su traslado hasta Las Terrenas, con cargo. El monto se confirma al reservar.",
+          "Presente su licencia de conducir y un documento de identidad. El conductor de un carro debe tener al menos 25 años."
+        ]
+      },
+      {
+        "title": "Horario de la oficina",
+        "paragraphs": [
+          "La oficina abre de lunes a sábado, de 9:00 a 19:00, y cierra los domingos. ¿Llega de noche o un domingo? Podemos entregarle el vehículo fuera de este horario en el aeropuerto El Catey, con un cargo adicional."
+        ]
+      },
+      {
+        "title": "Al regresar",
+        "paragraphs": [
+          "Devuelva el vehículo con el tanque lleno. Cuente unos 35 minutos entre Las Terrenas y el aeropuerto El Catey."
+        ]
+      }
+    ],
+    "faq_title": "Preguntas frecuentes",
+    "faq": [
+      {
+        "question": "¿Tienen mostrador en el aeropuerto El Catey?",
+        "answer": "No, pero podemos entregarle el vehículo en el aeropuerto a solicitud, con un cargo adicional."
+      },
+      {
+        "question": "¿Pueden organizar el traslado desde el aeropuerto?",
+        "answer": "Sí, con un cargo que se confirma al reservar."
+      },
+      {
+        "question": "Llego fuera del horario, ¿qué hago?",
+        "answer": "Podemos entregarle el vehículo en el aeropuerto El Catey, con un cargo adicional."
+      },
+      {
+        "question": "¿Cuánto tiempo hay del aeropuerto El Catey a Las Terrenas?",
+        "answer": "Unos 35 minutos en carro."
+      },
+      {
+        "question": "¿Dónde está Las Terrenas?",
+        "answer": "En la costa norte de la península de Samaná, en la República Dominicana."
+      }
+    ],
+    "cta_primary": "Solicitar un vehículo",
+    "cta_whatsapp": "Escribir por WhatsApp"
   },
   "faq": {
     "title": "Preguntas frecuentes",
@@ -2173,5 +2232,187 @@
         "quads_link": "¿Prefieres un quad? Ver alquiler de cuatrimotos en Las Terrenas"
       }
     }
+  },
+  "autoPage": {
+    "breadcrumb": "Carro automático",
+    "eyebrow": "Alquiler de carros",
+    "h1": "Alquilar un carro automático en Las Terrenas",
+    "lead": "Sí, puede alquilar un carro automático en Las Terrenas: en IVJ Rentcar, todos nuestros carros son automáticos, de gasolina y con aire acondicionado. Ofrecemos {count} modelos, del compacto al de 7 plazas, de {min} a {max} US$ por día según el modelo y la duración.",
+    "prices_title": "Nuestros carros automáticos",
+    "prices_note": "Precio por día en dólares estadounidenses. El precio baja a partir de 4 días y luego a partir de 15 días.",
+    "sections": [
+      {
+        "title": "Qué incluye",
+        "items": [
+          "Kilometraje ilimitado.",
+          "Seguro básico incluido; seguro completo a solicitud.",
+          "Puede circular por toda la República Dominicana."
+        ]
+      },
+      {
+        "title": "Para alquilar",
+        "items": [
+          "Conductor de 25 años o más, con licencia de conducir vigente y documento de identidad.",
+          "Depósito: 1 000 US$ para el Kia Seltos, 500 US$ para los demás carros.",
+          "Aceptamos pago con tarjeta. Monedas: dólares estadounidenses, euros, dólares canadienses y pesos dominicanos.",
+          "El carro se recoge en nuestra oficina, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas. Entrega en su hotel a solicitud."
+        ]
+      }
+    ],
+    "faq_title": "Preguntas frecuentes",
+    "faq": [
+      {
+        "question": "¿Todos sus carros son automáticos?",
+        "answer": "Sí, todos nuestros carros son automáticos y de gasolina."
+      },
+      {
+        "question": "¿Qué carro automático conviene para una familia?",
+        "answer": "El Suzuki XL7 tiene 7 plazas; con las 7 plazas en uso, solo cabe una maleta. Para 5 personas con maletas, el Kia Seltos o el Hyundai Tucson 4x4 llevan 2 a 3 maletas."
+      },
+      {
+        "question": "¿Necesito un 4x4 en Las Terrenas?",
+        "answer": "Depende de su ruta. Cuéntenos por WhatsApp y le aconsejamos."
+      }
+    ],
+    "cta_primary": "Reservar",
+    "cta_whatsapp": "Escribir por WhatsApp"
+  },
+  "moisPage": {
+    "breadcrumb": "Alquiler por mes",
+    "eyebrow": "Larga duración",
+    "h1": "Alquiler por mes en Las Terrenas: carro, cuatrimoto o pasola",
+    "lead": "Para una estadía de un mes o más en Las Terrenas, IVJ Rentcar aplica su tarifa de larga duración desde 15 días de alquiler. Por 30 días, un carro automático cuesta desde {car} US$ y una pasola desde {scooter} US$.",
+    "lead_no_scooter": "Para una estadía de un mes o más en Las Terrenas, IVJ Rentcar aplica su tarifa de larga duración desde 15 días de alquiler. Por 30 días, un carro automático cuesta desde {car} US$.",
+    "prices_title": "Precio por 30 días",
+    "prices_note": "El precio por mes es la tarifa de larga duración indicada arriba: no hay una tarifa mensual aparte.",
+    "table": {
+      "vehicle": "Vehículo",
+      "daily": "Precio por día desde 15 días",
+      "total": "Total por 30 días"
+    },
+    "sections": [
+      {
+        "title": "Qué incluye",
+        "items": [
+          "Kilometraje ilimitado.",
+          "Seguro básico incluido para los carros; seguro completo a solicitud.",
+          "Los carros pueden circular por toda la República Dominicana; las cuatrimotos se quedan en los alrededores de Las Terrenas.",
+          "En caso de avería, contáctenos por WhatsApp: enviamos una grúa.",
+          "Para el mantenimiento durante el mes, escríbanos por WhatsApp."
+        ]
+      },
+      {
+        "title": "Condiciones",
+        "items": [
+          "Carros: conductor de 25 años o más, licencia de conducir vigente y documento de identidad. Cuatrimoto y pasola: 16 años mínimo.",
+          "Depósito: 1 000 US$ para el Kia Seltos, 500 US$ para los demás carros, 300 US$ para la cuatrimoto. El monto se confirma en la cotización.",
+          "Forma de pago por un mes: se acuerda por WhatsApp con la cotización.",
+          "Aceptamos pago con tarjeta. Monedas: dólares estadounidenses, euros, dólares canadienses y pesos dominicanos.",
+          "Entrega en nuestra oficina, Plaza Italia #22, Las Terrenas, o en su hotel o alojamiento a solicitud."
+        ]
+      }
+    ],
+    "faq_title": "Preguntas frecuentes",
+    "faq": [
+      {
+        "question": "¿Cuánto cuesta un carro por un mes en Las Terrenas?",
+        "answer": "De {min} a {max} US$ por 30 días según el modelo, con la tarifa de larga duración (precio por día desde 15 días × 30 días)."
+      },
+      {
+        "question": "¿Puedo extender el alquiler?",
+        "answer": "Sí, escríbanos por WhatsApp antes de la fecha de devolución para verificar la disponibilidad."
+      },
+      {
+        "question": "¿El kilometraje es limitado?",
+        "answer": "No, el kilometraje es ilimitado."
+      }
+    ],
+    "cta_primary": "Pedir cotización",
+    "cta_whatsapp": "Escribir por WhatsApp"
+  },
+  "quadPage": {
+    "breadcrumb": "Guía de cuatrimotos",
+    "eyebrow": "Cuatrimoto 300cc",
+    "h1": "Alquilar una cuatrimoto en Las Terrenas: edad, depósito y dónde ir",
+    "lead": "Para alquilar una cuatrimoto en Las Terrenas con IVJ Rentcar, basta con tener 16 años o más: no se exige licencia de conducir. Se pide un depósito de 300 US$, el casco está incluido y el precio va de {max} a {min} US$ por día según la duración.",
+    "facts_title": "Lo esencial",
+    "facts": [
+      {
+        "label": "Edad mínima",
+        "value": "16 años"
+      },
+      {
+        "label": "Licencia de conducir",
+        "value": "No se exige"
+      },
+      {
+        "label": "Depósito",
+        "value": "300 US$"
+      },
+      {
+        "label": "Casco",
+        "value": "Incluido"
+      },
+      {
+        "label": "Personas",
+        "value": "2 por cuatrimoto"
+      },
+      {
+        "label": "Alquiler mínimo",
+        "value": "Un día"
+      }
+    ],
+    "price_label": "Precio por día",
+    "price_value": "{t1} US$ (1 a 3 días), {t2} US$ (4 días o más), {t3} US$ (15 días o más)",
+    "sections": [
+      {
+        "title": "Dónde ir en cuatrimoto",
+        "paragraphs": [
+          "Las cuatrimotos son para los alrededores de Las Terrenas. Puede llegar hasta El Limón y su cascada, y parar en una playa al regreso.",
+          "Para ir más lejos en la península de Samaná, tome un carro: los carros pueden circular por toda la República Dominicana. ¿Duda sobre una ruta? Cuéntenos por WhatsApp."
+        ]
+      },
+      {
+        "title": "Cómo funciona",
+        "ordered": true,
+        "items": [
+          "Reserve en línea o por WhatsApp. Confirmamos la disponibilidad antes de cualquier compromiso.",
+          "Recoja la cuatrimoto en nuestra oficina, Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, con un documento de identidad.",
+          "Devuélvala en el mismo lugar con el tanque lleno. Si no, se cobra un cargo de 10 US$."
+        ],
+        "after": [
+          "Un retraso de más de 2 horas se cobra como un día adicional. Para alquileres largos, los precios son negociables."
+        ]
+      }
+    ],
+    "faq_title": "Preguntas frecuentes",
+    "faq": [
+      {
+        "question": "¿Qué edad hace falta para manejar una cuatrimoto en Las Terrenas?",
+        "answer": "16 años como mínimo. No se exige licencia de conducir."
+      },
+      {
+        "question": "¿Se puede ir a El Limón en cuatrimoto?",
+        "answer": "Sí, El Limón está dentro de los alrededores de Las Terrenas donde pueden circular las cuatrimotos."
+      },
+      {
+        "question": "¿Qué pasa si la cuatrimoto se avería?",
+        "answer": "Contáctenos por WhatsApp: enviamos una grúa."
+      },
+      {
+        "question": "¿Qué pasa si la cuatrimoto sufre daños?",
+        "answer": "Se retiene una parte del depósito."
+      }
+    ],
+    "cta_primary": "Ver la cuatrimoto 300cc",
+    "cta_whatsapp": "Escribir por WhatsApp"
+  },
+  "related": {
+    "title": "También le puede interesar",
+    "auto": "Alquilar un carro automático en Las Terrenas",
+    "mois": "Alquiler por mes en Las Terrenas",
+    "quad": "Alquilar una cuatrimoto en Las Terrenas",
+    "aeroport": "Llegar por el aeropuerto El Catey",
+    "guide": "Guía de alquiler en Las Terrenas"
   }
 }

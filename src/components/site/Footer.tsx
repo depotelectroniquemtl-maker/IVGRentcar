@@ -136,6 +136,21 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
                 </LocaleLink>
               </li>
               <li>
+                <LocaleLink href="/location-voiture-automatique-las-terrenas" className={LINK_CLASS}>
+                  {t("footer.link_automatic")}
+                </LocaleLink>
+              </li>
+              <li>
+                <LocaleLink href="/location-voiture-au-mois-las-terrenas" className={LINK_CLASS}>
+                  {t("footer.link_monthly")}
+                </LocaleLink>
+              </li>
+              <li>
+                <LocaleLink href="/guide-quad-las-terrenas" className={LINK_CLASS}>
+                  {t("footer.link_quadGuide")}
+                </LocaleLink>
+              </li>
+              <li>
                 <LocaleLink href="/las-terrenas" className={LINK_CLASS}>
                   {t("footer.link_lasTerrenas")}
                 </LocaleLink>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminTranslator, getContratTranslator } from "@/lib/admin-i18n";
+import { lireSignatureGerante } from "@/lib/signature-gerante";
 import { ContratImpression } from "@/components/admin/ContratImpression";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
@@ -69,6 +70,7 @@ export default async function ContratViergePage({
           modele: vierge.modele,
           numero: vierge.numero,
           signatureClient: null,
+          signatureGerante: await lireSignatureGerante(),
           cliente: null,
           vehicule: null,
           reservation: null,

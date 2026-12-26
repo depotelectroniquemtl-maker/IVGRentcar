@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
+import { soldeAvecAssurance } from "@/lib/prix-reservation";
 import { NIVEAUX_ESSENCE, accessoiresDuModele, type ModeleContrat } from "@/lib/contrat-accessoires";
 import { Card, inputClass, labelClass, primaryButtonClass, secondaryLinkClass } from "@/components/admin/form-ui";
 
@@ -39,6 +40,8 @@ export function ContratForm({
   title,
   reservationId,
   prixTotalUsd,
+  prixLocationUsd = prixTotalUsd,
+  assuranceUsd = null,
   couleurVehiculeParDefaut,
   garantesGuardados,
   contrat,
@@ -46,7 +49,12 @@ export function ContratForm({
 }: {
   title: string;
   reservationId: string;
+  // Montant à payer : location + assurance (base du solde proposé).
   prixTotalUsd: number | null;
+  // Location seule et montant de l'assurance (migration 0051) : corrigent un solde enregistré
+  // avant la saisie de l'assurance.
+  prixLocationUsd?: number | null;
+  assuranceUsd?: number | null;
   couleurVehiculeParDefaut: string | null;
   garantesGuardados: GaranteGuardado[];
   contrat?: Contrat;
@@ -64,7 +72,9 @@ export function ContratForm({
   );
   const [deducible, setDeducible] = useState(contrat?.deducible_usd?.toString() ?? "");
   const [abono, setAbono] = useState(contrat?.abono_usd?.toString() ?? "");
-  const [solde, setSolde] = useState(contrat?.solde_usd?.toString() ?? "");
+  const [solde, setSolde] = useState(
+    soldeAvecAssurance(contrat?.solde_usd, prixLocationUsd, contrat?.abono_usd, assuranceUsd)?.toString() ?? "",
+  );
   const [niveauEssence, setNiveauEssence] = useState(contrat?.niveau_essence ?? "");
   const [moyenPaiement, setMoyenPaiement] = useState(contrat?.moyen_paiement ?? "");
   const [deviseRecue, setDeviseRecue] = useState(contrat?.devise_recue ?? "");

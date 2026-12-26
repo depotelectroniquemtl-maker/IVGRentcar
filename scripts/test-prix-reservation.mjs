@@ -6,10 +6,13 @@ import { joursLocation } from "../src/lib/calendrier-dates.ts";
 import {
   erreurPrix,
   etatInitial,
+  montantAPayer,
+  montantAssurance,
   peutRevenirAuto,
   prixJourAffiche,
   prixJourDepuisTotal,
   reducerPrix,
+  soldeAvecAssurance,
   totalDepuisPrixJour,
 } from "../src/lib/prix-reservation.ts";
 
@@ -172,4 +175,30 @@ test("validation : prix par jour > 0, jours ≥ 1", () => {
   assert.equal(erreurPrix(run(base, { type: "prixJour", valeur: "" })), "prix_jour");
   assert.equal(erreurPrix(run(base, { type: "total", valeur: "0" })), "prix_jour");
   assert.equal(erreurPrix(run(base, { type: "jours", jours: null })), "jours");
+});
+
+test("assurance : prix par jour × jours, ajoutée au montant à payer, jamais au prix de la location", () => {
+  assert.equal(montantAssurance(15, 4), 60);
+  assert.equal(montantAssurance("15", 4), 60);
+  assert.equal(montantAssurance(12.5, 3), 37.5);
+  assert.equal(montantAssurance(null, 4), null);
+  assert.equal(montantAssurance("", 4), null);
+  assert.equal(montantAssurance(0, 4), null);
+  assert.equal(montantAssurance(15, null), null);
+  assert.equal(montantAPayer(240, 15, 4), 300);
+  assert.equal(montantAPayer("240", null, 4), 240);
+  assert.equal(montantAPayer(null, 15, 4), null);
+});
+
+test("solde du contrat : l'assurance s'ajoute seulement à un solde calculé sans elle", () => {
+  // Solde enregistré = 240 − 100 (calculé avant l'assurance) : 140 + 60.
+  assert.equal(soldeAvecAssurance(140, 240, 100, 60), 200);
+  // Sans acompte.
+  assert.equal(soldeAvecAssurance(240, 240, null, 60), 300);
+  // Solde déjà calculé avec l'assurance, ou modifié à la main : inchangé.
+  assert.equal(soldeAvecAssurance(200, 240, 100, 60), 200);
+  assert.equal(soldeAvecAssurance(90, 240, 100, 60), 90);
+  // Pas d'assurance ou pas de solde : comme avant.
+  assert.equal(soldeAvecAssurance(140, 240, 100, null), 140);
+  assert.equal(soldeAvecAssurance(null, 240, 100, 60), null);
 });

@@ -7,6 +7,8 @@ import { AnnulerReservationButton } from "@/components/admin/AnnulerReservationB
 import { MarcarDevueltoButton } from "@/components/admin/MarcarDevueltoButton";
 import { PaiementsReservation } from "@/components/admin/PaiementsReservation";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
+import { joursLocation } from "@/lib/calendrier-dates";
+import { montantAPayer } from "@/lib/prix-reservation";
 
 export default async function EditarReservaPage({
   params,
@@ -36,6 +38,14 @@ export default async function EditarReservaPage({
     .select("masquer_prix_jour")
     .eq("id", id)
     .maybeSingle();
+
+  // Même principe pour le prix de l'assurance par jour (migration 0051).
+  const { data: optionAssurance } = await supabase
+    .from("reservations")
+    .select("assurance_prix_jour_usd")
+    .eq("id", id)
+    .maybeSingle();
+  const assuranceJour = optionAssurance?.assurance_prix_jour_usd ?? null;
 
   // Même principe pour l'annulation (migration 0045) : motif et date absents tant qu'elle
   // n'est pas appliquée.
@@ -115,6 +125,7 @@ export default async function EditarReservaPage({
         reservation={{
           ...reservation,
           masquer_prix_jour: optionContrat?.masquer_prix_jour ?? false,
+          assurance_prix_jour_usd: assuranceJour,
           motif_annulation: annulation?.motif_annulation ?? null,
           annulee_le: annulation?.annulee_le ?? null,
           statut: reservation.statut as "en_attente" | "confirmee" | "annulee",
@@ -123,7 +134,11 @@ export default async function EditarReservaPage({
       {/* Registre des paiements (hors du formulaire : il a son propre enregistrement). */}
       <PaiementsReservation
         reservationId={reservation.id}
-        prixTotal={reservation.prix_total_usd}
+        prixTotal={montantAPayer(
+          reservation.prix_total_usd,
+          assuranceJour,
+          joursLocation(reservation.date_debut, reservation.date_fin),
+        )}
         langueClient={reservation.clients?.langue ?? null}
       />
     </div>

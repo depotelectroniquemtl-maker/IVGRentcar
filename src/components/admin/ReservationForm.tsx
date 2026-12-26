@@ -13,6 +13,8 @@ import {
   etatInitial,
   peutRevenirAuto,
   prixJourAffiche,
+  montantAPayer,
+  montantAssurance,
   prixJourDepuisTotal,
   reducerPrix,
 } from "@/lib/prix-reservation";
@@ -48,6 +50,8 @@ type Reservation = {
   assurance: string | null;
   // Absent si la migration 0043 n'est pas encore appliquée : traité comme « non coché ».
   masquer_prix_jour?: boolean | null;
+  // Absent si la migration 0051 n'est pas encore appliquée : traité comme « pas d'assurance ».
+  assurance_prix_jour_usd?: number | null;
   // Absents si la migration 0045 n'est pas encore appliquée.
   motif_annulation?: string | null;
   annulee_le?: string | null;
@@ -134,6 +138,9 @@ export function ReservationForm({
   );
   const [caution, setCaution] = useState(reservation?.caution_usd?.toString() ?? "");
   const [assurance, setAssurance] = useState(reservation?.assurance ?? "");
+  // Prix de l'assurance par jour (migration 0051), envoyé seulement s'il a changé.
+  const assuranceJourInitiale = reservation?.assurance_prix_jour_usd?.toString() ?? "";
+  const [assuranceJour, setAssuranceJour] = useState(assuranceJourInitiale);
   const masquerPrixJourInitial = reservation?.masquer_prix_jour ?? false;
   const [masquerPrixJour, setMasquerPrixJour] = useState(masquerPrixJourInitial);
   const [notes, setNotes] = useState(reservation?.notes ?? "");
@@ -177,6 +184,8 @@ export function ReservationForm({
   const [tentative, setTentative] = useState(false);
   const prixJour = prixJourAffiche(prix);
   const erreurTarif = erreurPrix(prix);
+  const totalAssurance = montantAssurance(assuranceJour.trim(), jours);
+  const totalAPayer = montantAPayer(prix.total, assuranceJour.trim(), jours);
 
   useEffect(() => {
     dispatchPrix({ type: "jours", jours });
@@ -430,6 +439,9 @@ export function ReservationForm({
       // Envoyé seulement si la case a changé : enregistrer une réservation ne dépend donc
       // pas de la colonne tant que personne ne coche la case.
       ...(masquerPrixJour !== masquerPrixJourInitial ? { masquer_prix_jour: masquerPrixJour } : {}),
+      ...(assuranceJour.trim() !== assuranceJourInitiale
+        ? { assurance_prix_jour_usd: assuranceJour.trim() ? Number(assuranceJour) : null }
+        : {}),
       notes: notes || null,
       ...(demandeId ? { demande_id: demandeId } : {}),
     };
@@ -713,6 +725,29 @@ export function ReservationForm({
                 onChange={(e) => setCaution(e.target.value)}
                 className={inputClass}
               />
+            </label>
+
+            <label className="block text-sm">
+              <span className={labelClass}>{t("field_assurance_prix_jour")}</span>
+              <input
+                type="number"
+                min={0}
+                step="0.01"
+                value={assuranceJour}
+                onChange={(e) => setAssuranceJour(e.target.value)}
+                data-testid="assurance-prix-jour"
+                className={inputClass}
+              />
+              <span className="mt-1 block text-xs text-ink-soft">
+                {totalAssurance !== null && jours !== null
+                  ? t("assurance_calcul", {
+                      prixJour: Number(assuranceJour),
+                      jours,
+                      montant: totalAssurance,
+                      total: totalAPayer ?? totalAssurance,
+                    })
+                  : t("field_assurance_prix_jour_hint")}
+              </span>
             </label>
 
             <label className="block text-sm">

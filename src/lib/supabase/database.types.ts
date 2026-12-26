@@ -702,6 +702,7 @@ export type Database = {
       reservations: {
         Row: {
           assurance: string | null
+          assurance_prix_jour_usd: number | null
           marge_preparation_minutes: number
           masquer_prix_jour: boolean
           motif_annulation: string | null
@@ -727,6 +728,7 @@ export type Database = {
         }
         Insert: {
           assurance?: string | null
+          assurance_prix_jour_usd?: number | null
           marge_preparation_minutes?: number
           masquer_prix_jour?: boolean
           motif_annulation?: string | null
@@ -752,6 +754,7 @@ export type Database = {
         }
         Update: {
           assurance?: string | null
+          assurance_prix_jour_usd?: number | null
           marge_preparation_minutes?: number
           masquer_prix_jour?: boolean
           motif_annulation?: string | null

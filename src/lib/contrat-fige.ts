@@ -14,6 +14,8 @@ export type ContenuFige = {
     heure_fin: string | null;
     prix_total_usd: number | null;
     assurance: string | null;
+    // Copies faites après la migration 0051 seulement.
+    assurance_prix_jour_usd?: number | null;
     masquer_prix_jour: boolean | null;
     clients: {
       nom: string;

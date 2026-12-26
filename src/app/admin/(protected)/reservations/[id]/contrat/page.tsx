@@ -9,7 +9,7 @@ import { modeleContratDeType } from "@/lib/contrat-accessoires";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
 import { joursLocation } from "@/lib/calendrier-dates";
-import { prixJourDepuisTotal } from "@/lib/prix-reservation";
+import { montantAssurance, prixJourDepuisTotal, soldeAvecAssurance } from "@/lib/prix-reservation";
 import { lireContenuFige } from "@/lib/contrat-fige";
 
 // Titre de document dédié pour cette page : sert de fallback si l'utilisateur imprime
@@ -92,10 +92,20 @@ export default async function ContratImprimablePage({
     ? fige.reservation.masquer_prix_jour === true
     : optionContrat?.masquer_prix_jour === true;
 
+  // Prix de l'assurance par jour (migration 0051), lu à part comme masquer_prix_jour.
+  // Contrat signé : le prix de la copie figée (absent des copies faites avant la migration).
+  const { data: optionAssurance } = fige
+    ? { data: null }
+    : await supabase.from("reservations").select("assurance_prix_jour_usd").eq("id", id).maybeSingle();
+  const assuranceJour = fige
+    ? (fige.reservation.assurance_prix_jour_usd ?? null)
+    : (optionAssurance?.assurance_prix_jour_usd ?? null);
+
   // Mêmes fonctions que le formulaire de réservation : jours loués et prix par jour = total ÷ jours.
   const dias = joursLocation(source.date_debut, source.date_fin);
   const precioPorDia =
     source.prix_total_usd != null ? prixJourDepuisTotal(source.prix_total_usd, dias) : null;
+  const totalAssurance = montantAssurance(assuranceJour, dias);
 
   // Modèle imprimé selon le type de la catégorie du véhicule (voiture / quad / scooter) ;
   // repli sur le modèle automobile si le type manque.
@@ -133,6 +143,7 @@ export default async function ContratImprimablePage({
       masquerPrixJour,
       precioTotal: source.prix_total_usd,
       assurance: source.assurance,
+      montantAssurance: totalAssurance,
     },
     contrat: contrat
       ? {
@@ -140,7 +151,7 @@ export default async function ContratImprimablePage({
           couleurVehicule: contrat.couleur_vehicule,
           deducibleUsd: contrat.deducible_usd,
           abonoUsd: contrat.abono_usd,
-          soldeUsd: contrat.solde_usd,
+          soldeUsd: soldeAvecAssurance(contrat.solde_usd, source.prix_total_usd, contrat.abono_usd, totalAssurance),
           niveauEssence: contrat.niveau_essence,
           accessoires: (contrat.accessoires as Record<string, boolean>) ?? {},
           garantNom: contrat.garant_nom,

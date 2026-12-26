@@ -175,3 +175,48 @@ export function peutRevenirAuto(etat: EtatPrix): boolean {
   const pj = nombre(etat.prixJour);
   return pj === null || !memePrix(pj, etat.autoJour);
 }
+
+// Assurance (migration 0051) : prix par jour saisi dans la réservation, colonne
+// reservations.assurance_prix_jour_usd. Le montant de l'assurance = prix par jour × jours ;
+// il n'est jamais compris dans prix_total_usd (prix de la location seule) mais s'ajoute au
+// montant à payer (solde du contrat, paiements, reçus).
+
+/** Montant de l'assurance pour la location, au centime. Null si aucun prix d'assurance. */
+export function montantAssurance(
+  assuranceJour: number | string | null | undefined,
+  jours: number | null,
+): number | null {
+  if (assuranceJour === null || assuranceJour === undefined || assuranceJour === "" || jours === null) return null;
+  const pj = Number(assuranceJour);
+  if (!Number.isFinite(pj) || pj <= 0) return null;
+  return totalDepuisPrixJour(jours, pj);
+}
+
+/** Montant à payer = prix de la location + assurance. Null si aucun prix de location. */
+export function montantAPayer(
+  prixTotal: number | string | null | undefined,
+  assuranceJour: number | string | null | undefined,
+  jours: number | null,
+): number | null {
+  if (prixTotal === null || prixTotal === undefined || prixTotal === "") return null;
+  return arrondi2(Number(prixTotal) + (montantAssurance(assuranceJour, jours) ?? 0));
+}
+
+/**
+ * Solde à imprimer quand un prix d'assurance existe. Le solde enregistré au contrat
+ * (contrats_location.solde_usd) a pu être calculé avant la saisie de l'assurance
+ * (prix de la location − acompte) : dans ce cas seulement, l'assurance lui est ajoutée.
+ * Un solde modifié à la main (autre valeur) est imprimé tel quel.
+ */
+export function soldeAvecAssurance(
+  soldeEnregistre: number | string | null | undefined,
+  prixTotal: number | string | null | undefined,
+  abono: number | string | null | undefined,
+  assurance: number | null,
+): number | null {
+  if (soldeEnregistre === null || soldeEnregistre === undefined || soldeEnregistre === "") return null;
+  const solde = Number(soldeEnregistre);
+  if (assurance === null || prixTotal === null || prixTotal === undefined || prixTotal === "") return solde;
+  const sansAssurance = Number(prixTotal) - (abono === null || abono === undefined || abono === "" ? 0 : Number(abono));
+  return memePrix(solde, sansAssurance) ? arrondi2(solde + assurance) : solde;
+}

@@ -6,7 +6,8 @@ import { getAdminTranslator, getRecuTranslator } from "@/lib/admin-i18n";
 import { isAdminLocale, type AdminLocale } from "@/lib/admin-locale";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
-import { formatDate } from "@/lib/calendrier-dates";
+import { formatDate, joursLocation } from "@/lib/calendrier-dates";
+import { montantAPayer } from "@/lib/prix-reservation";
 import { formatMontant, resumePaiements } from "@/lib/paiements";
 import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_NAME, BUSINESS_RNC, PHONE_DISPLAY } from "@/lib/constants";
 
@@ -36,6 +37,19 @@ export default async function RecuPaiementPage({
     .single();
   if (!reservation) notFound();
 
+  // Prix de l'assurance par jour (migration 0051), lu à part : absent tant que la migration
+  // n'est pas appliquée. Montant à payer = location + assurance × jours.
+  const { data: optionAssurance } = await supabase
+    .from("reservations")
+    .select("assurance_prix_jour_usd")
+    .eq("id", id)
+    .maybeSingle();
+  const prixAPayer = montantAPayer(
+    reservation.prix_total_usd,
+    optionAssurance?.assurance_prix_jour_usd ?? null,
+    joursLocation(reservation.date_debut, reservation.date_fin),
+  );
+
   const { data: paiements } = await supabase
     .from("paiements")
     .select("id, numero, type, montant, devise, montant_usd, moyen, date_paiement, note, recu_par_nom, annule_le")
@@ -53,7 +67,7 @@ export default async function RecuPaiementPage({
   const t = getRecuTranslator(langue);
 
   const resume = resumePaiements(
-    reservation.prix_total_usd,
+    prixAPayer,
     (paiements ?? []).filter((p) => p.numero <= paiement.numero),
   );
   const usd = (x: number) => formatMontant(x, "usd", langue);
@@ -140,7 +154,7 @@ export default async function RecuPaiementPage({
         </div>
 
         <dl className="mt-6 text-sm">
-          {reservation.prix_total_usd !== null && ligne(t("prix_convenu"), usd(Number(reservation.prix_total_usd)))}
+          {prixAPayer !== null && ligne(t("prix_convenu"), usd(prixAPayer))}
           {ligne(t("encaisse"), usd(resume.encaisse))}
           {resume.reste !== null &&
             ligne(resume.reste < 0 ? t("trop_percu") : t("reste"), usd(Math.abs(resume.reste)))}

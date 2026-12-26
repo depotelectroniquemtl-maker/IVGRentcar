@@ -79,6 +79,8 @@ export type ContratPrintableData = {
     masquerPrixJour?: boolean;
     precioTotal: number | null;
     assurance: string | null;
+    // Montant de l'assurance (prix par jour × jours, migration 0051), ligne « Seguro ».
+    montantAssurance?: number | null;
   } | null;
   contrat: {
     heureRemise: string | null;
@@ -115,6 +117,16 @@ function dateHeure(date: string | null | undefined, heure: string | null | undef
 
 function montant(n: number | null | undefined): string | null {
   return n == null ? null : String(n);
+}
+
+// Ligne « Seguro » : montant de l'assurance, suivi des détails écrits (police, assureur).
+function ligneSeguro(
+  r: { assurance: string | null; montantAssurance?: number | null } | null | undefined,
+): string | null {
+  const m = montant(r?.montantAssurance);
+  const details = r?.assurance?.trim() || null;
+  if (m && details) return `${m} (${details})`;
+  return m ?? details;
 }
 
 function Titre({ children, note }: { children: ReactNode; note?: string }) {
@@ -307,7 +319,7 @@ export function ContratPrintable({ data, t }: { data: ContratPrintableData; t: C
               value={reservation ? String(reservation.diasRentado) : null}
             />
             <LigneMontant label={L.precio_total} value={montant(reservation?.precioTotal)} />
-            <LigneMontant label={L.seguro} value={reservation?.assurance} />
+            <LigneMontant label={L.seguro} value={ligneSeguro(reservation)} />
             <LigneMontant label={L.anticipo} value={montant(contrat?.abonoUsd)} />
             <div className="mt-[2pt] border-t border-black pt-[1pt]">
               <LigneMontant label={L.saldo} value={montant(contrat?.soldeUsd)} gras />

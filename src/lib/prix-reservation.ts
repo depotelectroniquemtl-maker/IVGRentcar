@@ -220,3 +220,22 @@ export function soldeAvecAssurance(
   const sansAssurance = Number(prixTotal) - (abono === null || abono === undefined || abono === "" ? 0 : Number(abono));
   return memePrix(solde, sansAssurance) ? arrondi2(solde + assurance) : solde;
 }
+
+/**
+ * Solde imprimé sur le contrat. Solde enregistré : voir soldeAvecAssurance. Aucun solde
+ * enregistré (contrat pas encore finalisé, ou acompte jamais saisi) : location + assurance
+ * − acompte. Null seulement sans prix de location.
+ */
+export function soldeAImprimer(
+  soldeEnregistre: number | string | null | undefined,
+  prixTotal: number | string | null | undefined,
+  abono: number | string | null | undefined,
+  assurance: number | null,
+): number | null {
+  if (soldeEnregistre !== null && soldeEnregistre !== undefined && soldeEnregistre !== "") {
+    return soldeAvecAssurance(soldeEnregistre, prixTotal, abono, assurance);
+  }
+  if (prixTotal === null || prixTotal === undefined || prixTotal === "") return null;
+  const acompte = abono === null || abono === undefined || abono === "" ? 0 : Number(abono);
+  return arrondi2(Number(prixTotal) + (assurance ?? 0) - acompte);
+}

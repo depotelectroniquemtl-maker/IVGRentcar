@@ -12,6 +12,7 @@ import {
   prixJourAffiche,
   prixJourDepuisTotal,
   reducerPrix,
+  soldeAImprimer,
   soldeAvecAssurance,
   totalDepuisPrixJour,
 } from "../src/lib/prix-reservation.ts";
@@ -201,4 +202,13 @@ test("solde du contrat : l'assurance s'ajoute seulement à un solde calculé san
   // Pas d'assurance ou pas de solde : comme avant.
   assert.equal(soldeAvecAssurance(140, 240, 100, null), 140);
   assert.equal(soldeAvecAssurance(null, 240, 100, 60), null);
+});
+
+test("solde imprimé : calculé quand aucun solde n'est enregistré", () => {
+  assert.equal(soldeAImprimer(null, 240, null, 60), 300);
+  assert.equal(soldeAImprimer(null, 240, 100, 60), 200);
+  assert.equal(soldeAImprimer("", "240.00", null, null), 240);
+  assert.equal(soldeAImprimer(null, null, null, 60), null);
+  assert.equal(soldeAImprimer(140, 240, 100, 60), 200);
+  assert.equal(soldeAImprimer(90, 240, 100, 60), 90);
 });

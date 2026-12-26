@@ -9,7 +9,7 @@ import { modeleContratDeType } from "@/lib/contrat-accessoires";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { secondaryLinkClass } from "@/components/admin/form-ui";
 import { joursLocation } from "@/lib/calendrier-dates";
-import { montantAssurance, prixJourDepuisTotal, soldeAvecAssurance } from "@/lib/prix-reservation";
+import { montantAssurance, prixJourDepuisTotal, soldeAImprimer } from "@/lib/prix-reservation";
 import { lireContenuFige } from "@/lib/contrat-fige";
 
 // Titre de document dédié pour cette page : sert de fallback si l'utilisateur imprime
@@ -144,6 +144,8 @@ export default async function ContratImprimablePage({
       precioTotal: source.prix_total_usd,
       assurance: source.assurance,
       montantAssurance: totalAssurance,
+      // Solde quand aucun contrat n'est encore enregistré : location + assurance.
+      saldo: soldeAImprimer(null, source.prix_total_usd, null, totalAssurance),
     },
     contrat: contrat
       ? {
@@ -151,7 +153,7 @@ export default async function ContratImprimablePage({
           couleurVehicule: contrat.couleur_vehicule,
           deducibleUsd: contrat.deducible_usd,
           abonoUsd: contrat.abono_usd,
-          soldeUsd: soldeAvecAssurance(contrat.solde_usd, source.prix_total_usd, contrat.abono_usd, totalAssurance),
+          soldeUsd: soldeAImprimer(contrat.solde_usd, source.prix_total_usd, contrat.abono_usd, totalAssurance),
           niveauEssence: contrat.niveau_essence,
           accessoires: (contrat.accessoires as Record<string, boolean>) ?? {},
           garantNom: contrat.garant_nom,

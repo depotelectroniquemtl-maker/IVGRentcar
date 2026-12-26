@@ -81,6 +81,8 @@ export type ContratPrintableData = {
     assurance: string | null;
     // Montant de l'assurance (prix par jour × jours, migration 0051), ligne « Seguro ».
     montantAssurance?: number | null;
+    // Solde imprimé quand aucun contrat n'est encore enregistré.
+    saldo?: number | null;
   } | null;
   contrat: {
     heureRemise: string | null;
@@ -322,7 +324,7 @@ export function ContratPrintable({ data, t }: { data: ContratPrintableData; t: C
             <LigneMontant label={L.seguro} value={ligneSeguro(reservation)} />
             <LigneMontant label={L.anticipo} value={montant(contrat?.abonoUsd)} />
             <div className="mt-[2pt] border-t border-black pt-[1pt]">
-              <LigneMontant label={L.saldo} value={montant(contrat?.soldeUsd)} gras />
+              <LigneMontant label={L.saldo} value={montant(contrat ? contrat.soldeUsd : reservation?.saldo)} gras />
             </div>
           </div>
           <div className="mt-[4pt] border border-black px-[6pt] py-[3pt]">

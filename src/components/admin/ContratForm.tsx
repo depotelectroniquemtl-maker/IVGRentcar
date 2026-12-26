@@ -73,7 +73,11 @@ export function ContratForm({
   const [deducible, setDeducible] = useState(contrat?.deducible_usd?.toString() ?? "");
   const [abono, setAbono] = useState(contrat?.abono_usd?.toString() ?? "");
   const [solde, setSolde] = useState(
-    soldeAvecAssurance(contrat?.solde_usd, prixLocationUsd, contrat?.abono_usd, assuranceUsd)?.toString() ?? "",
+    // Solde vide : proposé tout de suite (location + assurance − acompte), toujours modifiable.
+    (contrat?.solde_usd == null && prixTotalUsd != null
+      ? prixTotalUsd - (contrat?.abono_usd ?? 0)
+      : soldeAvecAssurance(contrat?.solde_usd, prixLocationUsd, contrat?.abono_usd, assuranceUsd)
+    )?.toString() ?? "",
   );
   const [niveauEssence, setNiveauEssence] = useState(contrat?.niveau_essence ?? "");
   const [moyenPaiement, setMoyenPaiement] = useState(contrat?.moyen_paiement ?? "");

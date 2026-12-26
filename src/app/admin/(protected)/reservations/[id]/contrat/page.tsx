@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminLocale, getAdminTranslator, getContratTranslator } from "@/lib/admin-i18n";
+import { lireSignatureGerante } from "@/lib/signature-gerante";
 import { ContratImpression } from "@/components/admin/ContratImpression";
 import { modeleContratDeType } from "@/lib/contrat-accessoires";
 import { PrintButton } from "@/components/admin/PrintButton";
@@ -104,6 +105,7 @@ export default async function ContratImprimablePage({
     modele,
     numero: String(source.numero),
     signatureClient: contrat?.signature_client ?? null,
+    signatureGerante: await lireSignatureGerante(),
     cliente: {
       nom: source.clients.nom,
       adresse: source.clients.adresse,

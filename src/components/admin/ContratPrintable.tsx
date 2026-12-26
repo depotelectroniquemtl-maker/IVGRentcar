@@ -49,6 +49,8 @@ export type ContratPrintableData = {
   // Copie imprimée : la case correspondante est cochée. null = contrat vierge, aucune case.
   copyLabel: "cliente" | "compania" | null;
   signatureClient: string | null;
+  // Signature de la gérante (lireSignatureGerante), imprimée aussi sur les contrats vierges.
+  signatureGerante: string | null;
   cliente: {
     nom: string;
     adresse: string | null;
@@ -157,7 +159,7 @@ function Case({ coche }: { coche: boolean }) {
 }
 
 export function ContratPrintable({ data, t }: { data: ContratPrintableData; t: ContratTranslator }) {
-  const { modele, numero, cliente, vehicule, reservation, contrat, copyLabel, signatureClient } = data;
+  const { modele, numero, cliente, vehicule, reservation, contrat, copyLabel, signatureClient, signatureGerante } = data;
   const config = CONFIG[modele];
   const accessoires = accessoiresDuModele(modele);
 
@@ -402,18 +404,18 @@ export function ContratPrintable({ data, t }: { data: ContratPrintableData; t: C
         {[
           { label: L.firma_cliente, imagen: signatureClient, nombre: null },
           { label: L.firma_garante, imagen: null, nombre: null },
-          // Signature de la gérante : asset statique, imprimée sur tous les contrats,
-          // y compris les contrats vierges.
+          // Signature de la gérante : lue en base (accès réservé), imprimée sur tous les
+          // contrats, y compris les contrats vierges.
           {
             label: L.firma_entregado_por,
-            imagen: "/firma-isabel-hulmann.png",
+            imagen: signatureGerante,
             nombre: ENTREPRISE.gerante,
           },
         ].map(({ label, imagen, nombre }) => (
           <div key={label} className="flex flex-col">
             <div className="flex h-[26pt] items-end justify-center border-b border-black">
               {imagen && (
-                // eslint-disable-next-line @next/next/no-img-element -- data URI (signature écran) ou asset statique
+                // eslint-disable-next-line @next/next/no-img-element -- data URI (signature écran ou signature de la gérante)
                 <img src={imagen} alt="" className="max-h-[24pt] object-contain" />
               )}
             </div>

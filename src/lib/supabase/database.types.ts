@@ -266,6 +266,24 @@ export type Database = {
           },
         ]
       }
+      signature_gerante: {
+        Row: {
+          id: number
+          image: string
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          image: string
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          image?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       demandes_reservation: {
         Row: {
           client_id: string | null

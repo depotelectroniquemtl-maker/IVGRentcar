@@ -63,6 +63,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           email: string | null
+          etiquettes: string[]
           id: string
           langue: string | null
           nationalite: string | null
@@ -73,6 +74,7 @@ export type Database = {
           passeport_expiration: string | null
           permis_expiration: string | null
           residencia: string | null
+          source: string | null
           telephone: string | null
           telephone_a_verifier: boolean
           telephone_original: string | null
@@ -84,6 +86,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email?: string | null
+          etiquettes?: string[]
           id?: string
           langue?: string | null
           nationalite?: string | null
@@ -94,6 +97,7 @@ export type Database = {
           passeport_expiration?: string | null
           permis_expiration?: string | null
           residencia?: string | null
+          source?: string | null
           telephone?: string | null
           telephone_a_verifier?: boolean
           telephone_original?: string | null
@@ -105,6 +109,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email?: string | null
+          etiquettes?: string[]
           id?: string
           langue?: string | null
           nationalite?: string | null
@@ -115,6 +120,7 @@ export type Database = {
           passeport_expiration?: string | null
           permis_expiration?: string | null
           residencia?: string | null
+          source?: string | null
           telephone?: string | null
           telephone_a_verifier?: boolean
           telephone_original?: string | null
@@ -1122,6 +1128,10 @@ export type Database = {
       }
       est_admin: { Args: never; Returns: boolean }
       est_staff: { Args: never; Returns: boolean }
+      fusionner_clients: {
+        Args: { p_garder: string; p_supprimer: string }
+        Returns: undefined
+      }
       periodes_indisponibles_vehicule: {
         Args: { p_vehicule_id: string }
         Returns: {

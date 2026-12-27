@@ -89,7 +89,12 @@ export const FLEET_PAGES: Record<FleetPageSlug, FleetPageConfig> = {
   "hyundai-tucson-4x4": {
     hub: "voitures",
     label: "Hyundai Tucson 4x4",
-    photos: [{ src: "/fleet/hyundai-tucson-4x4.jpg", width: 1200, height: 800 }],
+    // Photos réelles du véhicule (déc. 2026).
+    photos: [
+      { src: "/fleet/hyundai-tucson-las-terrenas-principale.jpg", width: 1500, height: 1125 },
+      { src: "/fleet/hyundai-tucson-las-terrenas-trois-quarts-avant.jpg", width: 1500, height: 1125 },
+      { src: "/fleet/hyundai-tucson-las-terrenas-face.jpg", width: 1500, height: 1125 },
+    ],
     related: ["kia-seltos", "suzuki-xl7"],
   },
   changan: {

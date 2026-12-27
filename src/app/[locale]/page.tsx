@@ -63,7 +63,7 @@ export default async function HomePage({
           />
           <div className="absolute inset-0 hidden bg-gradient-to-l from-black/75 via-black/55 via-50% to-transparent to-70% lg:block" />
         </div>
-        <div className="relative z-10 flex flex-col items-start gap-4 px-6 py-10 sm:px-10 lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:justify-center lg:py-16 lg:pl-8 lg:pr-[4vw]">
+        <div className="relative z-10 flex flex-col items-start gap-4 px-6 py-10 sm:px-10 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[42%] xl:w-1/2 lg:justify-center lg:py-16 lg:pl-8 lg:pr-[4vw]">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-white/80">
             {t("eyebrow")}
           </p>

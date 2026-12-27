@@ -4,7 +4,7 @@
 export const FLEET_IMAGES: Record<string, string[]> = {
   Hyundai: ["/fleet/hyundai-i20.jpg"],
   Changan: ["/fleet/changan-rouge-las-terrenas-principale.jpg"],
-  "Tucson 4x4": ["/fleet/hyundai-tucson-4x4.jpg"],
+  "Tucson 4x4": ["/fleet/hyundai-tucson-las-terrenas-principale.jpg"],
   "Chevrolet 4x4": ["/fleet/chevrolet-4x4.jpg"],
   "Suzuki XL 7 Personas": ["/fleet/suzuki-black.jpg"],
   "Quad 4 Roues 300cc": ["/fleet/quads-beach.JPG"],

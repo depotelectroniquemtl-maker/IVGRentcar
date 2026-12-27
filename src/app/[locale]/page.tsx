@@ -51,30 +51,23 @@ export default async function HomePage({
 
   return (
     <>
-      <section className="relative min-h-[600px] overflow-hidden bg-ink text-white sm:min-h-[650px] lg:min-h-[720px]">
-        <Image
-          src="/hero/hero-tropical-fleet.webp"
-          alt={t("image_alt")}
-          fill
-          priority
-          // object-bottom pur mangeait la mer sur les écrans très larges (la boîte
-          // devient beaucoup plus large que le ratio 2:1 de la photo, donc tout le
-          // rognage venait du haut). 68% garde un compromis : assez bas pour ne jamais
-          // couper le véhicule, assez haut pour garder la mer visible derrière.
-          className="object-cover object-[center_68%]"
-        />
-        {/* Photo réelle plus chargée que l'ancienne illustration : voile plus sombre sur
-            téléphone, où le texte couvre toute la largeur de l'image. */}
-        <div className="absolute inset-0 bg-black/45 bg-gradient-to-r from-black/70 via-black/30 to-black/5 sm:bg-black/10" />
-        {/* Pas de <Container> ici volontairement : l'ancien site pousse le texte depuis le
-            bord de l'écran (padding en vw, pas de colonne centrée), sinon le texte recule
-            vers le centre sur les écrans larges au lieu de rester à gauche dans la zone
-            sombre du dégradé. */}
-        <div className="absolute inset-0 z-10 flex flex-col items-start justify-center gap-4 px-6 py-16 sm:px-10 md:px-[6vw]">
+      <section className="relative overflow-hidden bg-ink text-white lg:min-h-[720px]">
+        <div className="relative h-[270px] sm:h-[400px] lg:absolute lg:inset-0 lg:h-auto">
+          <Image
+            src="/hero/kia-seltos-las-terrenas.webp"
+            alt={t("image_alt")}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[8%_62%] lg:object-[left_62%]"
+          />
+          <div className="absolute inset-0 hidden bg-gradient-to-l from-black/75 via-black/55 via-50% to-transparent to-70% lg:block" />
+        </div>
+        <div className="relative z-10 flex flex-col items-start gap-4 px-6 py-10 sm:px-10 lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:justify-center lg:py-16 lg:pl-8 lg:pr-[4vw]">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-white/80">
             {t("eyebrow")}
           </p>
-          <h1 className="max-w-3xl text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl xl:text-6xl 2xl:text-7xl">
             {t("title")}
           </h1>
           <p className="max-w-xl text-lg text-white/90 sm:text-xl">{t("subtitle")}</p>
@@ -98,7 +91,7 @@ export default async function HomePage({
           </p>
         </div>
         {temperature !== null && (
-          <div className="absolute bottom-6 right-6 z-10 hidden w-[150px] border border-white/40 bg-white/10 p-5 text-white backdrop-blur-md md:block">
+          <div className="absolute bottom-6 left-6 z-10 hidden w-[150px] border border-white/40 bg-white/10 p-5 text-white backdrop-blur-md lg:block">
             <span className="font-serif text-4xl">{temperature}°</span>
             <p className="mt-2 text-[11px] leading-relaxed tracking-wider">
               LAS TERRENAS

@@ -28,7 +28,7 @@ export function LocalBusinessJsonLd() {
     legalName: "IVJ Polanco Rent a Car SRL",
     alternateName: ["IVJ Rent Car", "Rentcar IVJ", "I.V.J Polanco Rent a Car"],
     taxID: "132870034",
-    image: `${SITE_URL}/hero/hero-tropical-fleet.webp`,
+    image: `${SITE_URL}/hero/kia-seltos-las-terrenas.webp`,
     url: SITE_URL,
     telephone: `+${WHATSAPP_NUMBER}`,
     email: BUSINESS_EMAIL,

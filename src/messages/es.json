@@ -806,6 +806,15 @@
     }
   },
   "admin": {
+    "point_note": {
+      "titre": "Nota interna",
+      "aria": "Leer la nota interna de {client}",
+      "legende": "Nota interna: pulse el punto para leerla.",
+      "origine_reservation": "Reserva n.º {numero}",
+      "origine_client": "Ficha del cliente",
+      "modifier": "Editar",
+      "fermer": "Cerrar"
+    },
     "meta": {
       "title": "Panel — IVJ Rentcar"
     },

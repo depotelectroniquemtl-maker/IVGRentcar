@@ -806,6 +806,15 @@
     }
   },
   "admin": {
+    "point_note": {
+      "titre": "Internal note",
+      "aria": "Read the internal note for {client}",
+      "legende": "Internal note: tap the dot to read it.",
+      "origine_reservation": "Reservation no. {numero}",
+      "origine_client": "Client file",
+      "modifier": "Edit",
+      "fermer": "Close"
+    },
     "meta": {
       "title": "Dashboard — IVJ Rentcar"
     },

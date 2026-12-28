@@ -162,7 +162,7 @@ export default async function ReservationsPage({
                   <tr key={r.id} className={trClass}>
                     <td className="px-4 py-3 font-mono text-xs text-ink-soft">#{r.numero}</td>
                     <td className="px-4 py-3 font-medium text-ink">
-                      <span className="flex items-center gap-1">
+                      <span className="flex items-center justify-between gap-1">
                         {r.clients?.nom ?? tCommon("dash")}
                         <PointNote client={r.clients?.nom ?? tCommon("dash")} notes={notes} />
                       </span>

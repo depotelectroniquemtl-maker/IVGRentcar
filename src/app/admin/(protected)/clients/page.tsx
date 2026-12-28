@@ -94,7 +94,7 @@ export default async function ClientsPage({
                 return (
                   <tr key={c.id} className={trClass}>
                     <td className="px-4 py-3 font-medium text-ink">
-                      <span className="flex items-center gap-1">
+                      <span className="flex items-center justify-between gap-1">
                         {c.nom}
                         <PointNote client={c.nom} notes={notes} />
                       </span>

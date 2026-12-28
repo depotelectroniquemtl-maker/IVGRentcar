@@ -9,6 +9,8 @@ import { ContratViergeBouton } from "@/components/admin/ContratViergeBouton";
 import { NOMS_MODELES, isModeleContrat, numeroContratVierge } from "@/lib/contrat-accessoires";
 import { FASE_BADGE_CLASSES, calcularFase } from "@/lib/reservation-fase";
 import { libelleVehiculeAdmin } from "@/lib/vehicule-libelle";
+import { PointNote, type NoteInterne } from "@/components/admin/PointNote";
+import { noteRemplie } from "@/lib/notes-internes";
 
 const PAGE_SIZE = 20;
 
@@ -24,6 +26,7 @@ export default async function ReservationsPage({
   const t = await getAdminTranslator("admin.reservations");
   const tContrats = await getAdminTranslator("admin.contrats");
   const tCommon = await getAdminTranslator("admin.common");
+  const tNote = await getAdminTranslator("admin.point_note");
 
   const FASE_LABELS: Record<string, string> = {
     a_venir: t("fase_a_venir"),
@@ -36,7 +39,7 @@ export default async function ReservationsPage({
   const { data: reservations, error } = await supabase
     .from("reservations")
     .select(
-      "id, numero, date_debut, date_fin, date_retour_reelle, statut, prix_total_usd, vehicules(plaque, categories_vehicules(nom)), clients(nom)",
+      "id, numero, date_debut, date_fin, date_retour_reelle, statut, prix_total_usd, notes, client_id, vehicules(plaque, categories_vehicules(nom)), clients(nom, notes)",
     )
     .order("date_debut", { ascending: false });
 
@@ -114,6 +117,11 @@ export default async function ReservationsPage({
 
       <SearchInput placeholder={t("search_placeholder")} />
 
+      <p className="flex items-center gap-2 text-sm text-ink-soft">
+        <span aria-hidden="true" className="block h-2.5 w-2.5 shrink-0 rounded-full bg-violet-600" />
+        {tNote("legende")}
+      </p>
+
       <div className={tableCardClass}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
@@ -132,11 +140,32 @@ export default async function ReservationsPage({
             <tbody>
               {reservationsPagina?.map((r) => {
                 const fase = calcularFase(r.date_debut, r.date_fin, r.statut, r.date_retour_reelle);
+                // Notes internes : celle de la réservation, puis celle de la fiche client.
+                const notes: NoteInterne[] = [];
+                if (noteRemplie(r.notes)) {
+                  notes.push({
+                    cle: `reservation-${r.id}`,
+                    origine: tNote("origine_reservation", { numero: r.numero }),
+                    texte: r.notes.trim(),
+                    href: `/admin/reservations/${r.id}`,
+                  });
+                }
+                if (r.client_id && noteRemplie(r.clients?.notes)) {
+                  notes.push({
+                    cle: `client-${r.client_id}`,
+                    origine: tNote("origine_client"),
+                    texte: r.clients.notes.trim(),
+                    href: `/admin/clients/${r.client_id}`,
+                  });
+                }
                 return (
                   <tr key={r.id} className={trClass}>
                     <td className="px-4 py-3 font-mono text-xs text-ink-soft">#{r.numero}</td>
                     <td className="px-4 py-3 font-medium text-ink">
-                      {r.clients?.nom ?? tCommon("dash")}
+                      <span className="flex items-center gap-1">
+                        {r.clients?.nom ?? tCommon("dash")}
+                        <PointNote client={r.clients?.nom ?? tCommon("dash")} notes={notes} />
+                      </span>
                     </td>
                     <td className="px-4 py-3">
                       {libelleVehiculeAdmin(

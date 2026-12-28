@@ -3,7 +3,8 @@ import { ContratCondicionesPrintable } from "@/components/admin/ContratCondicion
 
 // Suite de pages imprimées d'un contrat, commune aux contrats liés à une réservation et
 // aux contrats vierges : recto + verso par copie, chacun sur sa page.
-// - Contrat lié : copie client (recto, verso) puis copie entreprise (recto, verso).
+// - Contrat lié : copie client (recto, verso) puis copie entreprise (recto seul : le verso
+//   des conditions ne sert qu'au client, l'entreprise ne l'imprime pas).
 // - Contrat vierge : un seul recto (aucune case de copie cochée) + verso.
 export function ContratImpression({
   data,
@@ -16,18 +17,25 @@ export function ContratImpression({
 }) {
   const copies: ContratPrintableData["copyLabel"][] = vierge ? [null] : ["cliente", "compania"];
 
+  // Pages dans l'ordre d'impression ; chacune sauf la dernière force un saut de page.
+  const pages = copies.flatMap((copyLabel) => {
+    const cle = copyLabel ?? "vierge";
+    const recto = <ContratPrintable data={{ ...data, copyLabel }} t={t} />;
+    if (copyLabel === "compania") return [{ cle: `${cle}-recto`, contenu: recto }];
+    return [
+      { cle: `${cle}-recto`, contenu: recto },
+      { cle: `${cle}-verso`, contenu: <ContratCondicionesPrintable t={t} numero={data.numero} /> },
+    ];
+  });
+
   return (
     <div className="flex flex-col gap-8 print:gap-0">
-      {copies.map((copyLabel, i) => (
-        <div key={copyLabel ?? "vierge"} className="flex flex-col gap-8 print:gap-0">
-          <div className="break-inside-avoid shadow-sm print:break-after-page print:shadow-none">
-            <ContratPrintable data={{ ...data, copyLabel }} t={t} />
-          </div>
-          <div
-            className={`break-inside-avoid shadow-sm print:shadow-none ${i < copies.length - 1 ? "print:break-after-page" : ""}`}
-          >
-            <ContratCondicionesPrintable t={t} numero={data.numero} />
-          </div>
+      {pages.map((page, i) => (
+        <div
+          key={page.cle}
+          className={`break-inside-avoid shadow-sm print:shadow-none ${i < pages.length - 1 ? "print:break-after-page" : ""}`}
+        >
+          {page.contenu}
         </div>
       ))}
     </div>

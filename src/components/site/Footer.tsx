@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Link as LocaleLink } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
-  BUSINESS_ADDRESS,
+  businessAddress,
   BUSINESS_EMAIL,
   FACEBOOK_URL,
   INSTAGRAM_URL,
@@ -37,6 +37,7 @@ const HEADING_CLASS = "text-xs font-bold uppercase tracking-wider text-white";
 export function Footer({ showCookieSettings = false }: { showCookieSettings?: boolean }) {
   const t = useTranslations("site");
   const tContact = useTranslations("contact");
+  const locale = useLocale();
 
   return (
     <footer className="mt-16 bg-ink pb-20 text-white md:pb-0">
@@ -50,7 +51,7 @@ export function Footer({ showCookieSettings = false }: { showCookieSettings?: bo
               {splitLines(t("footer.tagline"))}
             </p>
             <address className="mt-3 text-sm not-italic leading-relaxed text-white/60 break-words">
-              {BUSINESS_ADDRESS}
+              {businessAddress(locale)}
               <br />
               {tContact("hours_value")}
             </address>

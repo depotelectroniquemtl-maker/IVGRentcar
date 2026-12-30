@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocale } from "next-intl";
 import { Container } from "@/components/ui/Container";
 import { Link } from "@/i18n/navigation";
 import { BUSINESS_EMAIL } from "@/lib/constants";
@@ -30,6 +31,7 @@ export function LegalPage({
   updated: string;
   children?: ReactNode;
 }) {
+  const locale = useLocale();
   return (
     <Container className="flex max-w-3xl flex-col gap-8 py-16">
       <div>
@@ -46,7 +48,7 @@ export function LegalPage({
             <h2 className="text-xl font-bold text-ink">{section.heading}</h2>
             {section.paragraphs?.map((p) => (
               <p key={p} className="text-ink-soft">
-                {withMailto(fillLegalTokens(p))}
+                {withMailto(fillLegalTokens(p, locale))}
               </p>
             ))}
             {section.list && (
@@ -58,7 +60,7 @@ export function LegalPage({
             )}
             {section.after?.map((p) => (
               <p key={p} className="text-ink-soft">
-                {withMailto(fillLegalTokens(p))}
+                {withMailto(fillLegalTokens(p, locale))}
               </p>
             ))}
             {section.link && (

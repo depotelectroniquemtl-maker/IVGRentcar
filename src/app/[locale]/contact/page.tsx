@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { ExternalButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
-  BUSINESS_ADDRESS,
+  businessAddress,
   BUSINESS_EMAIL,
   PHONE_DISPLAY,
   WHATSAPP_FLOATING_DISPLAY,
@@ -89,7 +89,7 @@ export default async function ContactPage({
         </div>
         <div>
           <dt className="text-sm font-semibold text-ink-soft">{t("address")}</dt>
-          <dd className="mt-1 text-ink">{BUSINESS_ADDRESS}</dd>
+          <dd className="mt-1 text-ink">{businessAddress(locale)}</dd>
         </div>
         <div>
           <dt className="text-sm font-semibold text-ink-soft">{t("hours")}</dt>

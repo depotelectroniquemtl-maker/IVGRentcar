@@ -1,7 +1,17 @@
 // Coordonnées réelles du client, reprises de la fiche tarifaire fournie.
 export const WHATSAPP_NUMBER = "18492052571"; // +1 849 205 25 71, sans espaces ni "+"
-export const BUSINESS_ADDRESS =
-  "Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas, R.D.";
+// Pays écrit en toutes lettres (demande du client, 30 déc. 2026 : plus de « R.D. »), dans la
+// langue de la page. BUSINESS_ADDRESS (espagnol) reste pour les documents admin (reçu).
+const BUSINESS_STREET = "Plaza Italia #22, Avenida Juan Pablo Duarte, Las Terrenas";
+const COUNTRY_BY_LOCALE: Record<string, string> = {
+  es: "República Dominicana",
+  en: "Dominican Republic",
+  fr: "République dominicaine",
+};
+export function businessAddress(locale: string): string {
+  return `${BUSINESS_STREET}, ${COUNTRY_BY_LOCALE[locale] ?? COUNTRY_BY_LOCALE.es}`;
+}
+export const BUSINESS_ADDRESS = businessAddress("es");
 // Affichage lisible du même numéro (« +1 849 205 2571 ») ; les liens wa.me / tel: gardent le
 // format international sans espaces (WHATSAPP_NUMBER).
 const formatPhoneDisplay = (n: string) =>
